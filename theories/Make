@@ -136,7 +136,7 @@ charge.v
 kernel.v
 gauss_integral.v
 showcase/summability.v
-
+showcase/sorgenfreyline.v
 complex_theory/unstable_complex.v
 complex_theory/complex_analysis.v
 complex_theory/holomorphy.v

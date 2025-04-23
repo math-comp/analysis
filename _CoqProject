@@ -180,6 +180,7 @@ theories/complex_theory/holomorphy.v
 theories/complex_theory/complex_theory.v
 
 theories/showcase/summability.v
+theories/showcase/sorgenfreyline.v
 
 analysis_stdlib/Rstruct_topology.v
 analysis_stdlib/showcase/uniform_bigO.v
