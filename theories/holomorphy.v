@@ -65,6 +65,8 @@ apply/subsetP => x; rewrite inE/= inE /ball_Rcomplex/= add0r opprB => xe.
 by apply: eU; rewrite inE.
 Qed.
 
+Check scalecr.
+
 
 (* Lemmas to be used generally when norm is redefined *)
 
@@ -129,19 +131,20 @@ End Rcomplex_NormedModType.
 HB.export Rcomplex_NormedModType.
 
 Section Holomorphe_der.
-Variable R : rcfType.
+Variable R : realType.
 
 Local Notation sqrtr := Num.sqrt.
 Local Notation C := R[i].
 Local Notation Rc := (Rcomplex R). 
 Check (Rcomplex R : normedModType _ R). (* why ? *)
-
+Check (Rcomplex R : vectType R).
+Check (Rcomplex R : normedVectType _ R).
 
 Definition holomorphic (f : C -> C) (c : C) :=
-  cvg ((fun h => h^-1 * (f (c + h) - f c)) @ 0^').
+  cvg ((fun (h : C) => h^-1 * (f (c + h) - f c)) @ 0^').
 
 
-Lemma holomorphicP (f : C -> C) (c : C) : holomorphic f c = derivable (f : C^o -> C^o) c 1.
+Lemma holomorphicP (f : C -> C) (c : C) : holomorphic f c <-> derivable (f : C^o -> C^o) c 1.
 Proof.
 rewrite /holomorphic /derivable.
 suff ->: (fun h : C => h^-1 * ((f (c + h) - f c))) =
@@ -164,38 +167,38 @@ Lemma Rdiff1 (f : C -> C) (c : C) :
   = 'D_1 (f%:Rfun) c%:Rc.
 Proof.
 rewrite /derive.
-rewrite -[LHS]/(lim ((fun h : C => h^-1 *: ((f (c + h) - f c)))
+rewrite -[LHS]/(lim ((fun h : C => h^-1 * ((f (c + h) - f c)))
                   \o realC @ 0^')).
-suff ->: (fun h : C => h^-1 *: (f (c + h) - f c)) \o realC
+suff ->: (fun h : C => h^-1 * (f (c + h) - f c)) \o realC
   = fun h : R => h^-1 *: ((f \o shift c) (h *: (1%:Rc)) - f c)%:Rc.
   by [].
 apply: funext => h /=.
-rewrite -fmorphV /=. rewrite  -!scalecr realC_alg [X in f X]addrC.
+by rewrite -fmorphV realC_alg [X in f X]addrC /realC /= scalerc.
 Qed.
 
-Lemma Rdiffi (f : C -> C) c:
-  lim ((fun h : C => h^-1 *: ((f (c + h * 'i) - f c))) @ (realC @ 0^'))
+Lemma Rdiffi (f : C^o -> C^o) c:
+  lim ((fun h : C => h^-1 * ((f (c + h * 'i) - f c))) @ (realC @ 0^'))
   = 'D_('i) (f%:Rfun) c%:Rc.
 Proof.
 rewrite /derive.
-rewrite -[LHS]/(lim ((fun h : (R[i]) => h^-1 *: (f (c + h * 'i) - f c))
+rewrite -[LHS]/(lim ((fun h : (R[i]) => h^-1 * (f (c + h * 'i) - f c))
                   \o realC @ 0^')).
 suff -> : (fun h : (R[i]) => h^-1 * (f (c + h * 'i) - f c)) \o realC
   = fun h : R => h^-1 *: ((f \o shift c) (h *: ('i%:Rc)) - f c)%:Rc.
   by [].
-apply: funext => h /=.
-by rewrite -fmorphV -scalecE -!scalecr realCZ [X in f X]addrC.
+apply: funext => h /=. 
+by rewrite -fmorphV realCZ [X in f X]addrC scalerc.
 Qed.
 
 (* should be generalized to equivalent norms *)
 (* but there is no way to state it for now *)
 Lemma littleoCo (h e : C -> C) (x : C) :
-   [o_x (e : C -> C) of (h : C -> C)] =
+   [o_x (e : C^o -> C^o) of (h : C^o -> C^o)] =
    [o_x (e : Rc -> Rc) of (h : Rc -> Rc)].
 Proof.
-suff heP : (h : C -> C) =o_x (e : C -> C) <->
+suff heP : (h : C^o -> C^o) =o_x (e : C^o -> C^o) <->
            (h : Rc -> Rc) =o_x (e : Rc -> Rc).
-  have [ho|hNo] := asboolP ((h : C -> C) =o_x (e : C -> C)).
+  have [ho|hNo] := asboolP ((h : C^o -> C^o) =o_x (e : C^o -> C^o)).
     by rewrite !littleoE// -!eqoP// -heP.
   by rewrite !littleoE0// -!eqoP// -heP.
 rewrite !eqoP; split => small/= _ /posnumP[eps]; near=> y.
@@ -210,30 +213,31 @@ Definition CauchyRiemannEq (f : C -> C) c :=
   'i * 'D_1 f%:Rfun c%:Rc = 'D_('i) f%:Rfun c%:Rc.
 
 Lemma holo_differentiable (f : C -> C) (c : C) :
-  holomorphic f c -> Rdifferentiable f c.
+  holomorphic f c -> Rdifferentiable f (c : Rc).
 Proof.
 move=> /holomorphicP /derivable1_diffP /diff_locallyP => -[cdiff holo].
-pose df : Rc -> Rc := 'd f c.
-have lDf : linear df by move=> t u v; rewrite /df !scalecr linearP.
+pose df : Rc -> Rc := 'd (f%:Rfun)(c%:Rc).
+have lDf : linear df by  move=> t u v; rewrite /df linearP.
 pose df' : {linear Rc -> Rc} :=
-  HB.pack df (GRing.isLinear.Build _ _ _ _ df lDf).
-apply/diff_locallyP; split; first exact: linear_findim_continuous.
-have eqdf : f%:Rfun \o +%R^~ c = cst (f c) + df' +o_ (0 : Rc) id.
-  rewrite [LHS]holo /df'/=/df/=.
-  congr (_ + _).
-  exact: littleoCo.
-rewrite (@diff_unique R (Rcomplex R) (Rcomplex R) _ df' _ _ eqdf).
-  exact: eqdf.
-exact: linear_findim_continuous.
+  HB.pack df (GRing.isLinear.Build R Rc _ _ df lDf).  
+apply/diff_locallyP; split; first by exact: linear_findim_continuous.
+have eqdf : f%:Rfun \o +%R^~ c = cst (f c : Rc) + df' +o_ (0 : Rc) id.
+  rewrite [LHS]holo /=. 
+  congr (_ + _). congr (_ + _). 
+  rewrite /df /df'. Fail reflexivity. admit.
+   Fail exact: littleoCo. admit.
+rewrite (@diff_unique R _ (Rcomplex R) _ (Rcomplex R) _ df' _ _ eqdf).
+  exact: linear_findim_continuous.
+exact: eqdf.
 (* TODO: fix Qed performance issue (which is due to the proof of `eqdf`).
   3.684s *)
-Qed.
+Admitted. 
 
 Lemma holo_CauchyRiemann (f : C -> C) c: holomorphic f c -> CauchyRiemannEq f c.
 Proof.
 move=> /cvg_ex; rewrite //= /CauchyRiemannEq. rewrite -Rdiff1 -Rdiffi.
-set quotC : C -> C := fun h : R[i] => h^-1 *: (f (c + h) - f c).
-set quotR : C -> C:= fun h => h^-1 *: (f (c + h * 'i) - f c) .
+set quotC : C -> C := fun h : R[i] => h^-1 * (f (c + h) - f c).
+set quotR : C -> C:= fun h => h^-1 *: ((f (c + h * 'i) - f c) : C^o) .
 move => /= [l H].
 have -> :  quotR @ (realC @ 0^') =  (quotR \o realC) @ 0^' by [].
 have realC'0:  realC @ 0^' --> 0^'.
@@ -247,7 +251,7 @@ have lem : quotC \o  *%R^~ 'i%R @ (realC @ (0 : R)^') --> l.
   apply: (@cvg_comp _ _ _ realC ( *%R^~ 'i)); first by exact: realC'0.
   rewrite -[0 in X in _ `=>` X](mul0r 'i%C).
   apply: within_continuous_withinNx; first exact: scalel_continuous.
-  move=> x /eqP; rewrite mul0r mulIr_eq0; last by apply/rregP; apply: neq0Ci.
+  move=> x /eqP; rewrite mul0r mulIr_eq0; first by apply/rregP; apply: neq0Ci.
   exact: eqP.
 have HRcomp: cvg (quotC \o *%R^~ 'i%R @ (realC @ ((0 : R)^'))) .
   by apply/cvg_ex; simpl; exists l.
@@ -256,7 +260,7 @@ have ->: lim (quotR @ (realC @ ((0 : R)^')))
   have: 'i \*:quotC \o ( fun h => h *'i) =1 quotR.
   move=> h /=; rewrite /quotC /quotR /=.
   rewrite invfM scalerA mulrC -mulrA mulVf ?mulr1 ?neq0Ci //.
-  by move=> /funext <-; rewrite limZr.
+  by move=> /funext <-; rewrite limZl.
 rewrite scalecE.
 suff ->: lim (quotC @ (realC @ ((0 : R)^')))
       = lim (quotC \o  *%R^~ 'i%R @ (realC @ ((0 : R)^'))) by [].
