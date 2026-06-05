@@ -98,10 +98,12 @@ Proof.
 by case: x => ??; rewrite /normr/= !exprMn -mulrDr sqrtrM ?sqr_ge0// sqrtr_sqr.
 Qed.
 
+HB.instance Definition _ := isPseudoMetricNormedZmodule.Build _ _ (Rcomplex R).
+
 #[export] HB.instance Definition _ :=
   PseudoMetricNormedZmod_Lmodule_isNormedModule.Build _ R (Rcomplex R) normcZ. 
 
-Check (Rcomplex R : normedModType R). 
+Check (Rcomplex R : normedModType _ R). 
 
 Lemma Rcomplex_findim : Vector.axiom 2 (Rcomplex R).
 Proof.
@@ -132,7 +134,7 @@ Variable R : rcfType.
 Local Notation sqrtr := Num.sqrt.
 Local Notation C := R[i].
 Local Notation Rc := (Rcomplex R). 
-Check (Rcomplex R : normedModType R). (* why ? *)
+Check (Rcomplex R : normedModType _ R). (* why ? *)
 
 
 Definition holomorphic (f : C -> C) (c : C) :=
