@@ -283,7 +283,9 @@ have lem : Df = 'd (f%:Rfun) (c : Rc). (* issue with notation *)
   apply: funext => z; rewrite  /Df.
   set x := Re z; set y := Im z.
   have zeq : z = x *: 1 %:Rc + y *: 'i%:Rc.
-  by rewrite [LHS]complexE /= realC_alg scalecr scalecE [in RHS]mulrC.
+    rewrite [LHS]complexE/=; congr (_ + _).
+      by rewrite realC_alg.
+    by rewrite mulrC// scalecr.
   rewrite [X in 'd _ _ X]zeq addrC linearP linearZ /= -!deriveE //.
   rewrite -CR (scalerAl y) -scalecE !scalecr /=.
   rewrite -(scalerDl  (('D_1 f%:Rfun (c : Rc)) : C) _  (real_complex R x)).
