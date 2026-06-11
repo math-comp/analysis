@@ -188,6 +188,22 @@ apply: funext => h /=.
 by rewrite scalecE scaler1. 
 Qed.
 
+
+Lemma Rdiffi (f : C^o -> C^o) c:
+  lim ((fun h : C => h^-1 * ((f (c + h * 'i) - f c))) @ (realC @ 0^'))
+  = 'D_('i) (f%:Rfun) c%:Rc.
+Proof.
+rewrite /derive.
+rewrite -[LHS]/(lim ((fun h : (R[i]) => h^-1 * (f (c + h * 'i) - f c))
+                  \o realC @ 0^')).
+suff -> : (fun h : (R[i]) => h^-1 * (f (c + h * 'i) - f c)) \o realC
+  = fun h : R => h^-1 *: ((f \o shift c) (h *: ('i%:Rc)) - f c)%:Rc.
+  by [].
+apply: funext => h /=. 
+by rewrite -fmorphV realCZ [X in f X]addrC scalerc.
+Qed.
+
+
 From mathcomp Require Import ssrAC.
 
 Lemma mulOo [K : rcfType] [pT : pointedType] (F : filter_on pT)
@@ -209,11 +225,26 @@ Proof.
 by []. 
 Qed.
 
+(* TODO: clean lemmas about scalec *)
+Lemma scaleCr (h : R) (c : R[i]): h *: (c : Rc) = h%:C *: (c : C^o).
+Proof.
+Admitted.
+
+(*
+Lemma scaleC1 (h : R) : h *: (1 : C^o) = h%:C.
+Proof.
+Admitted.
+*)
+
+
+Definition CauchyRiemannEq (f : C -> C) c :=
+  'i * 'D_1 f%:Rfun c%:Rc = 'D_('i) f%:Rfun c%:Rc.
+
 Lemma RCdiff1 (f : C -> C) (c : C) :
-    differentiable (f%:Rfun) (c%:Rc) -> 
+    differentiable (f%:Rfun) (c%:Rc) -> CauchyRiemannEq f c ->
    'D_1 (f : C^o -> C^o) c = 'D_1 (f%:Rfun) c%:Rc. 
 Proof.
-move => fdiff.
+move => fdiff CR.
 rewrite -Cdiff1. 
 apply/cvg_lim => //= A.
 (*rewrite /nbhs /= /nbhs_ball_ /= /filter_from /=.*)
@@ -257,20 +288,6 @@ Unshelve. all: by end_near.
 Qed.*) Admitted.
 
 
-Lemma Rdiffi (f : C^o -> C^o) c:
-  lim ((fun h : C => h^-1 * ((f (c + h * 'i) - f c))) @ (realC @ 0^'))
-  = 'D_('i) (f%:Rfun) c%:Rc.
-Proof.
-rewrite /derive.
-rewrite -[LHS]/(lim ((fun h : (R[i]) => h^-1 * (f (c + h * 'i) - f c))
-                  \o realC @ 0^')).
-suff -> : (fun h : (R[i]) => h^-1 * (f (c + h * 'i) - f c)) \o realC
-  = fun h : R => h^-1 *: ((f \o shift c) (h *: ('i%:Rc)) - f c)%:Rc.
-  by [].
-apply: funext => h /=. 
-by rewrite -fmorphV realCZ [X in f X]addrC scalerc.
-Qed.
-
 
 (* should be generalized to equivalent norms *)
 (* but there is no way to state it for now *)
@@ -291,9 +308,6 @@ rewrite -[_%:num]ger0_norm// -rmorphM/= lecR.
 by near: y; apply: small; rewrite (@normr_gt0 _ (Rcomplex R))//.
 Unshelve. all: by end_near. Qed.
 
-
-Definition CauchyRiemannEq (f : C -> C) c :=
-  'i * 'D_1 f%:Rfun c%:Rc = 'D_('i) f%:Rfun c%:Rc.
 
 Lemma holo_differentiable (f : C -> C) (c : C) :
   holomorphic f c -> Rdifferentiable f (c : Rc).
