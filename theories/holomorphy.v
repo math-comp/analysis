@@ -287,7 +287,7 @@ have lem : quotC \o  *%R^~ 'i%R @ (realC @ (0 : R)^') --> l.
   apply: within_continuous_withinNx; first exact: scalel_continuous.
   move=> x /eqP; rewrite mul0r mulIr_eq0; first by apply/rregP; apply: neq0Ci.
   exact: eqP.
-have HRcomp: cvg (quotC \o *%R^~ 'i%R @ (realC @ ((0 : R)^'))) .
+have HRcomp: cvg (quotC \o *%R^~ 'i%R @ (realC @ ((0 : R)^'))).
   by apply/cvg_ex; simpl; exists l.
 have ->: lim (quotR @ (realC @ ((0 : R)^')))
   = 'i *: lim (quotC \o ( fun h => h *'i) @ (realC @ ((0 : R)^'))).
@@ -313,7 +313,7 @@ have lDf : linear Df.  move=> t u v /=; rewrite /Df mulrDl -scalecE. congr (_ + 
   by rewrite 3!scalecE mulrA.
 pose df : {linear R[i] -> R[i]} :=
   HB.pack Df (GRing.isLinear.Build _ _ _ _ Df lDf).
-have cdf : continuous df by apply: mulrr_continuous.   
+have cdf : continuous df by apply: mulrr_continuous.
 have lem : Df = 'd (f%:Rfun) (c : Rc). (* issue with notation *)
   apply: funext => z; rewrite  /Df.
   set x := Re z; set y := Im z.
