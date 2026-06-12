@@ -1,6 +1,5 @@
-(* mathcomp analysis (c) 2017 Inria and AIST. License: CeCILL-C.              *)
-(*Require Import ssrsearch.*)
-From HB Require Import structures.
+(* mathcomp analysis (c) 2017 Inria and AIST. License: CeCILL-C.              *)  
+From HB Require Import structures. 
 From mathcomp Require Import ssreflect ssrfun ssrbool fieldext falgebra vector.
 From mathcomp Require Import ssrnat eqtype seq choice fintype bigop order.
 From mathcomp Require Import ssralg ssrnum ssrfun matrix complex.
@@ -65,7 +64,6 @@ apply/subsetP => x; rewrite inE/= inE /ball_Rcomplex/= add0r opprB => xe.
 by apply: eU; rewrite inE.
 Qed.
 
-
 (* Lemmas to be used generally when norm is redefined *)
 
 #[local] Lemma ler_normcD : forall (x y : Rcomplex R), normc (x + y) <= normc x + normc y.
@@ -128,6 +126,7 @@ End Rcomplex_NormedModType.
 End Rcomplex_NormedModType.
 HB.export Rcomplex_NormedModType.
 
+
 Section Holomorphe_der.
 Variable R : realType.
 
@@ -173,7 +172,8 @@ suff ->: (fun h : C => h^-1 * ((f (c + h) - f c))) =
 by apply: funext => h; rewrite complexA [X in f X]addrC.
 Qed.
   
-Definition Rdifferentiable (f : C -> C) (c : C) := differentiable f%:Rfun c%:Rc.
+
+Definition Rdifferentiable (f : C -> C) (c : C) := differentiable f%:Rfun c%:RC.
 
 Definition realC : R -> C := (fun r => r%:C).
 
@@ -185,13 +185,13 @@ Qed.
 
 Lemma Rdiff1 (f : C -> C) (c : C) :
   lim ((fun h : C => h^-1 * ((f (c + h) - f c))) @ (realC @ 0^'))
-  = 'D_1 (f%:Rfun) c%:Rc.
+  = 'D_1 (f%:Rfun) c%:RC.
 Proof.
 rewrite /derive.
 rewrite -[LHS]/(lim ((fun h : C => h^-1 * ((f (c + h) - f c)))
                   \o realC @ 0^')).
 suff ->: (fun h : C => h^-1 * (f (c + h) - f c)) \o realC
-  = fun h : R => h^-1 *: ((f \o shift c) (h *: (1%:Rc)) - f c)%:Rc.
+  = fun h : R => h^-1 *: ((f \o shift c) (h *: (1%:RC)) - f c)%:RC.
   by [].
 apply: funext => h /=.
 by rewrite -fmorphV realC_alg [X in f X]addrC /realC /= scalerc.
@@ -199,17 +199,17 @@ Qed.
 
 Lemma Rdiffv (f : C -> C) (v c : C) :
   lim ((fun h : C => h^-1 * ((f (c + h *: (v : C^o)) - f c))) @ (realC @ 0^'))
-  = 'D_v (f%:Rfun) c%:Rc.
+  = 'D_v (f%:Rfun) c%:RC.
 Proof.
 rewrite /derive.
 rewrite -[LHS]/(lim ((fun h : C => h^-1 * ((f (c + h *: (v : C^o)) - f c)))
                   \o realC @ 0^')).
 suff ->: (fun h : C => h^-1 * (f (c + h *: (v : C^o)) - f c)) \o realC
-  = fun h : R => h^-1 *: ((f \o shift c) (h *: (v:Rc)) - f c)%:Rc.
+  = fun h : R => h^-1 *: ((f \o shift c) (h *: (v:Rc)) - f c)%:RC.
   by [].
 apply: funext => h /=.
-rewrite -fmorphV [X in f X]addrC /realC /= scalerc scaleCr.
-Admitted.
+by rewrite -fmorphV [X in f X]addrC /realC /= scalerc scaleCr.
+Qed.
 
 Lemma Cdiff1 (f : C -> C) (c : C) :
   lim ((fun h : C => h^-1 * ((f (h + c) - f c))) @  0^')
@@ -228,19 +228,17 @@ Qed.
 
 Lemma Rdiffi (f : C^o -> C^o) c:
   lim ((fun h : C => h^-1 * ((f (c + h * 'i) - f c))) @ (realC @ 0^'))
-  = 'D_('i) (f%:Rfun) c%:Rc.
+  = 'D_('i) (f%:Rfun) c%:RC.
 Proof.
 rewrite /derive.
 rewrite -[LHS]/(lim ((fun h : (R[i]) => h^-1 * (f (c + h * 'i) - f c))
                   \o realC @ 0^')).
 suff -> : (fun h : (R[i]) => h^-1 * (f (c + h * 'i) - f c)) \o realC
-  = fun h : R => h^-1 *: ((f \o shift c) (h *: ('i%:Rc)) - f c)%:Rc.
+  = fun h : R => h^-1 *: ((f \o shift c) (h *: ('i%:RC)) - f c)%:RC.
   by [].
 apply: funext => h /=. 
-by rewrite -fmorphV realCZ [X in f X]addrC scalerc.
+by rewrite -fmorphV scalerc [X in f X]addrC scalerc.
 Qed.
-
-
 
 Lemma mulOo [K : rcfType] [pT : pointedType] (F : filter_on pT)
     (h1 h2 f g : pT -> K^o) : [O_F h1 of f] * [o_F h2 of g] =o_F 
@@ -265,54 +263,53 @@ Admitted.
 
 
 Definition CauchyRiemannEq (f : C -> C) c :=
-  'i * 'D_1 f%:Rfun c%:Rc = 'D_('i) f%:Rfun c%:Rc.
+  'i * 'D_1 f%:Rfun c%:RC = 'D_('i) f%:Rfun c%:RC.
 
 
 Lemma is_derive_holo (f : C -> C) (c : C) :
     Rdifferentiable f c -> CauchyRiemannEq f c ->
-    is_derive (c : C^o) 1 (f : C^o -> C^o) ('D_1 (f%:Rfun) c%:Rc). Proof.
+    is_derive (c : C^o) 1 (f : C^o -> C^o) ('D_1 (f%:Rfun) c%:RC). Proof.
 move => fdiff CR.
-rewrite -Cdiff1. 
-apply/cvg_lim => //= A.
-(*rewrite /nbhs /= /nbhs_ball_ /= /filter_from /=.*)
-move => [/= _ /posnumP [r]] /=; rewrite /ball_ /= => H.
-near_simpl.
-near=> t.
-(*exists (r%:Rc) => //=.*)
-(*rewrite sub0r normrN => tr t0.*)
-apply: H => /=.
-rewrite deriveE => //. 
-rewrite [f _](@diff_locallyx _ R Rc _ Rc) => //=.
-rewrite (ACl (1*4*2*3)) /= subrr add0r.  
-have -> : 'd (f%:Rfun) (c%:Rc) (t : Rc) = t * 'd (f%:Rfun) (c%:Rc) (1: Rc).  
-  rewrite -[t in LHS]scaler1. 
-  set l : {linear Rc -> Rc} := ('d (f%:Rfun) (c%:Rc)). 
-(*  rewrite -[t * _](linearZ l).*)
-  (* linearZ *) admit.
-rewrite mulrDr mulKf //; first by near:t; exact: nbhs_dnbhs_neq.
-rewrite opprD addNKr normrN. 
-near: t.
-case: littleo.
-move => h /= H. 
-near=> t.
-rewrite normrM normfV ltr_pdivrMl. 
-rewrite (@le_lt_trans _ _ ((r%:num/2  * `|t|)))  //.
-rewrite -!normRcomplex. 
-(*rewrite [r%:num/2]gt0_normc // -rmorphM /= lecR.
-near: t.
-apply: nbhs_dnbhs.
-near_simpl.
-apply: H => //.
-rewrite -[Normc.normc _]/(`|_|) //.
-by rewrite normr_gt0 //. 
-rewrite mulrC ltr_pM2l //. 
-rewrite gtr_pMr // invf_lt1 // ?ltr1n //.
-rewrite normr_gt0.
-near: t.  apply: nbhs_dnbhs_neq. 
-rewrite normr_gt0.
-near: t.  apply: nbhs_dnbhs_neq. 
-Unshelve. all: by end_near. 
-Qed.*) Admitted.
+suff lem: (h^-1 * (f (h + c) - f c) @[h --> 0^']) --> 'D_1 (f%:Rfun) (c%:RC).
+  split; last first.
+    by rewrite -Cdiff1; apply: cvg_lim lem; by [].
+  apply/cvg_ex. eexists. rewrite /=. under eq_fun do rewrite scaler1/=. exact: lem.
+move => /= A.
+  move => [/= _ /posnumP [r]] /=; rewrite /ball_ /= => H.
+  near_simpl.
+  near=> t.
+  apply: H => /=.
+  rewrite deriveE => //.
+  rewrite [f _](@diff_locallyx _ R Rc _ Rc) => //=.
+  rewrite (ACl (1*4*2*3)) /= subrr add0r.
+  have -> : 'd (f%:Rfun) (c%:RC) (t : Rc) = t * 'd (f%:Rfun) (c%:RC) (1: Rc).
+    rewrite (complexE t).
+    rewrite !linearD.
+    have <- := scalec1 (Re t).
+    have := scalerc (Im t) 'i%C.
+    rewrite mulrC => <-.
+    rewrite !linearZ -!deriveE // -CR /= !scalerc_regular scalerA.
+    by rewrite -(scalerDl ('D_1 f%:Rfun c : C^o)) !scalecE mulr1.
+    rewrite mulrDr mulKf //.
+      by near:t; exact: nbhs_dnbhs_neq.
+  rewrite opprD addNKr normrN.
+  near: t.
+  case: littleo.
+  move => h /= H.
+  near=> t.
+  rewrite normrM normfV ltr_pdivrMl.
+   by rewrite normr_gt0; near: t; apply: nbhs_dnbhs_neq.
+  rewrite (@le_lt_trans _ _ ((r%:num/2  * `|t|)))  //.
+    rewrite -!normRcomplex [r%:num/2]gt0_normc // -rmorphM /= lecR.
+    near: t; apply: nbhs_dnbhs; near_simpl.
+    apply: H => //.
+    rewrite -[Normc.normc _]/(`|_ : Rc|) .
+    by rewrite normr_gt0.
+  rewrite mulrC ltr_pM2l //.
+    by rewrite normr_gt0; near: t;  apply: nbhs_dnbhs_neq.
+  by rewrite gtr_pMr // invf_lt1 // ?ltr1n //.
+Unshelve. all: by end_near.
+Qed.
 
 Lemma diff_CR_holo (f : C -> C) (c : C):
   Rdifferentiable f c -> CauchyRiemannEq f c -> holomorphic f c.
@@ -321,13 +318,38 @@ by move=> /is_derive_holo /[apply] ?; exact/holomorphicP.
 Qed.
 
 
-Lemma eqaddoPx {K : numDomainType} {T : Type} {V W : normedModType K}
+Lemma eqaddoPx {K : numDomainType} {T : Type} {d} {V W : normedModType d K}
   (F : filter_on T) (f g : T -> V) (e : T -> W) :
 (forall x, f x = g x +o_(x \near F) e x)  <->
- forall eps :  K,  0 < eps -> \near F, `|(f - g) F| <= eps * `|e F|.
+ forall eps :  K,  0 < eps -> \forall x \near F, `|(f - g) x| <= eps * `|e x|.
 Proof.
 rewrite -eqaddoP; split=> [fE|->]; last exact/eqaddoEx.
 by apply/funext=> x; rewrite fctE.
+Qed.
+
+(* TODO: mv to derive *)
+Lemma shift_addo d d' `(V : normedModType d R) `(W : normedModType d' R) (f l : V -> W) x :
+ (forall t, f t = f x + l (t - x) +o_(t \near x) (t - x))
+  <-> (forall h, f (h + x) = f x + l h +o_(h \near 0) h).
+Proof.
+split=> [fE t|fE t].
+  rewrite fE addrK; congr (_ + _).
+  by rewrite littleo_center0/= addrK; congr the_littleo;
+    apply/funext => ?/=; rewrite addrK.
+rewrite -[in LHS](@subrK _ x t) fE; congr (_ + _).
+by rewrite [in RHS]littleo_center0/=; congr the_littleo;
+   apply/funext => ?/=; rewrite addrK.
+Qed.
+
+(* TODO: mv to derive *)
+Lemma exists_diff d d' `(V : normedModType d R) `(W : normedModType d' R) (f : V -> W) x :
+ (exists2 l : {linear V -> W},
+   continuous l & (forall t, f t = f x + l (t - x) +o_(t \near x) (t - x))) ->
+  differentiable f x.
+Proof.
+move=> [l cl hl].
+have fxl : 'd f x = l :> (V -> W) by exact/(diff_unique cl)/funext/shift_addo.
+by apply/diffP => //=; split; rewrite fxl => // t; rewrite norm_lim_id.
 Qed.
 
 Lemma holo_differentiable (f : C -> C) (c v : C):
@@ -337,85 +359,20 @@ move => /holomorphicP/derivable1_diffP fdiff.
 rewrite /Rdifferentiable.
 pose df (v : Rc) : Rc := 'd (f : C^o -> C^o) (c : C^o) v.
 have lindf : linear df.
-  by move=> /= k x y; rewrite !scaleCr /df /= linearP.
-pose Df : {linear Rc -> Rc} := 
-HB.pack df (@GRing.isLinear.Build _ _ _ _ df lindf).
-apply: (exists_diff).  
-exists Df; first exact: linear_findim_continuous. 
-rewrite /Df /df /=.
-apply/eqaddoPx.
-move => r r0.
-near=> w.
-rewrite /Df /df /=.
+  by move=> /= k x y; rewrite !scalerc /df /= linearP.
+pose Df : {linear Rc -> Rc} := HB.pack df (@GRing.isLinear.Build _ _ _ _ df lindf).
+apply: (exists_diff); exists Df; first exact: linear_findim_continuous.
+rewrite /Df /df /=; apply/eqaddoPx => r r0; near=> w.
 have /diff_locallyxP [_ ] := fdiff.
-move  => /(_ (w - c)). 
-rewrite !fctE subrK => ->.
-rewrite opprD.  
-rewrite (AC (3*2) ((1*4)*(2*5)*3)) /=.
-rewrite !subrr !add0r.
-near: w.
-case : littleo => /=.
-move => h heps.
-near=> w.
-rewrite -lecR.
-rewrite rmorphM /=.
-rewrite !normRcomplex.
-near: w.
-suff: \forall x \near c, `|h (x - c)| <= r%:C * `|x - c|.
-  exact.
-apply/nbhs0P.
-near do rewrite addrC addKr.
-apply: heps.
+move  => /(_ (w - c)); rewrite !fctE subrK => ->.
+rewrite opprD (AC (3*2) ((1*4)*(2*5)*3)) /=  !subrr !add0r.
+near: w; case : littleo => /= h heps; near=> w.
+rewrite -lecR rmorphM /= !normRcomplex; near: w.
+suff: \forall x \near c, `|h (x - c)| <= r%:C * `|x - c| by exact.
+apply/nbhs0P; near do rewrite addrC addKr; apply: heps.
 by rewrite ltcR.
 Unshelve. all: end_near. Qed.
 
-Lemma is_derive_Rdiff  (f : C -> C) (c v : C):
-    is_derive (c%:Rc) v (f%:Rfun) ('D_v (f : C^o -> C^o) c). 
-Proof.
-suff heP : (h : C^o -> C^o) =o_x (e : C^o -> C^o) <->
-           (h : Rc -> Rc) =o_x (e : Rc -> Rc).
-  have [ho|hNo] := asboolP ((h : C^o -> C^o) =o_x (e : C^o -> C^o)).
-    by rewrite !littleoE// -!eqoP// -heP.
-  by rewrite !littleoE0// -!eqoP// -heP.
-rewrite !eqoP; split => small/= _ /posnumP[eps]; near=> y.
-  rewrite -lecR/= rmorphM/=.
-  near: y.
-  by apply: small; rewrite ltcR.
-rewrite -[_%:num]ger0_norm// -rmorphM/= lecR.
-by near: y; apply: small; rewrite (@normr_gt0 _ (Rcomplex R))//.
-Unshelve. all: by end_near. Qed.
-
-
-Lemma holo_differentiable (f : C -> C) (c : C) :
-  holomorphic f c -> Rdifferentiable f (c : Rc).
-Proof.
-move=> /holomorphicP /derivable1_diffP /diff_locallyP => -[cdiff holo].
-pose df : Rc -> Rc := 'd (f%:Rfun)(c%:Rc).
-have ldf : linear df by move=> t u v; rewrite /df linearP.
-pose df' : {linear Rc -> Rc} :=
-  HB.pack df (GRing.isLinear.Build R Rc _ _ df ldf).
-apply/diff_locallyP; split; first by exact: linear_findim_continuous.
-have eqdf : f%:Rfun \o +%R^~ c = cst (f c : Rc) + df' +o_ (0 : Rc) id.
- rewrite [LHS]holo /df'/=/df/=.
-  congr (_ + _). congr (_+_). admit.
-  admit. 
-rewrite (@diff_unique R _ (Rcomplex R) _ (Rcomplex R) _ df' _ _ eqdf).
-  exact: linear_findim_continuous.
-exact: eqdf.
-Admitted.
-(*
-  apply/eqaddoE.
-  rewrite [LHS]holo.
-  congr (_ + _). congr (_ + _).
-  rewrite /df /df' /=. reflexivity. admit.
-   Fail exact: littleoCo. admit.
-rewrite (@diff_unique R _ (Rcomplex R) _ (Rcomplex R) _ df' _ _ eqdf).
-  exact: linear_findim_continuous.
-exact: eqdf.
-(* TODO: fix Qed performance issue (which is due to the proof of `eqdf`).
-  3.684s *)
-Admitted. 
-  m*)
 
 Lemma holo_CauchyRiemann (f : C -> C) c: holomorphic f c -> CauchyRiemannEq f c.
 Proof.
@@ -453,39 +410,6 @@ suff ->: lim (quotC @ (realC @ ((0 : R)^'))) = l.
 by apply: cvg_lim; last exact: HR0.
 Qed.
 
-Lemma Diff_CR_holo (f : C -> C) (c : C):
-  Rdifferentiable f c -> CauchyRiemannEq f c -> holomorphic f c.
-Proof.
-move=> /= /[dup] H /diff_locallyP => [[derc diff]] CR.
-apply/holomorphicP/derivable1_diffP/diff_locallyP.
-pose Df := (fun h : C => h * ('D_1 f%:Rfun c : C)).
-have lDf : linear Df.  move=> t u v /=; rewrite /Df mulrDl -scalecE. congr (_ + _). 
-  by rewrite 3!scalecE mulrA.
-pose df : {linear R[i] -> R[i]} :=
-  HB.pack Df (GRing.isLinear.Build _ _ _ _ Df lDf).
-have cdf : continuous df by apply: mulrr_continuous.
-have lem : Df = 'd (f%:Rfun) (c : Rc). (* issue with notation *)
-  apply: funext => z; rewrite  /Df.
-  set x := Re z; set y := Im z.
-  have zeq : z = x *: 1 %:Rc + y *: 'i%:Rc.
-    rewrite [LHS]complexE/=; congr (_ + _).
-      by rewrite realC_alg.
-    by rewrite mulrC// scalecr.
-  rewrite [X in 'd _ _ X]zeq addrC linearP linearZ /= -!deriveE //.
-  rewrite -CR (scalerAl y) -scalecE !scalecr /=.
-  by rewrite zeq scalerDl !scalecr mulr1 !scalecE addrC.
-split.
- admit. (*apply: derc.*)
-have holo:  f \o shift c = cst (f c) + df +o_ ( 0 : C) id.
-  rewrite [LHS]diff /= lem.
-  congr (_ + _).
-  exact/esym/littleoCo. 
-by rewrite (diff_unique cdf holo) .
-
-(* TODO: fix Qed performance issue (which is due to the proof of `holo`).
-  6.519s *)
-Admitted.
-
 Lemma holomorphic_Rdiff (f : C -> C) (c : C) :
   (Rdifferentiable f c) /\ (CauchyRiemannEq f c) <-> (holomorphic f c).
 Proof.
@@ -495,7 +419,3 @@ by exact: holo_CauchyRiemann.
 Qed.
 
 End Holomorphe_der.
-
-Search "scale" "C".
-Search "scale" "c".
-Check scalerc.
