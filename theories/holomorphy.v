@@ -131,6 +131,7 @@ HB.export Rcomplex_NormedModType.
 Section Holomorphe_der.
 Variable R : realType.
 
+
 Local Notation sqrtr := Num.sqrt.
 Local Notation C := R[i].
 Local Notation Rc := (Rcomplex R). 
@@ -138,6 +139,27 @@ Check (Rcomplex R : normedModType _ R). (* why ? *)
 Check (Rcomplex R : vectType R).
 Check (Rcomplex R : normedVectType _ R).
 
+
+From mathcomp Require Import ssrAC.
+
+Lemma normRcomplex (x : R[i]) : `|x : Rc|%:C = `|x|.
+Proof.
+by []. 
+Qed.
+
+(* TODO: clean lemmas about scalec *)
+Lemma scaleCr (h : R) (c : R[i]): h *: (c : Rc) = h%:C *: (c : C^o).
+Proof.
+by rewrite  scalecE scalerc.
+Qed.
+
+(*
+Lemma scaleC1 (h : R) : h *: (1 : C^o) = h%:C.
+Proof.
+Admitted.
+*)
+
+(* TODO : put the h at the left *)
 Definition holomorphic (f : C -> C) (c : C) :=
   cvg ((fun (h : C) => h^-1 * (f (c + h) - f c)) @ 0^').
 
@@ -174,6 +196,20 @@ apply: funext => h /=.
 by rewrite -fmorphV realC_alg [X in f X]addrC /realC /= scalerc.
 Qed.
 
+Lemma Rdiffv (f : C -> C) (v c : C) :
+  lim ((fun h : C => h^-1 * ((f (c + h *: (v : C^o)) - f c))) @ (realC @ 0^'))
+  = 'D_v (f%:Rfun) c%:Rc.
+Proof.
+rewrite /derive.
+rewrite -[LHS]/(lim ((fun h : C => h^-1 * ((f (c + h *: (v : C^o)) - f c)))
+                  \o realC @ 0^')).
+suff ->: (fun h : C => h^-1 * (f (c + h *: (v : C^o)) - f c)) \o realC
+  = fun h : R => h^-1 *: ((f \o shift c) (h *: (v:Rc)) - f c)%:Rc.
+  by [].
+apply: funext => h /=.
+rewrite -fmorphV [X in f X]addrC /realC /= scalerc scaleCr.
+Admitted.
+
 Lemma Cdiff1 (f : C -> C) (c : C) :
   lim ((fun h : C => h^-1 * ((f (h + c) - f c))) @  0^')
   = 'D_1 (f : C^o -> C^o) c.
@@ -204,7 +240,6 @@ by rewrite -fmorphV realCZ [X in f X]addrC scalerc.
 Qed.
 
 
-From mathcomp Require Import ssrAC.
 
 Lemma mulOo [K : rcfType] [pT : pointedType] (F : filter_on pT)
     (h1 h2 f g : pT -> K^o) : [O_F h1 of f] * [o_F h2 of g] =o_F 
@@ -220,15 +255,6 @@ Lemma mulrox [K : rcfType] [pT : pointedType] (F : filter_on pT)
     (h2 f g : pT -> K^o) (x : pT) : f x * [o_F h2 of g] x =o_(x \near F) f x * h2 x.
 Proof. Admitted.
 
-Lemma normRcomplex (x : R[i]) : `|x : Rc|%:C = `|x|.
-Proof.
-by []. 
-Qed.
-
-(* TODO: clean lemmas about scalec *)
-Lemma scaleCr (h : R) (c : R[i]): h *: (c : Rc) = h%:C *: (c : C^o).
-Proof.
-Admitted.
 
 (*
 Lemma scaleC1 (h : R) : h *: (1 : C^o) = h%:C.
@@ -240,10 +266,10 @@ Admitted.
 Definition CauchyRiemannEq (f : C -> C) c :=
   'i * 'D_1 f%:Rfun c%:Rc = 'D_('i) f%:Rfun c%:Rc.
 
-Lemma RCdiff1 (f : C -> C) (c : C) :
-    differentiable (f%:Rfun) (c%:Rc) -> CauchyRiemannEq f c ->
-   'D_1 (f : C^o -> C^o) c = 'D_1 (f%:Rfun) c%:Rc. 
-Proof.
+
+Lemma is_derive_holo (f : C -> C) (c : C) :
+    Rdifferentiable f c -> CauchyRiemannEq f c ->
+    is_derive (c : C^o) 1 (f : C^o -> C^o) ('D_1 (f%:Rfun) c%:Rc). Proof.
 move => fdiff CR.
 rewrite -Cdiff1. 
 apply/cvg_lim => //= A.
@@ -287,13 +313,15 @@ near: t.  apply: nbhs_dnbhs_neq.
 Unshelve. all: by end_near. 
 Qed.*) Admitted.
 
+Lemma diff_CR_holo (f : C -> C) (c : C):
+  Rdifferentiable f c -> CauchyRiemannEq f c -> holomorphic f c.
+Proof. 
+by move=> /is_derive_holo /[apply] ?; exact/holomorphicP.
+Qed.
 
-
-(* should be generalized to equivalent norms *)
-(* but there is no way to state it for now *)
-Lemma littleoCo (h e : C -> C) (x : C) :
-   [o_x (e : C^o -> C^o) of (h : C^o -> C^o)] =
-   [o_x (e : Rc -> Rc) of (h : Rc -> Rc)].
+Lemma is_derive_Rdiff (f : C -> C) (c v : C):
+   holomorphic f c ->
+    is_derive (c%:Rc) v (f%:Rfun) ('D_v (f : C^o -> C^o) c). 
 Proof.
 suff heP : (h : C^o -> C^o) =o_x (e : C^o -> C^o) <->
            (h : Rc -> Rc) =o_x (e : Rc -> Rc).
@@ -326,7 +354,6 @@ rewrite (@diff_unique R _ (Rcomplex R) _ (Rcomplex R) _ df' _ _ eqdf).
   exact: linear_findim_continuous.
 exact: eqdf.
 Admitted.
-
 (*
   apply/eqaddoE.
   rewrite [LHS]holo.
@@ -340,7 +367,6 @@ exact: eqdf.
   3.684s *)
 Admitted. 
   m*)
-
 
 Lemma holo_CauchyRiemann (f : C -> C) c: holomorphic f c -> CauchyRiemannEq f c.
 Proof.
@@ -414,9 +440,10 @@ Admitted.
 Lemma holomorphic_Rdiff (f : C -> C) (c : C) :
   (Rdifferentiable f c) /\ (CauchyRiemannEq f c) <-> (holomorphic f c).
 Proof.
-split=> H; first exact: Diff_CR_holo.
-split; first exact: holo_differentiable.
-exact: holo_CauchyRiemann.
+split; first by move => [Rdiff CR]; exact: diff_CR_holo.
+split; first by exact: holo_differentiable.
+by exact: holo_CauchyRiemann.
 Qed.
+
 
 End Holomorphe_der.
