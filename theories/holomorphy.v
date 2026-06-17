@@ -1,8 +1,5 @@
-(* mathcomp analysis (c) 2017 Inria and AIST. License: CeCILL-C.              *)  
-From HB Require Import structures. 
-(*From mathcomp Require Import ssreflect ssrfun ssrbool fieldext falgebra vector.
-From mathcomp Require Import ssrnat eqtype seq choice fintype bigop order.
-From mathcomp Require Import ssralg ssrnum ssrfun matrix complex.*)
+(* mathcomp analysis (c) 2017 Inria and AIST. License: CeCILL-C.              *)
+From HB Require Import structures.
 From mathcomp Require Import boot order algebra complex.
 From mathcomp Require Import unstable boolp reals ereal derive.
 From mathcomp Require Import classical_sets functions interval_inference.
@@ -102,7 +99,7 @@ Qed.
 HB.instance Definition _ := isPseudoMetricNormedZmodule.Build _ _ (Rcomplex R).
 
 #[export] HB.instance Definition _ :=
-  PseudoMetricNormedZmod_Lmodule_isNormedModule.Build _ R (Rcomplex R) normcZ. 
+  PseudoMetricNormedZmod_Lmodule_isNormedModule.Build _ R (Rcomplex R) normcZ.
 
 Check (Rcomplex R : normedModType _ R). 
 
@@ -174,7 +171,7 @@ suff ->: (fun h : C => h^-1 * ((f (c + h) - f c))) =
          ((fun h : C => h^-1 * ((f \o shift c) (h *: (1 : C^o)) - f c))) by [].
 by apply: funext => h; rewrite complexA [X in f X]addrC.
 Qed.
-  
+
 
 Definition Rdifferentiable (f : C -> C) (c : C) := differentiable f%:Rfun c%:RC.
 
@@ -184,7 +181,7 @@ Lemma continuous_realC: continuous realC.
 Proof.
 move=> x A /= [] r /[dup] /realC_gt0 Rer0 /gt0_realC rRe H; exists (Re r) => //.
 by move=> z /= nz; apply: (H z%:C); rewrite /= -raddfB realC_norm rRe ltcR.
-Qed. 
+Qed.
 
 Lemma Rdiff1 (f : C -> C) (c : C) :
   lim ((fun h : C => h^-1 * ((f (c + h) - f c))) @ (realC @ 0^'))
@@ -219,13 +216,12 @@ Lemma Cdiff1 (f : C -> C) (c : C) :
   = 'D_1 (f : C^o -> C^o) c.
 Proof.
 rewrite /derive.
-rewrite -[LHS]/(lim ((fun h : C => h^-1 * ((f (h + c) - f c)))
-                   @ 0^')). 
-suff ->: (fun h : C => h^-1 * (f (h + c) - f c))  
+rewrite -[LHS]/(lim ((fun h : C => h^-1 * ((f (h + c) - f c))) @ 0^')).
+suff ->: (fun h : C => h^-1 * (f (h + c) - f c))
   = (fun h : C => h^-1 *: (( (f : C^o -> C^o) \o shift c) (h *: 1 : C^o) - f c) : C^o).
   by [].
 apply: funext => h /=.
-by rewrite scalecE scaler1. 
+by rewrite scalecE scaler1.
 Qed.
 
 
@@ -239,7 +235,7 @@ rewrite -[LHS]/(lim ((fun h : (R[i]) => h^-1 * (f (c + h * 'i) - f c))
 suff -> : (fun h : (R[i]) => h^-1 * (f (c + h * 'i) - f c)) \o realC
   = fun h : R => h^-1 *: ((f \o shift c) (h *: ('i%:RC)) - f c)%:RC.
   by [].
-apply: funext => h /=. 
+apply: funext => h /=.
 by rewrite -fmorphV scalerc [X in f X]addrC scalerc.
 Qed.
 
@@ -316,7 +312,7 @@ Qed.
 
 Lemma diff_CR_holo (f : C -> C) (c : C):
   Rdifferentiable f c -> CauchyRiemannEq f c -> holomorphic f c.
-Proof. 
+Proof.
 by move=> /is_derive_holo /[apply] ?; exact/holomorphicP.
 Qed.
 
