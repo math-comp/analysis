@@ -1,7 +1,7 @@
 (* mathcomp analysis (c) 2017 Inria and AIST. License: CeCILL-C.              *)
 From HB Require Import structures.
 From mathcomp Require Import boot order algebra complex.
-From mathcomp Require Import unstable boolp reals ereal derive.
+From mathcomp Require Import unstable_analysis boolp reals ereal derive.
 From mathcomp Require Import classical_sets functions interval_inference.
 From mathcomp Require Import topology normedtype landau.
 
