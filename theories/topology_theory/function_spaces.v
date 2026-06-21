@@ -172,6 +172,8 @@ Proof. by []. Qed.
 
 Section Product_Topology.
 
+(* cannot be instantiated by initial_fam_topology because of dependant product *)
+
 Definition product_topology_def I d (T : forall i : I, topologicalType (d i)) :=
   sup_topology (fun i => Topological.class
     (initial_topology (fun f : (forall i, T i) => f i))).
@@ -195,6 +197,8 @@ HB.instance Definition _ (Ii : countType) d (R : realType)
         (countableP _))).
 
 End Product_Topology.
+
+(* NB : equivalent to initial_fam_topology (fun x : U -> (f : (U -> V) -> f x ) *)
 
 Notation "{ 'ptws' U -> V }" := (prod_topology (fun _ : U => V)) : type_scope.
 Notation "{ 'ptws' , F --> f }" :=
