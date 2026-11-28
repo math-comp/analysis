@@ -476,7 +476,7 @@ move: a0; rewrite le_eqVlt => /predU1P[a0|a0].
     rewrite mule_gt0// lebesgue_measure_ball; first by rewrite addr_ge0// ltW.
     rewrite inver mulrn_eq0/= gt_eqF; first by rewrite addr_gt0.
     by rewrite lte_fin// invr_gt0// pmulrn_lgt0// addr_gt0.
-  exists (ball x d); first by split; [exact: ball_open|exact: ballxx].
+  exists (ball x d); first by split; [exact: metric_structure.ball_open|exact: ballxx].
   move=> y; rewrite /ball/= => xyd.
   have ? : ball x r `<=` ball y (r + d).
     move=> /= z; rewrite /ball/= => xzr; rewrite -(subrK x y) -(addrA (y - x)%R).
@@ -514,7 +514,7 @@ have axrdk : a%:E < (mu (ball x (r + d)))^-1 * k.
   rewrite -mulr_natl -ltr_pdivlMl// -ltrBrDl.
   by near: d; exact: nbhs_right_lt.
 exists (ball x d).
-  by split; [exact: ball_open|exact: ballxx].
+  by split; [exact: metric_structure.ball_open|exact: ballxx].
 move=> y; rewrite /ball/= => xyd.
 have ? : ball x r `<=` ball y (r + d).
   move=> /= z; rewrite /ball/= => xzr; rewrite -(subrK x y) -(addrA (y - x)%R).
@@ -572,7 +572,7 @@ have {}Kcmf : K `<=` cover [set i | HL f i > c%:E] (fun i => ball i (r_ i)).
 have {Kcmf}[D Dsub Kcover] : finite_subset_cover [set i | c%:E < HL f i]
     (fun i => ball i (r_ i)) K.
   move: cK; rewrite compact_cover => /(_ _ _ _ _ Kcmf); apply.
-  by move=> /= x cMfx; exact: ball_open.
+  by move=> /= x cMfx; exact: metric_structure.ball_open.
 have KDB : K `<=` cover [set` D] B.
   by apply: (subset_trans Kcover) => /= x [r Dr] rx; exists r.
 have is_ballB i : is_ball (B i) by exact: is_ball_ball.
@@ -991,13 +991,13 @@ have davgfEe : B k `&` [set x | (f_ k)^* x > e%:E] `<=` Ee.
     apply/seteqP; split => [x [Ex] /=|x [Ex] /=].
       rewrite (@lim_sup_davgB _ _ _ _ (B k))//.
       - rewrite open_nbhs_mem.
-        by split; [exact: ball_open|exact: Ex].
+        by split; [exact: metric_structure.ball_open|exact: Ex].
       - by move/measurable_EFinP : mf; apply: measurable_funS.
       - by apply: cg_B; rewrite inE.
     rewrite (@lim_sup_davgB _ _ _ _ (B k))//.
     - rewrite open_nbhs_mem.
-      by split; [exact: ball_open|exact: Ex].
-    - by move/measurable_EFinP : mf; apply: measurable_funS.
+      by split; [exact: metric_structure.ball_open|exact: Ex].
+    - by move/measurable_EFinP : mf; exact: measurable_funS.
     - by apply: cg_B; rewrite inE.
   move=> r /= [Er] efgnr; split => //.
   have {}efgnr := lt_le_trans efgnr (lim_sup_davgT_HL_maximal r (locf_g_B n)).
