@@ -16,9 +16,9 @@ From mathcomp Require Import cardinality set_interval reals real_interval
 (*                                                                            *)
 (* ```                                                                        *)
 (*         pinfty_nbhs == filter for +oo (for a numFieldType)                 *)
-(*                        Notation: +oo (ring_scope)                          *)
+(*                        Notations: +oo, +oo_R (ring_scope)                  *)
 (*         ninfty_nbhs == filter for -oo (for a numFieldType)                 *)
-(*                        Notation: -oo (ring_scope)                          *)
+(*                        Notation: -oo, -oo_R (ring_scope)                   *)
 (*       is_interval E == the set E is an interval                            *)
 (*  bigcup_ointsub U q == union of open real intervals included               *)
 (*                        in U and that contain the rational                  *)
@@ -289,7 +289,7 @@ Section infty_nbhs_instances.
 Context {R : numFieldType}.
 Implicit Types r : R.
 
-Global Instance proper_pinfty_nbhs : ProperFilter (pinfty_nbhs R).
+Global Instance proper_pinfty_nbhs : ProperFilter +oo_R.
 Proof.
 apply Build_ProperFilter_ex.
   by move=> P [M [Mreal MP]]; exists (M + 1); apply MP; rewrite ltrDl.
@@ -300,7 +300,7 @@ split=> /= [|P Q [MP [MPr gtMP]] [MQ [MQr gtMQ]] |P Q sPQ [M [Mr gtM]]].
 - by exists M; split => // ? /gtM /sPQ.
 Qed.
 
-Global Instance proper_ninfty_nbhs : ProperFilter (ninfty_nbhs R).
+Global Instance proper_ninfty_nbhs : ProperFilter (-oo_ R).
 Proof.
 apply Build_ProperFilter_ex.
   move=> P [M [Mr ltMP]]; exists (M - 1).
@@ -333,14 +333,14 @@ Proof. by apply: filterS (nbhs_ninfty_lt (@real0 _)); apply: ltr0_real. Qed.
 Lemma pinfty_ex_gt (m : R) (A : set R) : m \is Num.real ->
   (\forall k \near +oo, A k) -> exists2 M, m < M & A M.
 Proof.
-move=> m_real Agt; near (pinfty_nbhs R) => M.
+move=> m_real Agt; near +oo_R => M.
 by exists M; near: M => //; apply: nbhs_pinfty_gt.
 Unshelve. all: by end_near. Qed.
 
 Lemma pinfty_ex_ge (m : R) (A : set R) : m \is Num.real ->
   (\forall k \near +oo, A k) -> exists2 M, m <= M & A M.
 Proof.
-move=> m_real Agt; near (pinfty_nbhs R) => M.
+move=> m_real Agt; near +oo_R => M.
 by exists M; near: M => //; apply: nbhs_pinfty_ge.
 Unshelve. all: by end_near. Qed.
 

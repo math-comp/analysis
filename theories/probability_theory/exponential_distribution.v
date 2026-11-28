@@ -151,10 +151,10 @@ move=> rate0.
 have mEex : measurable_fun setT (EFin \o exponential_pdf rate).
   by apply/measurable_EFinP; exact: measurable_exponential_pdf.
 rewrite -(setUv `[0, +oo[%classic) ge0_integral_setU//=.
-  exact: measurableC.
-  by rewrite setUv.
-  by move=> x _; rewrite lee_fin exponential_pdf_ge0// ltW.
-  exact/disj_setPCl.
+- exact: measurableC.
+- by rewrite setUv.
+- by move=> x _; rewrite lee_fin exponential_pdf_ge0// ltW.
+- exact/disj_setPCl.
 rewrite [X in _ + X]integral0_eq ?adde0.
   by move=> x x0; rewrite /exponential_pdf patchE ifF// memNset.
 rewrite (@ge0_continuous_FTC2y _ _
@@ -165,7 +165,7 @@ rewrite (@ge0_continuous_FTC2y _ _
   rewrite (_ : (fun x => expR (- rate * x)) =
                (fun z => expR (- z)) \o (fun z => rate * z)).
     by apply: eq_fun => x; rewrite mulNr.
-  apply: (@cvg_comp _ _ _ _ _ _ (pinfty_nbhs R)); last exact: cvgr_expR.
+  apply: cvg_comp; last exact: cvgr_expR.
   exact: gt0_cvgMry.
 - by apply: cvgN; apply/cvg_at_right_filter; exact: cexpNM.
 - exact: derive1_exponential_pdf.

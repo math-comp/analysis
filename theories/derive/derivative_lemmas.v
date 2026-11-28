@@ -821,13 +821,12 @@ End ltr0_derive1_lt.
   end : core.
 
 Lemma ler0_derive1_nincry {R : realType} (f : R -> R) (a : R) :
-  (forall x, x \in `]a, +oo[%R -> derivable f x 1) ->
-  (forall x, x \in `]a, +oo[%R -> f^`() x <= 0) ->
-  {within `[a, +oo[, continuous f} ->
+    (forall x, x \in `]a, +oo[%R -> derivable f x 1) ->
+    (forall x, x \in `]a, +oo[%R -> f^`() x <= 0) ->
+    {within `[a, +oo[, continuous f} ->
   forall x y, a <= x -> x <= y -> f y <= f x.
 Proof.
-move=> df dfle0 cf x y ax xy.
-near (pinfty_nbhs R)%R => N.
+move=> df dfle0 cf x y ax xy; near +oo_R => N.
 apply: (@ler0_derive1_le_cc _ _ a N) => [r|r| | | | // ]; rewrite ?in_itv/=.
 - by move=> /andP[ar rN]; apply: df; rewrite !in_itv/= andbT ar.
 - by move=> /andP[ar rN]; apply: dfle0; rewrite !in_itv/= andbT ar.
@@ -837,13 +836,12 @@ apply: (@ler0_derive1_le_cc _ _ a N) => [r|r| | | | // ]; rewrite ?in_itv/=.
 Unshelve. all: end_near. Qed.
 
 Lemma ler0_derive1_nincrNy {R : realType} (f : R -> R) (b : R) :
-  (forall x, x \in `]-oo, b[%R -> derivable f x 1) ->
-  (forall x, x \in `]-oo, b[%R -> f^`() x <= 0) ->
-  {within `]-oo, b], continuous f} ->
+    (forall x, x \in `]-oo, b[%R -> derivable f x 1) ->
+    (forall x, x \in `]-oo, b[%R -> f^`() x <= 0) ->
+    {within `]-oo, b], continuous f} ->
   forall x y, x <= y -> y <= b -> f y <= f x.
 Proof.
-move=> df dfle0 cf x y xy yb.
-near (ninfty_nbhs R)%R => N.
+move=> df dfle0 cf x y xy yb; near -oo_R => N.
 apply: (@ler0_derive1_le_cc _ _ N b) => [r|r| | | | // ]; rewrite ?in_itv/=.
 - by move=> /andP[Nr rb]; apply: df; rewrite !in_itv/= rb.
 - by move=> /andP[Nr rb]; apply: dfle0; rewrite !in_itv/= rb.
@@ -853,9 +851,9 @@ by rewrite (le_trans xy)//= andbT.
 Unshelve. all: end_near. Qed.
 
 Lemma ger0_derive1_ndecr (R : realType) (f : R -> R) (a b : R) :
-  (forall x, x \in `]a, b[%R -> derivable f x 1) ->
-  (forall x, x \in `]a, b[%R -> 0 <= f^`() x) ->
-  {within `[a,b], continuous f} ->
+    (forall x, x \in `]a, b[%R -> derivable f x 1) ->
+    (forall x, x \in `]a, b[%R -> 0 <= f^`() x) ->
+    {within `[a,b], continuous f} ->
   forall x y, a <= x -> x <= y -> y <= b -> f x <= f y.
 Proof.
 move=> df dfge0 cf x y ax xy yb.
@@ -869,8 +867,7 @@ Lemma ger0_derive1_ndecry {R : realType} (f : R -> R) (a : R) :
   {within `[a, +oo[, continuous f} ->
   forall x y, a <= x -> x <= y -> f x <= f y.
 Proof.
-move=> df dfge0 cf x y ax xy.
-near (pinfty_nbhs R)%R => N.
+move=> df dfge0 cf x y ax xy; near +oo_R => N.
 apply: (@ger0_derive1_le_cc _ _ a N) => [r|r| | | | // ]; rewrite ?in_itv/=.
 - by move=> /andP[ar rN]; apply: df; rewrite !in_itv/= andbT ar.
 - by move=> /andP[ar rN]; apply: dfge0; rewrite !in_itv/= andbT ar.
@@ -885,8 +882,7 @@ Lemma ger0_derive1_ndecrNy {R : realType} (f : R -> R) (b : R) :
   {within `]-oo, b], continuous f} ->
   forall x y, x <= y -> y <= b -> f x <= f y.
 Proof.
-move=> df dfge0 cf x y xy yb.
-near (ninfty_nbhs R)%R => N.
+move=> df dfge0 cf x y xy yb; near -oo_R => N.
 apply: (@ger0_derive1_le_cc _ _ N b) => [r|r| | | | // ]; rewrite ?in_itv/=.
 - by move=> /andP[Nr rb]; apply: df; rewrite !in_itv/=.
 - by move=> /andP[Nr rb]; apply: dfge0; rewrite !in_itv/=.
