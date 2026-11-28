@@ -2101,17 +2101,15 @@ Qed.
 
 Section cvg_seq_bounded.
 Context {d : filter_display} {K : numFieldType} {V : normedModType d K}.
-Local Notation "'+oo'" := (@pinfty_nbhs K).
 
-Lemma cvg_seq_bounded (a : nat -> V) :
-  cvgn a -> bounded_fun a.
+Lemma cvg_seq_bounded (a : nat -> V) : cvgn a -> bounded_fun a.
 Proof.
 move=> /cvg_bounded/ex_bound => -[/= Moo] => -[N _ /(_ _) aM].
 have Moo_real : Moo \is Num.real by rewrite ger0_real ?(le_trans _ (aM N _))/=.
 rewrite /bounded_near /=; near=> M => n _.
-have [nN|nN]/= := leqP N n; first by apply: (le_trans (aM _ _)).
+have [nN|nN]/= := leqP N n; first exact: (le_trans (aM _ _)).
 move: n nN; suff /(_ (Ordinal _)) : forall n : 'I_N, `|a n| <= M by [].
-by near: M; apply: filter_forall => i; apply: nbhs_pinfty_ge.
+by near: M; apply: filter_forall => i; exact: nbhs_pinfty_ge.
 Unshelve. all: by end_near. Qed.
 
 End cvg_seq_bounded.

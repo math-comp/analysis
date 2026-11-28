@@ -1119,8 +1119,6 @@ Hypothesis (normm_s : forall k x, `|s k x| = `|k| * `|x|).
 (* - locally lipschitz => continuous at a point *)
 (* - lipschitz => uniformly continous *)
 
-Local Notation "'+oo'" := (@pinfty_nbhs R).
-
 Lemma linear_for_continuous (f : {linear U -> V | GRing.Scale.Law.sort s}) :
   (f : _ -> _) =O_ (0 : U) (cst (1 : R^o)) -> continuous f.
 Proof.
@@ -1130,7 +1128,7 @@ suff: \forall t \near x, `|f x - f t| < e%:num by [].
 rewrite (near_shift 0) /= subr0; near=> y => /=.
 rewrite -linearB opprD addrC addrNK linearN normrN; near: y.
 suff flip : \forall k \near +oo, forall x, `|f x| <= k * `|x|.
-  near +oo => k; near=> y.
+  near +oo_R => k; near=> y.
   rewrite (le_lt_trans (near flip k _ _)) // -ltr_pdivlMl.
     by near: k; exists 0.
   near: y; apply/nbhs_normP.

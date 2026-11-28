@@ -145,17 +145,13 @@ Let partial1_u_local_ub c (e : R) : 0 < e ->
   exists2 M : R, 0 < M &
     forall x0 y, x0 \in `](c - e), (c + e)[ -> `|('d1 u) x0 y| <= M.
 Proof.
-move=> e0 /=.
-near (pinfty_nbhs R) => M.
+move=> e0 /=; near +oo_R => M.
 exists M => // x y.
 rewrite in_itv/= => /andP[cex xce].
 rewrite partial1_u !mulNr normrN -!mulrA normrM ger0_norm//.
-rewrite -expRD exprMn_comm; first by rewrite /GRing.comm mulrC.
-rewrite -opprD.
-rewrite -{1}(mul1r (x ^+ 2)) -mulrDl.
+rewrite -expRD exprMn -opprD -{1}(mul1r (x ^+ 2)) -mulrDl.
 rewrite (@le_trans _ _ (2 * `|x * gauss_fun x|))//.
-  rewrite ler_pM2l// normrM [leRHS]normrM.
-  rewrite ler_wpM2l//.
+  rewrite ler_pM2l// normrM [leRHS]normrM ler_wpM2l//.
   do 2 rewrite ger0_norm ?expR_ge0//.
   by rewrite ler_expR// lerN2 ler_peMl ?sqr_ge0// lerDl sqr_ge0.
 rewrite normrM (ger0_norm (expR_ge0 _)).
