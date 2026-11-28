@@ -212,7 +212,6 @@
 
 - new subdirectory `derive`
   + new files `differential.v`, `derivable.v`, `directional_derive_lemmas.v`, `derive_matrix.v`
-- in `cardinality.v`:
 
 - in `exponential_distribution.v`:
   + lemma `exponential_prob_itvNy0`
