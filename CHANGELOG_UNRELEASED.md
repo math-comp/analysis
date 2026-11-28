@@ -224,6 +224,9 @@
   - definition `Gamma`.
   - lemmas `Gamma1`, `Gammar1`, `GammaS`.
 
+- in `ftc.v`:
+  + lemmas `parameterized_integralN`, `parameterized_integralN_continuous`
+
 ### Changed
 
 - in `lebesgue_integral_nonneg.v`, generalized and deprecated:
