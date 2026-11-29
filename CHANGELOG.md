@@ -11,14 +11,14 @@ Latest releases: [[1.20.0] - 2026-11-29](#1200---2026-11-29), [[1.19.0] - 2026-1
   + definition `supp`
   + lemmas `mem_supp`, `mem_suppP`, `memNsuppP`
 
-- in `classical_sets.v`
+- in `classical_sets.v`:
   + lemma `in1_mksetP`
 
 - in `filter.v`:
   + type `filter_display`
   + definition `with_fdisp`
 
-- in `topology_structure.v`
+- in `topology_structure.v`:
   + lemmas `basis_open_bigcup`, `continuous_on_basis`
   + lemma `closed_Ndense`
   + lemma `open_nbhs_mem`
@@ -59,11 +59,11 @@ Latest releases: [[1.20.0] - 2026-11-29](#1200---2026-11-29), [[1.19.0] - 2026-1
 - in `separation_axioms.v`:
   + lemma `separated_set1`
 
-- in `pseudometric_normed_Zmodule.v`
+- in `pseudometric_normed_Zmodule.v`:
   + lemma `nbhs0_add`
   + lemma `hausdorff_convextvs`
 
-- in `tvs.v`
+- in `tvs.v`:
   + lemmas `continuousfor0_continuous`, `closure_convextvs`, `closure_addset`
   + lemma `accessible_field`
   + lemma `hausdorff_init_convextvs`
@@ -74,13 +74,13 @@ Latest releases: [[1.20.0] - 2026-11-29](#1200---2026-11-29), [[1.19.0] - 2026-1
   + lemma `continuous_closedkernel`
   + definition `seminorm_display`
 
-- in `hahn_banach_theorem.v`
+- in `hahn_banach_theorem.v`:
   + definition `linepred` and `line`
   + lemma `line_linepred`
   + `subLmodule` structure on `line`
-  + lemma hahn_banach_extension_hausdorff
+  + lemma `hahn_banach_extension_hausdorff`
 
-- in `num_normedtype.v`
+- in `num_normedtype.v`:
   + definition `itvoo_basis`
   + lemma `itvoo_basis_is_basis`
 
@@ -101,16 +101,16 @@ Latest releases: [[1.20.0] - 2026-11-29](#1200---2026-11-29), [[1.19.0] - 2026-1
     `derivable_oo_LRcontinuousN`, `derivable_oo_LRcontinuous_shift`,
     `derivable_oo_LRcontinuousS`
 
-- in `lebesgue_integrable.v`
+- in `lebesgue_integrable.v`:
   + lemma `compact_continuous_Rintegrable`
 
-- in `lebesgue_Rintegral.v`
+- in `lebesgue_Rintegral.v`:
   + lemmas `Rintegral_gt0`, `Rintegral_gt0_itvcc`
 
 - in `exponential_distribution.v`:
   + lemma `exponential_prob_itvNy0`
 
-- new subdirectory `number_theory`
+- new subdirectory `number_theory`:
   + new file `number.v`
 
 - new file `uniform_metrizable.v`
@@ -228,7 +228,7 @@ Latest releases: [[1.20.0] - 2026-11-29](#1200---2026-11-29), [[1.19.0] - 2026-1
 
 - new file `gamma.v`:
   - definition `Gamma`.
-  - lemmas `Gamma1`, `Gammar1`, `GammaS`.
+  - lemmas `Gamma1`, `Gammar1`, `GammaS`
 
 ### Changed
 
@@ -285,7 +285,7 @@ Latest releases: [[1.20.0] - 2026-11-29](#1200---2026-11-29), [[1.19.0] - 2026-1
 - the contents of `derive.v` (old) have been transferred to `differential.v`
   (unless stated otherwise)
 
-- moved from `derive.v` (old) to `derivable.v`
+- moved from `derive.v` (old) to `derivable.v`:
   + definitions `derive`, `is_derive`
   + class `is_derive`
   + lemmas `derivable_nbhs`, `derivable_nbhsP`, `derivable_nbhsx`, `derivable_nbhsxP`,
@@ -297,7 +297,7 @@ Latest releases: [[1.20.0] - 2026-11-29](#1200---2026-11-29), [[1.19.0] - 2026-1
   + lemmas `deriv1E`, `diff1E`, `derivable1_diffP`, `derivable1P`,
     `diff_derivable`
 
-- moved from `derive.v` (old) to `directional_derive.v`
+- moved from `derive.v` (old) to `directional_derive.v`:
   + lemma `deriv1E`
   + lemma `derivable_within_continuous `
   + lemma `derivableP`

@@ -40,7 +40,7 @@ Definition edist (xy : X * X) : \bar R :=
 
 Lemma edist_ge0 (xy : X * X) : (0 <= edist xy)%E.
 Proof.
-by apply: le_ereal_inf_tmp => z [+ []] => _/posnumP[r] _ <-; rewrite lee_fin.
+by apply: le_ereal_inf => z [+ []] => _/posnumP[r] _ <-; rewrite lee_fin.
 Qed.
 Hint Resolve edist_ge0 : core.
 
@@ -57,7 +57,7 @@ Qed.
 Lemma edist_fin r (xy : X * X) :
   0 < r -> ball xy.1 r xy.2 -> (edist xy <= r%:E)%E.
 Proof.
-move: r => _/posnumP[r] => ?; rewrite -(ereal_inf1 r%:num%:E) ereal_inf_le_tmp//.
+move: r => _/posnumP[r] => ?; rewrite -(ereal_inf1 r%:num%:E) ereal_inf_le//.
 by move=> ? -> /=; exists r%:num; split.
 Qed.
 
@@ -212,7 +212,7 @@ Context {d} {R : realType} {T : pseudoMetricType d R} (A : set T).
 Definition edist_inf z := ereal_inf [set edist (z, a) | a in A].
 
 Lemma edist_inf_ge0 w : (0 <= edist_inf w)%E.
-Proof. by apply: le_ereal_inf_tmp => ? /= [? ? <-]. Qed.
+Proof. by apply: le_ereal_inf => ? /= [? ? <-]. Qed.
 Hint Resolve edist_inf_ge0 : core.
 
 Lemma edist_inf_neqNy w : (edist_inf w != -oo)%E.

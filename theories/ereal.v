@@ -586,7 +586,7 @@ Qed.
 
 Lemma ereal_inf_le : {homo @ereal_inf R : A B / A `<=` B >-> B <= A}.
 Proof.
-by move=> A B AB; apply: le_ereal_inf_tmp => x Bx; exact/ereal_inf_lbound/AB.
+by move=> A B AB; apply: le_ereal_inf => x Bx; exact/ereal_inf_lbound/AB.
 Qed.
 
 Lemma hasNub_ereal_sup (A : set R) : ~ has_ubound A ->

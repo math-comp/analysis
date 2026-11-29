@@ -1,4 +1,4 @@
-From Stdlib Require Import Nsatz.
+From Stdlib Require Import NsatzTactic.
 From mathcomp Require Import boot order ssralg ssrint ssrnum.
 From mathcomp Require Import boolp reals constructive_ereal.
 
