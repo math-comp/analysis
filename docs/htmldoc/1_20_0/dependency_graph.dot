@@ -1,0 +1,651 @@
+digraph dependencies {
+	node [colorscheme=paired12,
+		shape=box,
+		style="filled,rounded"
+	];
+	subgraph cluster_AnalysisStdlib {
+		graph [label=AnalysisStdlib];
+		"analysis_stdlib/Rstruct_topology"	[URL="mathcomp.analysis_stdlib.Rstruct_topology.html",
+			fillcolor=lightpink,
+			label=Rstruct_topology];
+		"analysis_stdlib/showcase/uniform_bigO"	[URL="mathcomp.analysis_stdlib/showcase.uniform_bigO.html",
+			fillcolor=lightpink,
+			label=uniform_bigO];
+	}
+	subgraph cluster_Classical {
+		graph [label=Classical];
+		"classical/all_classical"	[URL="mathcomp.classical.all_classical.html",
+			fillcolor=lightgrey,
+			label=all_classical];
+		"classical/boolp"	[URL="mathcomp.classical.boolp.html",
+			fillcolor=lightgrey,
+			label=boolp];
+		"classical/cardinality"	[URL="mathcomp.classical.cardinality.html",
+			fillcolor=lightgrey,
+			label=cardinality];
+		"classical/classical_orders"	[URL="mathcomp.classical.classical_orders.html",
+			fillcolor=lightgrey,
+			label=classical_orders];
+		"classical/classical_sets"	[URL="mathcomp.classical.classical_sets.html",
+			fillcolor=lightgrey,
+			label=classical_sets];
+		"classical/contra"	[URL="mathcomp.classical.contra.html",
+			fillcolor=lightgrey,
+			label=contra];
+		"classical/filter"	[URL="mathcomp.classical.filter.html",
+			fillcolor=lightgrey,
+			label=filter];
+		"classical/fsbigop"	[URL="mathcomp.classical.fsbigop.html",
+			fillcolor=lightgrey,
+			label=fsbigop];
+		"classical/functions"	[URL="mathcomp.classical.functions.html",
+			fillcolor=lightgrey,
+			label=functions];
+		"classical/mathcomp_compat"	[URL="mathcomp.classical.mathcomp_compat.html",
+			fillcolor=lightgrey,
+			label=mathcomp_compat];
+		"classical/set_interval"	[URL="mathcomp.classical.set_interval.html",
+			fillcolor=lightgrey,
+			label=set_interval];
+		"classical/internal_Eqdep_dec"	[URL="mathcomp.classical.internal_Eqdep_dec.html",
+			fillcolor=lightgrey,
+			label=internal_Eqdep_dec];
+		"classical/unstable"	[URL="mathcomp.classical.unstable.html",
+			fillcolor=lightgrey,
+			label=unstable];
+		"classical/wochoice"	[URL="mathcomp.classical.wochoice.html",
+			fillcolor=lightgrey,
+			label=wochoice];
+		"classical/mathcomp_extra"	[URL="mathcomp.classical.mathcomp_extra.html",
+			fillcolor=lightgrey,
+			label=mathcomp_extra];
+	}
+	subgraph cluster_ExperimentalReals {
+		graph [label=ExperimentalReals];
+		"experimental_reals/xfinmap"	[URL="mathcomp.experimental_reals.xfinmap.html",
+			fillcolor=cyan,
+			label=xfinmap];
+		"experimental_reals/discrete"	[URL="mathcomp.experimental_reals.discrete.html",
+			fillcolor=cyan,
+			label=discrete];
+		"experimental_reals/realseq"	[URL="mathcomp.experimental_reals.realseq.html",
+			fillcolor=cyan,
+			label=realseq];
+		"experimental_reals/realsum"	[URL="mathcomp.experimental_reals.realsum.html",
+			fillcolor=cyan,
+			label=realsum];
+		"experimental_reals/distr"	[URL="mathcomp.experimental_reals.distr.html",
+			fillcolor=cyan,
+			label=distr];
+	}
+	subgraph cluster_Reals {
+		graph [label=Reals];
+		"reals/constructive_ereal"	[URL="mathcomp.reals.constructive_ereal.html",
+			fillcolor=lightskyblue,
+			label=constructive_ereal];
+		"reals/reals"	[URL="mathcomp.reals.reals.html",
+			fillcolor=lightskyblue,
+			label=reals];
+		"reals/real_interval"	[URL="mathcomp.reals.real_interval.html",
+			fillcolor=lightskyblue,
+			label=real_interval];
+		"reals/prodnormedzmodule"	[URL="mathcomp.reals.prodnormedzmodule.html",
+			fillcolor=lightskyblue,
+			label=prodnormedzmodule];
+		"reals/all_reals"	[URL="mathcomp.reals.all_reals.html",
+			fillcolor=lightskyblue,
+			label=all_reals];
+		"reals_stdlib/Rstruct"	[URL="mathcomp.reals_stdlib.Rstruct.html",
+			fillcolor=lightskyblue,
+			label=Rstruct];
+		"reals_stdlib/nsatz_realtype"	[URL="mathcomp.reals_stdlib.nsatz_realtype.html",
+			fillcolor=lightskyblue,
+			label=nsatz_realtype];
+	}
+	subgraph cluster_Analysis {
+		graph [label=Analysis];
+		"theories/ereal"	[URL="mathcomp.analysis.ereal.html",
+			fillcolor=aquamarine,
+			label=ereal];
+		"theories/esum"	[URL="mathcomp.analysis.esum.html",
+			fillcolor=aquamarine,
+			label=esum];
+		"theories/numfun"	[URL="mathcomp.analysis.numfun.html",
+			fillcolor=aquamarine,
+			label=numfun];
+		"theories/landau"	[URL="mathcomp.analysis.landau.html",
+			fillcolor=aquamarine,
+			label=landau];
+		"theories/ess_sup_inf"	[URL="mathcomp.analysis.ess_sup_inf.html",
+			fillcolor=aquamarine,
+			label=ess_sup_inf];
+		"theories/sequences"	[URL="mathcomp.analysis.sequences.html",
+			fillcolor=aquamarine,
+			label=sequences];
+		"theories/cantor"	[URL="mathcomp.analysis.cantor.html",
+			fillcolor=aquamarine,
+			label=cantor];
+		"theories/convex"	[URL="mathcomp.analysis.convex.html",
+			fillcolor=aquamarine,
+			label=convex];
+		"theories/realfun"	[URL="mathcomp.analysis.realfun.html",
+			fillcolor=aquamarine,
+			label=realfun];
+		"theories/exp"	[URL="mathcomp.analysis.exp.html",
+			fillcolor=aquamarine,
+			label=exp];
+		"theories/ftc"	[URL="mathcomp.analysis.ftc.html",
+			fillcolor=aquamarine,
+			label=ftc];
+		"theories/borel_hierarchy"	[URL="mathcomp.analysis.borel_hierarchy.html",
+			fillcolor=aquamarine,
+			label=borel_hierarchy];
+		"theories/hoelder"	[URL="mathcomp.analysis.hoelder.html",
+			fillcolor=aquamarine,
+			label=hoelder];
+		"theories/kernel"	[URL="mathcomp.analysis.kernel.html",
+			fillcolor=aquamarine,
+			label=kernel];
+		"theories/gauss_integral"	[URL="mathcomp.analysis.gauss_integral.html",
+			fillcolor=aquamarine,
+			label=gauss_integral];
+		"theories/charge"	[URL="mathcomp.analysis.charge.html",
+			fillcolor=aquamarine,
+			label=charge];
+		"theories/all_analysis"	[URL="mathcomp.analysis.all_analysis.html",
+			fillcolor=aquamarine,
+			label=all_analysis];
+		"theories/showcase/summability"	[URL="mathcomp.analysis.showcase.summability.html",
+			fillcolor=aquamarine,
+			label=summability];
+	}
+	subgraph cluster_Derive {
+		graph [label=Derive];
+		"theories/derive/derive"	[URL="mathcomp.analysis.derive.derive.html",
+			fillcolor=aquamarine,
+			label=derive];
+		"theories/derive/differential"	[URL="mathcomp.analysis.derive.differential.html",
+			fillcolor=aquamarine,
+			label=differential];
+		"theories/derive/derivative"	[URL="mathcomp.analysis.derive.derivative.html",
+			fillcolor=aquamarine,
+			label=derivative];
+		"theories/derive/derivative_lemmas"	[URL="mathcomp.analysis.derive.derivative_lemmas.html",
+			fillcolor=aquamarine,
+			label=derivative_lemmas];
+		"theories/derive/derive_matrix"	[URL="mathcomp.analysis.derive.derive_matrix.html",
+			fillcolor=aquamarine,
+			label=derive_matrix];
+	}
+	subgraph cluster_ElementaryFunctions {
+		graph [label=ElementaryFunctions];
+		"theories/elementary_functions/trigonometry_functions"	[URL="mathcomp.analysis.elementary_functions.trigonometry_functions.html",
+			fillcolor=plum,
+			label=trigonometry_functions];
+		"theories/elementary_functions/trigonometry_integral"	[URL="mathcomp.analysis.elementary_functions.trigonometry_integral.html",
+			fillcolor=plum,
+			label=trigonometry_integral];
+		"theories/elementary_functions/trigo"	[URL="mathcomp.analysis.elementary_functions.trigo.html",
+			fillcolor=plum,
+			label=trigo];
+	}
+	subgraph cluster_FunctionalAnalysis {
+		graph [label=FunctionalAnalysis];
+		"theories/functional_analysis/hahn_banach_theorem"	[URL="mathcomp.analysis.functional_analysis.hahn_banach_theorem.html",
+			fillcolor=chartreuse,
+			label=hahn_banach_theorem];
+	}
+	subgraph cluster_Topology {
+		graph [label=Topology];
+		"theories/topology_theory/metric_structure"	[URL="mathcomp.analysis.topology_theory.metric_structure.html",
+			fillcolor=lightpink,
+			label=metric_structure];
+		"theories/topology_theory/num_topology"	[URL="mathcomp.analysis.topology_theory.num_topology.html",
+			fillcolor=lightpink,
+			label=num_topology];
+		"theories/topology_theory/pseudometric_structure"	[URL="mathcomp.analysis.topology_theory.pseudometric_structure.html",
+			fillcolor=lightpink,
+			label=pseudometric_structure];
+		"theories/topology_theory/topology_structure"	[URL="mathcomp.analysis.topology_theory.topology_structure.html",
+			fillcolor=lightpink,
+			label=topology_structure];
+		"theories/topology_theory/uniform_structure"	[URL="mathcomp.analysis.topology_theory.uniform_structure.html",
+			fillcolor=lightpink,
+			label=uniform_structure];
+		"theories/topology_theory/topology"	[URL="mathcomp.analysis.topology_theory.topology.html",
+			fillcolor=lightpink,
+			label=topology];
+		"theories/topology_theory/bool_topology"	[URL="mathcomp.analysis.topology_theory.bool_topology.html",
+			fillcolor=lightpink,
+			label=bool_topology];
+		"theories/topology_theory/compact"	[URL="mathcomp.analysis.topology_theory.compact.html",
+			fillcolor=lightpink,
+			label=compact];
+		"theories/topology_theory/connected"	[URL="mathcomp.analysis.topology_theory.connected.html",
+			fillcolor=lightpink,
+			label=connected];
+		"theories/topology_theory/discrete_topology"	[URL="mathcomp.analysis.topology_theory.discrete_topology.html",
+			fillcolor=lightpink,
+			label=discrete_topology];
+		"theories/topology_theory/edist"	[URL="mathcomp.analysis.topology_theory.edist.html",
+			fillcolor=lightpink,
+			label=edist];
+		"theories/topology_theory/function_spaces"	[URL="mathcomp.analysis.topology_theory.function_spaces.html",
+			fillcolor=lightpink,
+			label=function_spaces];
+		"theories/topology_theory/initial_topology"	[URL="mathcomp.analysis.topology_theory.initial_topology.html",
+			fillcolor=lightpink,
+			label=initial_topology];
+		"theories/topology_theory/matrix_topology"	[URL="mathcomp.analysis.topology_theory.matrix_topology.html",
+			fillcolor=lightpink,
+			label=matrix_topology];
+		"theories/topology_theory/nat_topology"	[URL="mathcomp.analysis.topology_theory.nat_topology.html",
+			fillcolor=lightpink,
+			label=nat_topology];
+		"theories/topology_theory/one_point_compactification"	[URL="mathcomp.analysis.topology_theory.one_point_compactification.html",
+			fillcolor=lightpink,
+			label=one_point_compactification];
+		"theories/topology_theory/order_topology"	[URL="mathcomp.analysis.topology_theory.order_topology.html",
+			fillcolor=lightpink,
+			label=order_topology];
+		"theories/topology_theory/product_topology"	[URL="mathcomp.analysis.topology_theory.product_topology.html",
+			fillcolor=lightpink,
+			label=product_topology];
+		"theories/topology_theory/quotient_topology"	[URL="mathcomp.analysis.topology_theory.quotient_topology.html",
+			fillcolor=lightpink,
+			label=quotient_topology];
+		"theories/topology_theory/separation_axioms"	[URL="mathcomp.analysis.topology_theory.separation_axioms.html",
+			fillcolor=lightpink,
+			label=separation_axioms];
+		"theories/topology_theory/sigT_topology"	[URL="mathcomp.analysis.topology_theory.sigT_topology.html",
+			fillcolor=lightpink,
+			label=sigT_topology];
+		"theories/topology_theory/subspace_topology"	[URL="mathcomp.analysis.topology_theory.subspace_topology.html",
+			fillcolor=lightpink,
+			label=subspace_topology];
+		"theories/topology_theory/subtype_topology"	[URL="mathcomp.analysis.topology_theory.subtype_topology.html",
+			fillcolor=lightpink,
+			label=subtype_topology];
+		"theories/topology_theory/supremum_topology"	[URL="mathcomp.analysis.topology_theory.supremum_topology.html",
+			fillcolor=lightpink,
+			label=supremum_topology];
+		"theories/topology_theory/uniform_metrizable"	[URL="mathcomp.analysis.topology_theory.uniform_metrizable.html",
+			fillcolor=lightpink,
+			label=uniform_metrizable];
+		"theories/topology_theory/weak_topology"	[URL="mathcomp.analysis.topology_theory.weak_topology.html",
+			fillcolor=lightpink,
+			label=weak_topology];
+		"theories/homotopy_theory/homotopy"	[URL="mathcomp.analysis.homotopy_theory.homotopy.html",
+			fillcolor=lightcoral,
+			label=homotopy];
+		"theories/homotopy_theory/continuous_path"	[URL="mathcomp.analysis.homotopy_theory.continuous_path.html",
+			fillcolor=lightcoral,
+			label=continuous_path];
+		"theories/homotopy_theory/wedge_sigT"	[URL="mathcomp.analysis.homotopy_theory.wedge_sigT.html",
+			fillcolor=lightcoral,
+			label=wedge_sigT];
+	}
+	subgraph cluster_LebesgueIntegral {
+		graph [label=LebesgueIntegral];
+		"theories/lebesgue_integral_theory/lebesgue_integral"	[URL="mathcomp.analysis.lebesgue_integral_theory.lebesgue_integral.html",
+			fillcolor=lightyellow,
+			label=lebesgue_integral];
+		"theories/lebesgue_integral_theory/simple_functions"	[URL="mathcomp.analysis.lebesgue_integral_theory.simple_functions.html",
+			fillcolor=lightyellow,
+			label=simple_functions];
+		"theories/lebesgue_integral_theory/lebesgue_integral_definition"	[URL="mathcomp.analysis.lebesgue_integral_theory.lebesgue_integral_definition.html",
+			fillcolor=lightyellow,
+			label=lebesgue_integral_definition];
+		"theories/lebesgue_integral_theory/measurable_fun_approximation"	[URL="mathcomp.analysis.lebesgue_integral_theory.measurable_fun_approximation.html",
+			fillcolor=lightyellow,
+			label=measurable_fun_approximation];
+		"theories/lebesgue_integral_theory/lebesgue_integral_monotone_convergence"	[URL="mathcomp.analysis.lebesgue_integral_theory.lebesgue_integral_monotone_convergence.html",
+			fillcolor=lightyellow,
+			label=lebesgue_integral_monotone_convergence];
+		"theories/lebesgue_integral_theory/lebesgue_integral_nonneg"	[URL="mathcomp.analysis.lebesgue_integral_theory.lebesgue_integral_nonneg.html",
+			fillcolor=lightyellow,
+			label=lebesgue_integral_nonneg];
+		"theories/lebesgue_integral_theory/lebesgue_integrable"	[URL="mathcomp.analysis.lebesgue_integral_theory.lebesgue_integrable.html",
+			fillcolor=lightyellow,
+			label=lebesgue_integrable];
+		"theories/lebesgue_integral_theory/lebesgue_integral_dominated_convergence"	[URL="mathcomp.analysis.lebesgue_integral_theory.lebesgue_integral_dominated_convergence.html",
+			fillcolor=lightyellow,
+			label=lebesgue_integral_dominated_convergence];
+		"theories/lebesgue_integral_theory/lebesgue_integral_under"	[URL="mathcomp.analysis.lebesgue_integral_theory.lebesgue_integral_under.html",
+			fillcolor=lightyellow,
+			label=lebesgue_integral_under];
+		"theories/lebesgue_integral_theory/lebesgue_Rintegral"	[URL="mathcomp.analysis.lebesgue_integral_theory.lebesgue_Rintegral.html",
+			fillcolor=lightyellow,
+			label=lebesgue_Rintegral];
+		"theories/lebesgue_integral_theory/lebesgue_integral_fubini"	[URL="mathcomp.analysis.lebesgue_integral_theory.lebesgue_integral_fubini.html",
+			fillcolor=lightyellow,
+			label=lebesgue_integral_fubini];
+		"theories/lebesgue_integral_theory/lebesgue_integral_differentiation"	[URL="mathcomp.analysis.lebesgue_integral_theory.lebesgue_integral_differentiation.html",
+			fillcolor=lightyellow,
+			label=lebesgue_integral_differentiation];
+		"theories/lebesgue_integral_theory/counting_lebesgue"	[URL="mathcomp.analysis.lebesgue_integral_theory.counting_lebesgue.html",
+			fillcolor=lightyellow,
+			label=counting_lebesgue];
+		"theories/lebesgue_integral_theory/radon_nikodym"	[URL="mathcomp.analysis.lebesgue_integral_theory.radon_nikodym.html",
+			fillcolor=lightyellow,
+			label=radon_nikodym];
+		"theories/lebesgue_integral_theory/giry"	[URL="mathcomp.analysis.lebesgue_integral_theory.giry.html",
+			fillcolor=lightyellow,
+			label=giry];
+	}
+	subgraph cluster_Measure {
+		graph [label=Measure];
+		"theories/measure_theory/measure"	[URL="mathcomp.analysis.measure_theory.measure.html",
+			fillcolor=orange,
+			label=measure];
+		"theories/measure_theory/measurable_structure"	[URL="mathcomp.analysis.measure_theory.measurable_structure.html",
+			fillcolor=orange,
+			label=measurable_structure];
+		"theories/measure_theory/measure_function"	[URL="mathcomp.analysis.measure_theory.measure_function.html",
+			fillcolor=orange,
+			label=measure_function];
+		"theories/measure_theory/measurable_function"	[URL="mathcomp.analysis.measure_theory.measurable_function.html",
+			fillcolor=orange,
+			label=measurable_function];
+		"theories/measure_theory/counting_measure"	[URL="mathcomp.analysis.measure_theory.counting_measure.html",
+			fillcolor=orange,
+			label=counting_measure];
+		"theories/measure_theory/dirac_measure"	[URL="mathcomp.analysis.measure_theory.dirac_measure.html",
+			fillcolor=orange,
+			label=dirac_measure];
+		"theories/measure_theory/probability_measure"	[URL="mathcomp.analysis.measure_theory.probability_measure.html",
+			fillcolor=orange,
+			label=probability_measure];
+		"theories/measure_theory/measure_negligible"	[URL="mathcomp.analysis.measure_theory.measure_negligible.html",
+			fillcolor=orange,
+			label=measure_negligible];
+		"theories/measure_theory/measure_extension"	[URL="mathcomp.analysis.measure_theory.measure_extension.html",
+			fillcolor=orange,
+			label=measure_extension];
+		"theories/measure_theory/signed_measure"	[URL="mathcomp.analysis.measure_theory.signed_measure.html",
+			fillcolor=orange,
+			label=signed_measure];
+	}
+	subgraph cluster_Normedtype {
+		graph [label=Normedtype];
+		"theories/normedtype_theory/normedtype"	[URL="mathcomp.analysis.normedtype_theory.normedtype.html",
+			fillcolor=lightgreen,
+			label=normedtype];
+		"theories/normedtype_theory/num_normedtype"	[URL="mathcomp.analysis.normedtype_theory.num_normedtype.html",
+			fillcolor=lightgreen,
+			label=num_normedtype];
+		"theories/normedtype_theory/matrix_normedtype"	[URL="mathcomp.analysis.normedtype_theory.matrix_normedtype.html",
+			fillcolor=lightgreen,
+			label=matrix_normedtype];
+		"theories/normedtype_theory/normed_module"	[URL="mathcomp.analysis.normedtype_theory.normed_module.html",
+			fillcolor=lightgreen,
+			label=normed_module];
+		"theories/normedtype_theory/pseudometric_normed_Zmodule"	[URL="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html",
+			fillcolor=lightgreen,
+			label=pseudometric_normed_Zmodule];
+		"theories/normedtype_theory/tvs"	[URL="mathcomp.analysis.normedtype_theory.tvs.html",
+			fillcolor=lightgreen,
+			label=tvs];
+		"theories/normedtype_theory/ereal_normedtype"	[URL="mathcomp.analysis.normedtype_theory.ereal_normedtype.html",
+			fillcolor=lightgreen,
+			label=ereal_normedtype];
+		"theories/normedtype_theory/complete_normed_module"	[URL="mathcomp.analysis.normedtype_theory.complete_normed_module.html",
+			fillcolor=lightgreen,
+			label=complete_normed_module];
+		"theories/normedtype_theory/urysohn"	[URL="mathcomp.analysis.normedtype_theory.urysohn.html",
+			fillcolor=lightgreen,
+			label=urysohn];
+		"theories/normedtype_theory/vitali_lemma"	[URL="mathcomp.analysis.normedtype_theory.vitali_lemma.html",
+			fillcolor=lightgreen,
+			label=vitali_lemma];
+	}
+	subgraph cluster_Number {
+		graph [label=Number];
+		"theories/number_theory/pi_irrational"	[URL="mathcomp.analysis.number_theory.pi_irrational.html",
+			fillcolor=chocolate,
+			label=pi_irrational];
+		"theories/number_theory/pnt"	[URL="mathcomp.analysis.number_theory.pnt.html",
+			fillcolor=chocolate,
+			label=pnt];
+	}
+	subgraph cluster_Probability {
+		graph [label=Probability];
+		"theories/probability_theory/random_variable"	[URL="mathcomp.analysis.probability_theory.random_variable.html",
+			fillcolor=gold,
+			label=random_variable];
+		"theories/probability_theory/bernoulli_distribution"	[URL="mathcomp.analysis.probability_theory.bernoulli_distribution.html",
+			fillcolor=gold,
+			label=bernoulli_distribution];
+		"theories/probability_theory/binomial_distribution"	[URL="mathcomp.analysis.probability_theory.binomial_distribution.html",
+			fillcolor=gold,
+			label=binomial_distribution];
+		"theories/probability_theory/uniform_distribution"	[URL="mathcomp.analysis.probability_theory.uniform_distribution.html",
+			fillcolor=gold,
+			label=uniform_distribution];
+		"theories/probability_theory/normal_distribution"	[URL="mathcomp.analysis.probability_theory.normal_distribution.html",
+			fillcolor=gold,
+			label=normal_distribution];
+		"theories/probability_theory/exponential_distribution"	[URL="mathcomp.analysis.probability_theory.exponential_distribution.html",
+			fillcolor=gold,
+			label=exponential_distribution];
+		"theories/probability_theory/poisson_distribution"	[URL="mathcomp.analysis.probability_theory.poisson_distribution.html",
+			fillcolor=gold,
+			label=poisson_distribution];
+		"theories/probability_theory/beta_distribution"	[URL="mathcomp.analysis.probability_theory.beta_distribution.html",
+			fillcolor=gold,
+			label=beta_distribution];
+		"theories/probability_theory/probability"	[URL="mathcomp.analysis.probability_theory.probability.html",
+			fillcolor=gold,
+			label=probability];
+		"theories/probability_theory/independence"	[URL="mathcomp.analysis.probability_theory.independence.html",
+			fillcolor=gold,
+			label=independence];
+		"theories/probability_theory/subpmf"	[URL="mathcomp.analysis.probability_theory.subpmf.html",
+			fillcolor=gold,
+			label=subpmf];
+	}
+	subgraph cluster_RealMeasure {
+		graph [label=RealMeasure];
+		"theories/real_measure/real_measure"	[URL="mathcomp.analysis.real_measure.real_measure.html",
+			fillcolor=coral,
+			label=real_measure];
+		"theories/real_measure/lebesgue_measure"	[URL="mathcomp.analysis.real_measure.lebesgue_measure.html",
+			fillcolor=coral,
+			label=lebesgue_measure];
+		"theories/real_measure/lebesgue_stieltjes_measure"	[URL="mathcomp.analysis.real_measure.lebesgue_stieltjes_measure.html",
+			fillcolor=coral,
+			label=lebesgue_stieltjes_measure];
+		"theories/real_measure/measurable_realfun"	[URL="mathcomp.analysis.real_measure.measurable_realfun.html",
+			fillcolor=coral,
+			label=measurable_realfun];
+	}
+	"classical/all_classical" -> "reals/prodnormedzmodule";
+	"classical/all_classical" -> "theories/topology_theory/topology_structure";
+	"classical/boolp" -> "classical/contra";
+	"classical/cardinality" -> "classical/fsbigop";
+	"classical/cardinality" -> "theories/measure_theory/measurable_structure";
+	"classical/classical_orders" -> "classical/all_classical";
+	"classical/classical_sets" -> "classical/functions";
+	"classical/contra" -> "classical/wochoice";
+	"classical/filter" -> "classical/all_classical";
+	"classical/fsbigop" -> "classical/filter";
+	"classical/functions" -> "classical/cardinality";
+	"classical/functions" -> "classical/set_interval";
+	"classical/mathcomp_compat" -> "classical/all_classical";
+	"classical/mathcomp_compat" -> "classical/mathcomp_extra";
+	"classical/set_interval" -> "classical/classical_orders";
+	"classical/set_interval" -> "classical/filter";
+	"classical/set_interval" -> "reals/reals";
+	"classical/internal_Eqdep_dec" -> "classical/boolp";
+	"classical/unstable" -> "classical/boolp";
+	"classical/wochoice" -> "classical/classical_sets";
+	"reals/constructive_ereal" -> "reals/real_interval";
+	"reals/constructive_ereal" -> "experimental_reals/realseq";
+	"reals/constructive_ereal" -> "reals_stdlib/nsatz_realtype";
+	"reals/reals" -> "reals/real_interval";
+	"reals/reals" -> "experimental_reals/discrete";
+	"reals/reals" -> "reals_stdlib/Rstruct";
+	"reals/reals" -> "reals_stdlib/nsatz_realtype";
+	"reals/reals" -> "theories/topology_theory/compact";
+	"reals/reals" -> "theories/topology_theory/uniform_metrizable";
+	"reals/reals" -> "theories/measure_theory/measurable_structure";
+	"reals/real_interval" -> "reals/all_reals";
+	"reals/all_reals" -> "theories/topology_theory/discrete_topology";
+	"experimental_reals/xfinmap" -> "experimental_reals/discrete";
+	"experimental_reals/discrete" -> "experimental_reals/realseq";
+	"experimental_reals/realseq" -> "experimental_reals/realsum";
+	"experimental_reals/realsum" -> "experimental_reals/distr";
+	"theories/ereal" -> "theories/topology_theory/edist";
+	"theories/esum" -> "experimental_reals/realsum";
+	"theories/esum" -> "theories/measure_theory/measure_function";
+	"theories/numfun" -> "theories/esum";
+	"theories/numfun" -> "theories/realfun";
+	"reals_stdlib/Rstruct" -> "analysis_stdlib/Rstruct_topology";
+	"theories/topology_theory/metric_structure" -> "theories/ereal";
+	"theories/topology_theory/num_topology" -> "theories/topology_theory/separation_axioms";
+	"theories/topology_theory/pseudometric_structure" -> "theories/topology_theory/compact";
+	"theories/topology_theory/pseudometric_structure" -> "theories/topology_theory/matrix_topology";
+	"theories/topology_theory/pseudometric_structure" -> "theories/topology_theory/uniform_metrizable";
+	"theories/topology_theory/topology_structure" -> "theories/topology_theory/uniform_structure";
+	"theories/topology_theory/topology_structure" -> "theories/topology_theory/connected";
+	"theories/topology_theory/topology_structure" -> "theories/topology_theory/quotient_topology";
+	"theories/topology_theory/uniform_structure" -> "theories/topology_theory/pseudometric_structure";
+	"theories/topology_theory/uniform_structure" -> "theories/topology_theory/supremum_topology";
+	"theories/landau" -> "theories/sequences";
+	"theories/landau" -> "theories/derive/differential";
+	"theories/normedtype_theory/normedtype" -> "theories/landau";
+	"theories/normedtype_theory/normedtype" -> "theories/functional_analysis/hahn_banach_theorem";
+	"theories/normedtype_theory/normedtype" -> "theories/showcase/summability";
+	"theories/topology_theory/topology" -> "theories/homotopy_theory/wedge_sigT";
+	"theories/topology_theory/topology" -> "theories/cantor";
+	"theories/topology_theory/topology" -> "theories/normedtype_theory/num_normedtype";
+	"theories/topology_theory/topology" -> "theories/convex";
+	"theories/topology_theory/bool_topology" -> "theories/topology_theory/topology";
+	"theories/topology_theory/compact" -> "theories/topology_theory/product_topology";
+	"theories/topology_theory/connected" -> "theories/topology_theory/subspace_topology";
+	"theories/topology_theory/discrete_topology" -> "theories/topology_theory/bool_topology";
+	"theories/topology_theory/discrete_topology" -> "theories/topology_theory/nat_topology";
+	"theories/topology_theory/discrete_topology" -> "theories/topology_theory/separation_axioms";
+	"theories/topology_theory/edist" -> "theories/topology_theory/topology";
+	"theories/topology_theory/function_spaces" -> "theories/topology_theory/topology";
+	"theories/topology_theory/initial_topology" -> "theories/topology_theory/one_point_compactification";
+	"theories/topology_theory/initial_topology" -> "theories/topology_theory/subspace_topology";
+	"theories/topology_theory/matrix_topology" -> "theories/topology_theory/num_topology";
+	"theories/topology_theory/nat_topology" -> "theories/topology_theory/topology";
+	"theories/topology_theory/one_point_compactification" -> "theories/topology_theory/separation_axioms";
+	"theories/topology_theory/order_topology" -> "theories/topology_theory/num_topology";
+	"theories/topology_theory/order_topology" -> "theories/topology_theory/discrete_topology";
+	"theories/topology_theory/order_topology" -> "theories/topology_theory/initial_topology";
+	"theories/topology_theory/order_topology" -> "theories/topology_theory/weak_topology";
+	"theories/topology_theory/product_topology" -> "theories/topology_theory/order_topology";
+	"theories/topology_theory/quotient_topology" -> "theories/topology_theory/topology";
+	"theories/topology_theory/separation_axioms" -> "theories/topology_theory/metric_structure";
+	"theories/topology_theory/separation_axioms" -> "theories/topology_theory/function_spaces";
+	"theories/topology_theory/sigT_topology" -> "theories/topology_theory/separation_axioms";
+	"theories/topology_theory/subspace_topology" -> "theories/topology_theory/sigT_topology";
+	"theories/topology_theory/subspace_topology" -> "theories/topology_theory/subtype_topology";
+	"theories/topology_theory/subtype_topology" -> "theories/topology_theory/topology";
+	"theories/topology_theory/supremum_topology" -> "theories/topology_theory/uniform_metrizable";
+	"theories/topology_theory/uniform_metrizable" -> "theories/topology_theory/separation_axioms";
+	"theories/homotopy_theory/continuous_path" -> "theories/homotopy_theory/homotopy";
+	"theories/homotopy_theory/wedge_sigT" -> "theories/homotopy_theory/continuous_path";
+	"theories/ess_sup_inf" -> "theories/hoelder";
+	"theories/measure_theory/measure" -> "theories/real_measure/lebesgue_stieltjes_measure";
+	"theories/real_measure/real_measure" -> "theories/ess_sup_inf";
+	"theories/real_measure/real_measure" -> "theories/borel_hierarchy";
+	"theories/real_measure/real_measure" -> "theories/lebesgue_integral_theory/simple_functions";
+	"theories/sequences" -> "theories/numfun";
+	"theories/sequences" -> "theories/number_theory/pnt";
+	"theories/cantor" -> "theories/all_analysis";
+	"theories/normedtype_theory/num_normedtype" -> "theories/normedtype_theory/pseudometric_normed_Zmodule";
+	"theories/normedtype_theory/num_normedtype" -> "theories/normedtype_theory/ereal_normedtype";
+	"theories/normedtype_theory/matrix_normedtype" -> "theories/normedtype_theory/normedtype";
+	"theories/normedtype_theory/normed_module" -> "theories/normedtype_theory/matrix_normedtype";
+	"theories/normedtype_theory/normed_module" -> "theories/normedtype_theory/complete_normed_module";
+	"theories/normedtype_theory/normed_module" -> "theories/normedtype_theory/urysohn";
+	"theories/normedtype_theory/normed_module" -> "theories/normedtype_theory/vitali_lemma";
+	"theories/normedtype_theory/pseudometric_normed_Zmodule" -> "theories/normedtype_theory/tvs";
+	"theories/normedtype_theory/tvs" -> "theories/normedtype_theory/normed_module";
+	"theories/normedtype_theory/ereal_normedtype" -> "theories/normedtype_theory/normed_module";
+	"theories/convex" -> "theories/normedtype_theory/tvs";
+	"theories/normedtype_theory/complete_normed_module" -> "theories/normedtype_theory/normedtype";
+	"theories/normedtype_theory/urysohn" -> "theories/normedtype_theory/normedtype";
+	"theories/normedtype_theory/vitali_lemma" -> "theories/normedtype_theory/normedtype";
+	"theories/realfun" -> "theories/exp";
+	"theories/realfun" -> "theories/real_measure/lebesgue_stieltjes_measure";
+	"theories/derive/derive" -> "theories/realfun";
+	"theories/derive/derive" -> "theories/measure_theory/signed_measure";
+	"theories/exp" -> "theories/elementary_functions/trigonometry_functions";
+	"theories/exp" -> "theories/real_measure/measurable_realfun";
+	"theories/elementary_functions/trigonometry_functions" -> "theories/elementary_functions/trigonometry_integral";
+	"theories/elementary_functions/trigonometry_functions" -> "analysis_stdlib/Rstruct_topology";
+	"theories/elementary_functions/trigonometry_integral" -> "theories/elementary_functions/trigo";
+	"theories/ftc" -> "theories/elementary_functions/trigonometry_integral";
+	"theories/ftc" -> "theories/probability_theory/exponential_distribution";
+	"theories/ftc" -> "theories/probability_theory/beta_distribution";
+	"theories/lebesgue_integral_theory/lebesgue_integral" -> "theories/ftc";
+	"theories/lebesgue_integral_theory/lebesgue_integral" -> "theories/hoelder";
+	"theories/lebesgue_integral_theory/lebesgue_integral" -> "theories/kernel";
+	"theories/lebesgue_integral_theory/lebesgue_integral" -> "theories/probability_theory/uniform_distribution";
+	"theories/lebesgue_integral_theory/lebesgue_integral" -> "theories/probability_theory/poisson_distribution";
+	"theories/lebesgue_integral_theory/lebesgue_integral" -> "theories/charge";
+	"theories/real_measure/lebesgue_measure" -> "theories/real_measure/real_measure";
+	"theories/elementary_functions/trigo" -> "theories/number_theory/pi_irrational";
+	"theories/elementary_functions/trigo" -> "theories/gauss_integral";
+	"theories/derive/differential" -> "theories/derive/derivative";
+	"theories/derive/derivative" -> "theories/derive/derivative_lemmas";
+	"theories/derive/derivative_lemmas" -> "theories/derive/derive_matrix";
+	"theories/derive/derive_matrix" -> "theories/derive/derive";
+	"theories/measure_theory/measurable_structure" -> "theories/measure_theory/measurable_function";
+	"theories/measure_theory/measure_function" -> "theories/measure_theory/counting_measure";
+	"theories/measure_theory/measure_function" -> "theories/measure_theory/dirac_measure";
+	"theories/measure_theory/measure_function" -> "theories/measure_theory/measure_negligible";
+	"theories/measure_theory/measurable_function" -> "theories/measure_theory/measure_function";
+	"theories/measure_theory/counting_measure" -> "theories/measure_theory/measure";
+	"theories/measure_theory/dirac_measure" -> "theories/measure_theory/probability_measure";
+	"theories/measure_theory/probability_measure" -> "theories/measure_theory/measure";
+	"theories/measure_theory/measure_negligible" -> "theories/measure_theory/measure_extension";
+	"theories/measure_theory/measure_negligible" -> "theories/measure_theory/signed_measure";
+	"theories/measure_theory/measure_extension" -> "theories/measure_theory/measure";
+	"theories/measure_theory/signed_measure" -> "theories/measure_theory/measure";
+	"theories/real_measure/lebesgue_stieltjes_measure" -> "theories/real_measure/measurable_realfun";
+	"theories/real_measure/measurable_realfun" -> "theories/real_measure/lebesgue_measure";
+	"theories/lebesgue_integral_theory/simple_functions" -> "theories/lebesgue_integral_theory/lebesgue_integral_definition";
+	"theories/lebesgue_integral_theory/simple_functions" -> "theories/lebesgue_integral_theory/measurable_fun_approximation";
+	"theories/lebesgue_integral_theory/lebesgue_integral_definition" -> "theories/lebesgue_integral_theory/lebesgue_integral_monotone_convergence";
+	"theories/lebesgue_integral_theory/measurable_fun_approximation" -> "theories/lebesgue_integral_theory/lebesgue_integral_monotone_convergence";
+	"theories/lebesgue_integral_theory/lebesgue_integral_monotone_convergence" -> "theories/lebesgue_integral_theory/lebesgue_integral_nonneg";
+	"theories/lebesgue_integral_theory/lebesgue_integral_monotone_convergence" -> "theories/lebesgue_integral_theory/counting_lebesgue";
+	"theories/lebesgue_integral_theory/lebesgue_integral_nonneg" -> "theories/lebesgue_integral_theory/lebesgue_integrable";
+	"theories/lebesgue_integral_theory/lebesgue_integrable" -> "theories/lebesgue_integral_theory/lebesgue_integral_dominated_convergence";
+	"theories/lebesgue_integral_theory/lebesgue_integrable" -> "theories/lebesgue_integral_theory/lebesgue_integral_fubini";
+	"theories/lebesgue_integral_theory/lebesgue_integral_dominated_convergence" -> "theories/lebesgue_integral_theory/lebesgue_Rintegral";
+	"theories/lebesgue_integral_theory/lebesgue_integral_under" -> "theories/lebesgue_integral_theory/lebesgue_integral";
+	"theories/lebesgue_integral_theory/lebesgue_Rintegral" -> "theories/lebesgue_integral_theory/lebesgue_integral_under";
+	"theories/lebesgue_integral_theory/lebesgue_Rintegral" -> "theories/lebesgue_integral_theory/lebesgue_integral_differentiation";
+	"theories/lebesgue_integral_theory/lebesgue_Rintegral" -> "theories/lebesgue_integral_theory/radon_nikodym";
+	"theories/lebesgue_integral_theory/lebesgue_integral_fubini" -> "theories/lebesgue_integral_theory/lebesgue_integral";
+	"theories/lebesgue_integral_theory/lebesgue_integral_fubini" -> "theories/lebesgue_integral_theory/giry";
+	"theories/lebesgue_integral_theory/lebesgue_integral_differentiation" -> "theories/lebesgue_integral_theory/lebesgue_integral";
+	"theories/lebesgue_integral_theory/counting_lebesgue" -> "theories/lebesgue_integral_theory/lebesgue_integral";
+	"theories/lebesgue_integral_theory/radon_nikodym" -> "theories/lebesgue_integral_theory/lebesgue_integral";
+	"theories/lebesgue_integral_theory/giry" -> "theories/probability_theory/subpmf";
+	"theories/hoelder" -> "theories/probability_theory/random_variable";
+	"theories/number_theory/pi_irrational" -> "theories/all_analysis";
+	"theories/probability_theory/random_variable" -> "theories/probability_theory/independence";
+	"theories/probability_theory/random_variable" -> "theories/probability_theory/subpmf";
+	"theories/probability_theory/bernoulli_distribution" -> "theories/probability_theory/binomial_distribution";
+	"theories/probability_theory/bernoulli_distribution" -> "theories/probability_theory/beta_distribution";
+	"theories/kernel" -> "theories/probability_theory/bernoulli_distribution";
+	"theories/kernel" -> "theories/probability_theory/independence";
+	"theories/probability_theory/binomial_distribution" -> "theories/probability_theory/probability";
+	"theories/probability_theory/uniform_distribution" -> "theories/probability_theory/beta_distribution";
+	"theories/probability_theory/normal_distribution" -> "theories/probability_theory/probability";
+	"theories/gauss_integral" -> "theories/probability_theory/normal_distribution";
+	"theories/probability_theory/exponential_distribution" -> "theories/probability_theory/probability";
+	"theories/probability_theory/poisson_distribution" -> "theories/probability_theory/probability";
+	"theories/probability_theory/beta_distribution" -> "theories/probability_theory/probability";
+	"theories/probability_theory/probability" -> "theories/all_analysis";
+	"theories/probability_theory/independence" -> "theories/probability_theory/probability";
+	"analysis_stdlib/Rstruct_topology" -> "analysis_stdlib/showcase/uniform_bigO";
+}
