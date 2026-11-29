@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="">
+
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>Module mathcomp.analysis.gamma</title>
+<meta name="description" content="Documentation of Coq module Mathcomp Analysis c637396 2026.11.28-23:51">
+<link  rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/markdown-it/dist/markdown-it.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/markdown-it-deflist/dist/markdown-it-deflist.min.js"></script>
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/coq.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/markdown-it-texmath/texmath.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/darkmode-js@1.5.7/lib/darkmode-js.min.js"></script>
+<link href="rocqnavi.css" rel="stylesheet" type="text/css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+<script src="rocqnavi.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/svg-pan-zoom@3.6.1/dist/svg-pan-zoom.min.js"></script>
+
+
+</head>
+
+<body onload="init()">
+
+  <main>
+    <div class="sidebar">
+      <h2>Files</h2>
+      <ul><li><details id="mathcomp"><summary>mathcomp</summary><ul><li><details id="mathcomp.analysis"><summary>analysis</summary><ul><li><details id="mathcomp.analysis.derive"><summary>derive</summary><ul><li><a href="mathcomp.analysis.derive.derivative.html">derivative</a></li><li><a href="mathcomp.analysis.derive.derivative_lemmas.html">derivative_lemmas</a></li><li><a href="mathcomp.analysis.derive.derive.html">derive</a></li><li><a href="mathcomp.analysis.derive.derive_matrix.html">derive_matrix</a></li><li><a href="mathcomp.analysis.derive.differential.html">differential</a></li></ul></details></li><li><details id="mathcomp.analysis.elementary_functions"><summary>elementary_functions</summary><ul><li><a href="mathcomp.analysis.elementary_functions.trigo.html">trigo</a></li><li><a href="mathcomp.analysis.elementary_functions.trigonometry_functions.html">trigonometry_functions</a></li><li><a href="mathcomp.analysis.elementary_functions.trigonometry_integral.html">trigonometry_integral</a></li></ul></details></li><li><details id="mathcomp.analysis.functional_analysis"><summary>functional_analysis</summary><ul><li><a href="mathcomp.analysis.functional_analysis.hahn_banach_theorem.html">hahn_banach_theorem</a></li></ul></details></li><li><details id="mathcomp.analysis.homotopy_theory"><summary>homotopy_theory</summary><ul><li><a href="mathcomp.analysis.homotopy_theory.continuous_path.html">continuous_path</a></li><li><a href="mathcomp.analysis.homotopy_theory.homotopy.html">homotopy</a></li><li><a href="mathcomp.analysis.homotopy_theory.wedge_sigT.html">wedge_sigT</a></li></ul></details></li><li><details id="mathcomp.analysis.lebesgue_integral_theory"><summary>lebesgue_integral_theory</summary><ul><li><a href="mathcomp.analysis.lebesgue_integral_theory.counting_lebesgue.html">counting_lebesgue</a></li><li><a href="mathcomp.analysis.lebesgue_integral_theory.giry.html">giry</a></li><li><a href="mathcomp.analysis.lebesgue_integral_theory.lebesgue_Rintegral.html">lebesgue_Rintegral</a></li><li><a href="mathcomp.analysis.lebesgue_integral_theory.lebesgue_integrable.html">lebesgue_integrable</a></li><li><a href="mathcomp.analysis.lebesgue_integral_theory.lebesgue_integral.html">lebesgue_integral</a></li><li><a href="mathcomp.analysis.lebesgue_integral_theory.lebesgue_integral_definition.html">lebesgue_integral_definition</a></li><li><a href="mathcomp.analysis.lebesgue_integral_theory.lebesgue_integral_differentiation.html">lebesgue_integral_differentiation</a></li><li><a href="mathcomp.analysis.lebesgue_integral_theory.lebesgue_integral_dominated_convergence.html">lebesgue_integral_dominated_convergence</a></li><li><a href="mathcomp.analysis.lebesgue_integral_theory.lebesgue_integral_fubini.html">lebesgue_integral_fubini</a></li><li><a href="mathcomp.analysis.lebesgue_integral_theory.lebesgue_integral_monotone_convergence.html">lebesgue_integral_monotone_convergence</a></li><li><a href="mathcomp.analysis.lebesgue_integral_theory.lebesgue_integral_nonneg.html">lebesgue_integral_nonneg</a></li><li><a href="mathcomp.analysis.lebesgue_integral_theory.lebesgue_integral_under.html">lebesgue_integral_under</a></li><li><a href="mathcomp.analysis.lebesgue_integral_theory.measurable_fun_approximation.html">measurable_fun_approximation</a></li><li><a href="mathcomp.analysis.lebesgue_integral_theory.radon_nikodym.html">radon_nikodym</a></li><li><a href="mathcomp.analysis.lebesgue_integral_theory.simple_functions.html">simple_functions</a></li></ul></details></li><li><details id="mathcomp.analysis.measure_theory"><summary>measure_theory</summary><ul><li><a href="mathcomp.analysis.measure_theory.counting_measure.html">counting_measure</a></li><li><a href="mathcomp.analysis.measure_theory.dirac_measure.html">dirac_measure</a></li><li><a href="mathcomp.analysis.measure_theory.measurable_function.html">measurable_function</a></li><li><a href="mathcomp.analysis.measure_theory.measurable_structure.html">measurable_structure</a></li><li><a href="mathcomp.analysis.measure_theory.measure.html">measure</a></li><li><a href="mathcomp.analysis.measure_theory.measure_extension.html">measure_extension</a></li><li><a href="mathcomp.analysis.measure_theory.measure_function.html">measure_function</a></li><li><a href="mathcomp.analysis.measure_theory.measure_negligible.html">measure_negligible</a></li><li><a href="mathcomp.analysis.measure_theory.probability_measure.html">probability_measure</a></li><li><a href="mathcomp.analysis.measure_theory.signed_measure.html">signed_measure</a></li></ul></details></li><li><details id="mathcomp.analysis.normedtype_theory"><summary>normedtype_theory</summary><ul><li><a href="mathcomp.analysis.normedtype_theory.complete_normed_module.html">complete_normed_module</a></li><li><a href="mathcomp.analysis.normedtype_theory.ereal_normedtype.html">ereal_normedtype</a></li><li><a href="mathcomp.analysis.normedtype_theory.matrix_normedtype.html">matrix_normedtype</a></li><li><a href="mathcomp.analysis.normedtype_theory.normed_module.html">normed_module</a></li><li><a href="mathcomp.analysis.normedtype_theory.normedtype.html">normedtype</a></li><li><a href="mathcomp.analysis.normedtype_theory.num_normedtype.html">num_normedtype</a></li><li><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html">pseudometric_normed_Zmodule</a></li><li><a href="mathcomp.analysis.normedtype_theory.tvs.html">tvs</a></li><li><a href="mathcomp.analysis.normedtype_theory.urysohn.html">urysohn</a></li><li><a href="mathcomp.analysis.normedtype_theory.vitali_lemma.html">vitali_lemma</a></li></ul></details></li><li><details id="mathcomp.analysis.number_theory"><summary>number_theory</summary><ul><li><a href="mathcomp.analysis.number_theory.pi_irrational.html">pi_irrational</a></li><li><a href="mathcomp.analysis.number_theory.pnt.html">pnt</a></li></ul></details></li><li><details id="mathcomp.analysis.probability_theory"><summary>probability_theory</summary><ul><li><a href="mathcomp.analysis.probability_theory.bernoulli_distribution.html">bernoulli_distribution</a></li><li><a href="mathcomp.analysis.probability_theory.beta_distribution.html">beta_distribution</a></li><li><a href="mathcomp.analysis.probability_theory.binomial_distribution.html">binomial_distribution</a></li><li><a href="mathcomp.analysis.probability_theory.exponential_distribution.html">exponential_distribution</a></li><li><a href="mathcomp.analysis.probability_theory.independence.html">independence</a></li><li><a href="mathcomp.analysis.probability_theory.normal_distribution.html">normal_distribution</a></li><li><a href="mathcomp.analysis.probability_theory.poisson_distribution.html">poisson_distribution</a></li><li><a href="mathcomp.analysis.probability_theory.probability.html">probability</a></li><li><a href="mathcomp.analysis.probability_theory.random_variable.html">random_variable</a></li><li><a href="mathcomp.analysis.probability_theory.subpmf.html">subpmf</a></li><li><a href="mathcomp.analysis.probability_theory.uniform_distribution.html">uniform_distribution</a></li></ul></details></li><li><details id="mathcomp.analysis.real_measure"><summary>real_measure</summary><ul><li><a href="mathcomp.analysis.real_measure.lebesgue_measure.html">lebesgue_measure</a></li><li><a href="mathcomp.analysis.real_measure.lebesgue_stieltjes_measure.html">lebesgue_stieltjes_measure</a></li><li><a href="mathcomp.analysis.real_measure.measurable_realfun.html">measurable_realfun</a></li><li><a href="mathcomp.analysis.real_measure.real_measure.html">real_measure</a></li></ul></details></li><li><details id="mathcomp.analysis.showcase"><summary>showcase</summary><ul><li><a href="mathcomp.analysis.showcase.summability.html">summability</a></li></ul></details></li><li><details id="mathcomp.analysis.topology_theory"><summary>topology_theory</summary><ul><li><a href="mathcomp.analysis.topology_theory.bool_topology.html">bool_topology</a></li><li><a href="mathcomp.analysis.topology_theory.compact.html">compact</a></li><li><a href="mathcomp.analysis.topology_theory.connected.html">connected</a></li><li><a href="mathcomp.analysis.topology_theory.discrete_topology.html">discrete_topology</a></li><li><a href="mathcomp.analysis.topology_theory.edist.html">edist</a></li><li><a href="mathcomp.analysis.topology_theory.function_spaces.html">function_spaces</a></li><li><a href="mathcomp.analysis.topology_theory.initial_topology.html">initial_topology</a></li><li><a href="mathcomp.analysis.topology_theory.matrix_topology.html">matrix_topology</a></li><li><a href="mathcomp.analysis.topology_theory.metric_structure.html">metric_structure</a></li><li><a href="mathcomp.analysis.topology_theory.nat_topology.html">nat_topology</a></li><li><a href="mathcomp.analysis.topology_theory.num_topology.html">num_topology</a></li><li><a href="mathcomp.analysis.topology_theory.one_point_compactification.html">one_point_compactification</a></li><li><a href="mathcomp.analysis.topology_theory.order_topology.html">order_topology</a></li><li><a href="mathcomp.analysis.topology_theory.product_topology.html">product_topology</a></li><li><a href="mathcomp.analysis.topology_theory.pseudometric_structure.html">pseudometric_structure</a></li><li><a href="mathcomp.analysis.topology_theory.quotient_topology.html">quotient_topology</a></li><li><a href="mathcomp.analysis.topology_theory.separation_axioms.html">separation_axioms</a></li><li><a href="mathcomp.analysis.topology_theory.sigT_topology.html">sigT_topology</a></li><li><a href="mathcomp.analysis.topology_theory.subspace_topology.html">subspace_topology</a></li><li><a href="mathcomp.analysis.topology_theory.subtype_topology.html">subtype_topology</a></li><li><a href="mathcomp.analysis.topology_theory.supremum_topology.html">supremum_topology</a></li><li><a href="mathcomp.analysis.topology_theory.topology.html">topology</a></li><li><a href="mathcomp.analysis.topology_theory.topology_structure.html">topology_structure</a></li><li><a href="mathcomp.analysis.topology_theory.uniform_metrizable.html">uniform_metrizable</a></li><li><a href="mathcomp.analysis.topology_theory.uniform_structure.html">uniform_structure</a></li><li><a href="mathcomp.analysis.topology_theory.weak_topology.html">weak_topology</a></li></ul></details></li><li><a href="mathcomp.analysis.all_analysis.html">all_analysis</a></li><li><a href="mathcomp.analysis.borel_hierarchy.html">borel_hierarchy</a></li><li><a href="mathcomp.analysis.cantor.html">cantor</a></li><li><a href="mathcomp.analysis.charge.html">charge</a></li><li><a href="mathcomp.analysis.convex.html">convex</a></li><li><a href="mathcomp.analysis.ereal.html">ereal</a></li><li><a href="mathcomp.analysis.ess_sup_inf.html">ess_sup_inf</a></li><li><a href="mathcomp.analysis.esum.html">esum</a></li><li><a href="mathcomp.analysis.exp.html">exp</a></li><li><a href="mathcomp.analysis.ftc.html">ftc</a></li><li><a href="mathcomp.analysis.gauss_integral.html">gauss_integral</a></li><li><a href="mathcomp.analysis.hoelder.html">hoelder</a></li><li><a href="mathcomp.analysis.kernel.html">kernel</a></li><li><a href="mathcomp.analysis.landau.html">landau</a></li><li><a href="mathcomp.analysis.numfun.html">numfun</a></li><li><a href="mathcomp.analysis.realfun.html">realfun</a></li><li><a href="mathcomp.analysis.sequences.html">sequences</a></li></ul></details></li><li><details id="mathcomp.analysis_stdlib"><summary>analysis_stdlib</summary><ul><li><details id="mathcomp.analysis_stdlib.showcase"><summary>showcase</summary><ul><li><a href="mathcomp.analysis_stdlib.showcase.uniform_bigO.html">uniform_bigO</a></li></ul></details></li><li><a href="mathcomp.analysis_stdlib.Rstruct_topology.html">Rstruct_topology</a></li></ul></details></li><li><details id="mathcomp.classical"><summary>classical</summary><ul><li><a href="mathcomp.classical.all_classical.html">all_classical</a></li><li><a href="mathcomp.classical.boolp.html">boolp</a></li><li><a href="mathcomp.classical.cardinality.html">cardinality</a></li><li><a href="mathcomp.classical.classical_orders.html">classical_orders</a></li><li><a href="mathcomp.classical.classical_sets.html">classical_sets</a></li><li><a href="mathcomp.classical.contra.html">contra</a></li><li><a href="mathcomp.classical.filter.html">filter</a></li><li><a href="mathcomp.classical.fsbigop.html">fsbigop</a></li><li><a href="mathcomp.classical.functions.html">functions</a></li><li><a href="mathcomp.classical.internal_Eqdep_dec.html">internal_Eqdep_dec</a></li><li><a href="mathcomp.classical.mathcomp_compat.html">mathcomp_compat</a></li><li><a href="mathcomp.classical.mathcomp_extra.html">mathcomp_extra</a></li><li><a href="mathcomp.classical.set_interval.html">set_interval</a></li><li><a href="mathcomp.classical.unstable.html">unstable</a></li><li><a href="mathcomp.classical.wochoice.html">wochoice</a></li></ul></details></li><li><details id="mathcomp.experimental_reals"><summary>experimental_reals</summary><ul><li><a href="mathcomp.experimental_reals.discrete.html">discrete</a></li><li><a href="mathcomp.experimental_reals.distr.html">distr</a></li><li><a href="mathcomp.experimental_reals.realseq.html">realseq</a></li><li><a href="mathcomp.experimental_reals.realsum.html">realsum</a></li><li><a href="mathcomp.experimental_reals.xfinmap.html">xfinmap</a></li></ul></details></li><li><details id="mathcomp.reals"><summary>reals</summary><ul><li><a href="mathcomp.reals.all_reals.html">all_reals</a></li><li><a href="mathcomp.reals.constructive_ereal.html">constructive_ereal</a></li><li><a href="mathcomp.reals.prodnormedzmodule.html">prodnormedzmodule</a></li><li><a href="mathcomp.reals.real_interval.html">real_interval</a></li><li><a href="mathcomp.reals.reals.html">reals</a></li></ul></details></li><li><details id="mathcomp.reals_stdlib"><summary>reals_stdlib</summary><ul><li><a href="mathcomp.reals_stdlib.Rstruct.html">Rstruct</a></li><li><a href="mathcomp.reals_stdlib.nsatz_realtype.html">nsatz_realtype</a></li></ul></details></li></ul></details></li></ul>
+    </div>
+
+  <div class="resizer resizer-left"></div>
+
+  <div class="coq">
+
+    <div class="content">
+      <h1 class="title">Module mathcomp.analysis.gamma</h1>
+<span class="vernacular">From</span><span class="id"> HB</span><span class="vernacular"> Require</span><span class="vernacular"> Import</span><span class="id"> structures</span>.<br>
+<span class="vernacular">From</span><span class="id"> mathcomp</span><span class="vernacular"> Require</span><span class="vernacular"> Import</span><span class="id"> boot</span><span class="id"> order</span><span class="id"> algebra</span><span class="id"> interval</span><span class="id"> interval_inference</span>.<br>
+<span class="vernacular">From</span><span class="id"> mathcomp</span><span class="vernacular"> Require</span><span class="vernacular"> Import</span><span class="id"> boolp</span><span class="id"> classical_sets</span><span class="id"> cardinality</span><span class="id"> reals</span>.<br>
+<span class="vernacular">From</span><span class="id"> mathcomp</span><span class="vernacular"> Require</span><span class="vernacular"> Import</span><span class="id"> topology</span><span class="id"> normedtype</span><span class="id"> ereal</span><span class="id"> sequences</span><span class="id"> exp</span>.<br>
+<span class="vernacular">From</span><span class="id"> mathcomp</span><span class="vernacular"> Require</span><span class="vernacular"> Import</span><span class="id"> derive</span><span class="id"> measure</span><span class="id"> lebesgue_measure</span><span class="id"> lebesgue_integral</span>.<br>
+<span class="vernacular">From</span><span class="id"> mathcomp</span><span class="vernacular"> Require</span><span class="vernacular"> Import</span><span class="id"> ftc</span><span class="id"> realfun</span><span class="id"> probability</span>.<br>
+<br>
+<div class="ssrdoc md">
+# The Gamma function
+
+`Gamma`
+: the Gamma function
+
+</div>
+<br>
+<span class="gallina-kwd">Set</span><span class="vernacular"> Implicit</span><span class="vernacular"> Arguments</span>.<br>
+<span class="vernacular">Unset</span><span class="vernacular"> Strict</span><span class="vernacular"> Implicit</span>.<br>
+<span class="vernacular">Unset</span><span class="vernacular"> Printing</span><span class="vernacular"> Implicit</span><span class="vernacular"> Defensive</span>.<br>
+<br>
+<span class="vernacular">Import</span><span class="id"> Order</span>.<span class="id">TTheory</span><span class="id"> GRing</span>.<span class="id">Theory</span><span class="id"> Num</span>.<span class="id">Def</span><span class="id"> Num</span>.<span class="id">Theory</span>.<br>
+<span class="vernacular">Import</span><span class="id"> numFieldTopology</span>.<span class="vernacular">Exports</span>.<br>
+<br>
+<span class="vernacular">Local</span><span class="vernacular"> Open</span><span class="vernacular"> Scope</span><span class="id"> classical_set_scope</span>.<br>
+<span class="vernacular">Local</span><span class="vernacular"> Open</span><span class="vernacular"> Scope</span><span class="id"> ring_scope</span>.<br>
+<br>
+<div class="block section">
+<span class="vernacular">Section Gamma.</span><br>
+<span class="vernacular">Context</span><span class="id"> {R</span><span class="id"> :</span><span class="id"> realType}</span>.<br>
+<span class="vernacular">Import</span><span class="id"> MeasurableR</span>.<br>
+<br>
+<span class="vernacular">Notation</span><span class="id"> mu</span><span class="id"> :=</span><span class="id"> lebesgue_measure</span>.<br>
+<br>
+<span class="vernacular">Definition</span><span class="id"> Gamma</span>&nbsp;(<span class="id">a</span><span class="id"> :</span><span class="id"> R</span>)<span class="id"> :</span><span class="id"> \bar</span><span class="id"> R</span><span class="id"> :=</span><br>
+&nbsp;&nbsp;(<span class="id">\int[mu]_</span>(<span class="id">x</span><span class="gallina-kwd"> in</span><span class="id"> `[0%R,</span><span class="id"> +oo[</span>)&nbsp;(<span class="id">x`^</span>&nbsp;(<span class="id">a</span><span class="id"> -</span><span class="id"> 1</span>)<span class="id"> *</span><span class="id"> expR</span>&nbsp;(<span class="id">-</span><span class="id"> x</span>))<span class="id">%:E</span>)<span class="id">%E</span>.<br>
+<br>
+<span class="vernacular">Lemma</span><span class="id"> Gamma1</span><span class="id"> :</span><span class="id"> Gamma</span><span class="id"> 1</span><span class="id"> =</span><span class="id"> 1%E</span>.<br>
+<details>
+<summary class="toggleproof">Proof.</summary>
+<div class="proofscript">
+<span class="id">transitivity</span>&nbsp;(<span class="id">@exponential_prob</span><span class="id"> R</span><span class="id"> 1</span><span class="id"> `[0,</span><span class="id"> +oo[</span>).<br>
+&nbsp;&nbsp;<span class="id">apply:</span><span class="id"> eq_integral</span><span class="id"> =&gt;</span><span class="id"> x;</span><span class="id"> rewrite</span><span class="id"> inE/=</span><span class="id"> in_itv/=</span><span class="id"> =&gt;</span><span class="id"> /andP[x0</span><span class="id"> _]</span>.<br>
+&nbsp;&nbsp;<span class="id">by</span><span class="id"> rewrite</span><span class="id"> subrr</span><span class="id"> powRr0</span><span class="id"> exponential_pdfE//</span><span class="id"> mulN1r</span>.<br>
+<span class="id">transitivity</span>&nbsp;(<span class="id">@exponential_prob</span><span class="id"> R</span><span class="id"> 1</span><span class="id"> setT</span>)<span class="id"> =&gt;</span><span class="id"> /=;</span><span class="id"> last</span><span class="id"> exact:</span><span class="id"> probability_setT</span>.<br>
+<span class="id">rewrite</span><span class="id"> -[LHS]addr0</span><span class="id"> -</span>(<span class="id">setUv</span><span class="id"> `[0,</span><span class="id"> +oo[</span>)<span class="id"> measureU//=</span>.<br>
+<span class="id">-</span><span class="id"> exact:</span><span class="id"> measurableC</span>.<br>
+<span class="id">-</span><span class="id"> exact:</span><span class="id"> setICr</span>.<br>
+<span class="id">-</span><span class="id"> by</span><span class="id"> rewrite</span><span class="id"> setCitv/=</span><span class="id"> [X</span><span class="gallina-kwd"> in</span><span class="id"> _</span><span class="id"> `|`</span><span class="id"> X]set_itv_ge//</span><span class="id"> setU0</span><span class="id"> exponential_prob_itvNy0</span>.<br>
+Qed.</div></details>
+<br>
+<span class="vernacular">Let</span><span class="id"> fy0</span><span class="id"> a</span><span class="id"> :</span><span class="id"> x</span><span class="id"> `^</span><span class="id"> a</span><span class="id"> *</span><span class="id"> -</span><span class="id"> expR</span>&nbsp;(<span class="id">-</span><span class="id"> x</span>)<span class="id"> @[x</span><span class="id"> --&gt;</span><span class="id"> +oo]</span><span class="id"> --&gt;</span>&nbsp;(<span class="id">0:R</span>).<br>
+<details>
+<summary class="toggleproof">Proof.</summary>
+<div class="proofscript">
+<span class="id">rewrite</span><span class="id"> -[X</span><span class="gallina-kwd"> in</span><span class="id"> _</span><span class="id"> --&gt;</span><span class="id"> X]opprK</span>.<br>
+<span class="id">under</span><span class="id"> eq_fun</span><span class="id"> do</span><span class="id"> rewrite</span><span class="id"> mulrN</span>.<br>
+<span class="id">apply:</span><span class="id"> cvgN;</span><span class="id"> rewrite</span><span class="id"> oppr0</span>.<br>
+<span class="id">under</span><span class="id"> eq_fun</span><span class="id"> do</span><span class="id"> rewrite</span><span class="id"> -mulN1r</span>.<br>
+<span class="id">exact:</span><span class="id"> powRMexpR_cvgr0</span>.<br>
+Qed.</div></details>
+<br>
+<span class="vernacular">Lemma</span><span class="id"> Gammar1</span><span class="id"> a</span><span class="id"> :</span><span class="id"> 1</span><span class="id"> &lt;=</span><span class="id"> a</span><span class="id"> -&gt;</span>&nbsp;(<span class="id">Gamma</span>&nbsp;(<span class="id">a</span><span class="id"> +</span><span class="id"> 1</span>)<span class="id"> =</span><span class="id"> a%:E</span><span class="id"> *</span><span class="id"> Gamma</span><span class="id"> a</span>)<span class="id">%E</span>.<br>
+<details>
+<summary class="toggleproof">Proof.</summary>
+<div class="proofscript">
+<span class="id">move=&gt;</span><span class="id"> a1;</span><span class="id"> have</span><span class="id"> a0</span><span class="id"> :</span><span class="id"> 0</span><span class="id"> &lt;</span><span class="id"> a</span><span class="id"> by</span><span class="id"> exact:</span><span class="id"> lt_le_trans</span><span class="id"> a1</span>.<br>
+<span class="id">have</span><span class="id"> dxa1</span><span class="id"> :</span><span class="id"> {in</span><span class="id"> `]0,</span><span class="id"> +oo[%R,</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;(<span class="gallina-kwd">fun</span><span class="id"> x</span><span class="id"> :</span><span class="id"> R</span><span class="id"> =&gt;</span><span class="id"> x</span><span class="id"> `^</span><span class="id"> a</span>)<span class="id"> ^`</span>()<span class="id">%classic</span><span class="id"> =1</span>&nbsp;(<span class="gallina-kwd">fun</span><span class="id"> x</span><span class="id"> =&gt;</span><span class="id"> a</span><span class="id"> *</span><span class="id"> x</span><span class="id"> `^</span>&nbsp;(<span class="id">a</span><span class="id"> -</span><span class="id"> 1</span>))<span class="id">}</span>.<br>
+&nbsp;&nbsp;<span class="id">exact:</span><span class="id"> powR_derive1</span>.<br>
+<span class="id">have</span><span class="id"> dex</span><span class="id"> :</span><span class="id"> {in</span><span class="id"> `]0,</span><span class="id"> +oo[%R,</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;(<span class="gallina-kwd">fun</span><span class="id"> x</span><span class="id"> :</span><span class="id"> R</span><span class="id"> =&gt;</span><span class="id"> -</span><span class="id"> expR</span>&nbsp;(<span class="id">-</span><span class="id"> x</span>))<span class="id"> ^`</span>()<span class="id">%classic</span><span class="id"> =1</span>&nbsp;(<span class="id">expR</span><span class="id"> \o</span><span class="id"> -%R</span>)<span class="id">}</span>.<br>
+&nbsp;&nbsp;<span class="id">by</span><span class="id"> move=&gt;</span><span class="id"> x</span><span class="id"> _;</span><span class="id"> rewrite</span><span class="id"> derive1E</span><span class="id"> derive_val</span><span class="id"> mulrN</span><span class="id"> mulr1</span><span class="id"> opprK</span>.<br>
+<span class="id">rewrite</span><span class="id"> /Gamma</span><span class="id"> addrK</span>.<br>
+<span class="id">rewrite</span>&nbsp;(<span class="id">integration_by_partsy_le0_ge0</span><span class="id"> _</span><span class="id"> _</span><span class="id"> dex</span><span class="id"> _</span><span class="id"> _</span><span class="id"> dxa1</span>&nbsp;(<span class="id">fy0</span><span class="id"> a</span>)).<br>
+<span class="id">-</span><span class="id"> by</span><span class="id"> apply:</span><span class="id"> continuous_subspaceT</span><span class="id"> =&gt;</span><span class="id"> ?;</span><span class="id"> exact/</span>(<span class="id">cvg_compNP</span><span class="id"> expR</span>)<span class="id">/continuous_expR</span>.<br>
+<span class="id">-</span><span class="id"> apply:</span><span class="id"> derivable_oy_RcontinuousN;</span><span class="id"> split</span>.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="id">move=&gt;</span><span class="id"> x</span><span class="id"> _;</span><span class="id"> apply/diff_derivable/differentiable_comp</span><span class="id"> =&gt;</span><span class="id"> //</span>.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="id">exact/derivable1_diffP/derivable_expR</span>.<br>
+&nbsp;&nbsp;<span class="id">exact/cvg_at_right_filter/</span>(<span class="id">cvg_compNP</span><span class="id"> expR</span>)<span class="id">/continuous_expR</span>.<br>
+<span class="id">-</span><span class="id"> move:</span><span class="id"> a1;</span><span class="id"> rewrite</span><span class="id"> le_eqVlt</span><span class="id"> =&gt;</span><span class="id"> /predU1P[&lt;-</span><span class="id"> |a1]</span>.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="id">apply:</span><span class="id"> continuous_subspaceT</span><span class="id"> =&gt;</span><span class="id"> /=</span><span class="id"> x</span>.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="id">under</span><span class="id"> eq_fun</span><span class="id"> do</span><span class="id"> rewrite</span><span class="id"> mul1r</span><span class="id"> subrr</span><span class="id"> powRr0</span>.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="id">exact:</span><span class="id"> cvg_cst</span>.<br>
+&nbsp;&nbsp;<span class="id">by</span><span class="id"> apply/within_continuousMl/within_continuous_powR;</span><span class="id"> rewrite</span><span class="id"> subr_gt0</span>.<br>
+<span class="id">-</span><span class="id"> split;</span><span class="id"> first</span><span class="id"> exact:</span><span class="id"> derivable_powR</span>.<br>
+&nbsp;&nbsp;<span class="id">by</span><span class="id"> rewrite</span><span class="id"> powR0</span><span class="id"> ?gt_eqF//;</span><span class="id"> exact:</span><span class="id"> powR_cvg0</span>.<br>
+<span class="id">-</span><span class="id"> move=&gt;</span><span class="id"> y</span><span class="id"> /[!inE]</span><span class="id"> y0</span>.<br>
+&nbsp;&nbsp;<span class="id">rewrite</span><span class="id"> mulrN</span><span class="id"> EFinN</span><span class="id"> oppe_le0</span><span class="id"> lee_fin</span><span class="id"> -mulrA</span>&nbsp;(<span class="id">mulr_ge0</span>&nbsp;(<span class="id">ltW</span><span class="id"> a0</span>))<span class="id">//</span>.<br>
+&nbsp;&nbsp;<span class="id">rewrite</span><span class="id"> powRMexpR_ge0//</span>.<br>
+&nbsp;&nbsp;<span class="id">by</span><span class="id"> apply:</span><span class="id"> subset_itv</span><span class="id"> y0</span><span class="id"> =&gt;</span><span class="id"> //;</span><span class="id"> rewrite</span><span class="id"> bnd_simp</span>.<br>
+<span class="id">-</span><span class="id"> move=&gt;</span><span class="id"> y</span><span class="id"> /[!inE]</span><span class="id"> y0</span>.<br>
+&nbsp;&nbsp;<span class="id">rewrite</span><span class="id"> lee_fin</span><span class="id"> powRMexpR_ge0//</span>.<br>
+&nbsp;&nbsp;<span class="id">by</span><span class="id"> apply:</span><span class="id"> subset_itv</span><span class="id"> y0</span><span class="id"> =&gt;</span><span class="id"> //;</span><span class="id"> rewrite</span><span class="id"> bnd_simp</span>.<br>
+<span class="id">-</span><span class="id"> rewrite</span><span class="id"> sub0r</span><span class="id"> powR0</span><span class="id"> ?gt_eqF//</span><span class="id"> mul0r</span><span class="id"> EFinN</span><span class="id"> oppe0</span><span class="id"> sub0e</span>.<br>
+&nbsp;&nbsp;<span class="id">under</span><span class="id"> eq_integral</span><span class="id"> do</span><span class="id"> rewrite</span><span class="id"> mulrN</span><span class="id"> EFinN</span><span class="id"> -mulrA</span><span class="id"> EFinM</span><span class="id"> -mulNe</span>.<br>
+&nbsp;&nbsp;<span class="id">rewrite</span><span class="id"> ge0_integralZl//=</span>.<br>
+&nbsp;&nbsp;<span class="id">+</span><span class="id"> by</span><span class="id"> move=&gt;</span><span class="id"> x</span><span class="id"> /[!inE]</span><span class="id"> x0;</span><span class="id"> rewrite</span><span class="id"> lee_fin</span><span class="id"> powRMexpR_ge0</span>.<br>
+&nbsp;&nbsp;<span class="id">+</span><span class="id"> apply/measurable_EFinP/measurable_funTS</span>.<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="id">by</span><span class="id"> apply:</span><span class="id"> measurable_funM;</span><span class="id"> [exact:</span><span class="id"> measurable_powR|exact:</span><span class="id"> measurableT_comp]</span>.<br>
+&nbsp;&nbsp;<span class="id">+</span><span class="id"> by</span><span class="id"> rewrite</span><span class="id"> EFinN</span><span class="id"> mulNe</span><span class="id"> oppeK</span>.<br>
+<span class="id">Unshelve</span>. <span class="id">all:</span><span class="id"> end_near</span>. Qed.</div></details>
+<br>
+<span class="vernacular">End Gamma.</span></div><br>
+<span class="vernacular">Lemma</span><span class="id"> GammaS</span><span class="id"> {R</span><span class="id"> :</span><span class="id"> realType}</span><span class="id"> n</span><span class="id"> :</span><span class="id"> Gamma</span><span class="id"> n</span>.<span class="id">+1%:R</span><span class="id"> =</span><span class="id"> n`!%:R%:E</span><span class="id"> :&gt;</span><span class="id"> \bar</span><span class="id"> R</span>.<br>
+<details>
+<summary class="toggleproof">Proof.</summary>
+<div class="proofscript">
+<span class="id">elim:</span><span class="id"> n</span><span class="id"> =&gt;</span><span class="id"> [|n</span><span class="id"> ih];</span><span class="id"> first</span><span class="id"> exact:</span><span class="id"> Gamma1</span>.<br>
+<span class="id">by</span><span class="id"> rewrite</span><span class="id"> -natr1</span><span class="id"> Gammar1</span><span class="id"> ?ler1n//</span><span class="id"> ih</span><span class="id"> factS</span><span class="id"> natrM</span><span class="id"> EFinM</span>.<br>
+Qed.</div></details>
+
+      <div class="footer"><hr>Generated by <a href="https://github.com/affeldt-aist/rocqnavi/">rocqnavi</a></div>
+    </div>
+  </div>
+
+  <div class="resizer resizer-right"></div>
+
+  <div class="sidebar-right">
+    <div><a href="https://github.com/math-comp/analysis/tree/c637396a68fc3c2498cb1b4c9720bfdd8b004eee/./theories/gamma.v">Source</a></div>
+    <div><details id="uses-right-pane">
+        <summary>Uses</summary>
+        <ul></ul>
+      </details>
+
+      <details id="usedby-right-pane">
+        <summary>Used By</summary>
+        <ul></ul>
+      </details></div>
+  </div>
+
+    </main>
+</body>
+</html>

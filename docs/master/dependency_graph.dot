@@ -197,6 +197,21 @@ digraph dependencies {
 	}
 	subgraph cluster_Topology {
 		graph [label=Topology];
+		"theories/topology_theory/metric_structure"	[URL="mathcomp.analysis.topology_theory.metric_structure.html",
+			fillcolor=lightpink,
+			label=metric_structure];
+		"theories/topology_theory/num_topology"	[URL="mathcomp.analysis.topology_theory.num_topology.html",
+			fillcolor=lightpink,
+			label=num_topology];
+		"theories/topology_theory/pseudometric_structure"	[URL="mathcomp.analysis.topology_theory.pseudometric_structure.html",
+			fillcolor=lightpink,
+			label=pseudometric_structure];
+		"theories/topology_theory/topology_structure"	[URL="mathcomp.analysis.topology_theory.topology_structure.html",
+			fillcolor=lightpink,
+			label=topology_structure];
+		"theories/topology_theory/uniform_structure"	[URL="mathcomp.analysis.topology_theory.uniform_structure.html",
+			fillcolor=lightpink,
+			label=uniform_structure];
 		"theories/topology_theory/topology"	[URL="mathcomp.analysis.topology_theory.topology.html",
 			fillcolor=lightpink,
 			label=topology];
@@ -212,6 +227,9 @@ digraph dependencies {
 		"theories/topology_theory/discrete_topology"	[URL="mathcomp.analysis.topology_theory.discrete_topology.html",
 			fillcolor=lightpink,
 			label=discrete_topology];
+		"theories/topology_theory/edist"	[URL="mathcomp.analysis.topology_theory.edist.html",
+			fillcolor=lightpink,
+			label=edist];
 		"theories/topology_theory/function_spaces"	[URL="mathcomp.analysis.topology_theory.function_spaces.html",
 			fillcolor=lightpink,
 			label=function_spaces];
@@ -221,15 +239,9 @@ digraph dependencies {
 		"theories/topology_theory/matrix_topology"	[URL="mathcomp.analysis.topology_theory.matrix_topology.html",
 			fillcolor=lightpink,
 			label=matrix_topology];
-		"theories/topology_theory/metric_structure"	[URL="mathcomp.analysis.topology_theory.metric_structure.html",
-			fillcolor=lightpink,
-			label=metric_structure];
 		"theories/topology_theory/nat_topology"	[URL="mathcomp.analysis.topology_theory.nat_topology.html",
 			fillcolor=lightpink,
 			label=nat_topology];
-		"theories/topology_theory/num_topology"	[URL="mathcomp.analysis.topology_theory.num_topology.html",
-			fillcolor=lightpink,
-			label=num_topology];
 		"theories/topology_theory/one_point_compactification"	[URL="mathcomp.analysis.topology_theory.one_point_compactification.html",
 			fillcolor=lightpink,
 			label=one_point_compactification];
@@ -239,9 +251,6 @@ digraph dependencies {
 		"theories/topology_theory/product_topology"	[URL="mathcomp.analysis.topology_theory.product_topology.html",
 			fillcolor=lightpink,
 			label=product_topology];
-		"theories/topology_theory/pseudometric_structure"	[URL="mathcomp.analysis.topology_theory.pseudometric_structure.html",
-			fillcolor=lightpink,
-			label=pseudometric_structure];
 		"theories/topology_theory/quotient_topology"	[URL="mathcomp.analysis.topology_theory.quotient_topology.html",
 			fillcolor=lightpink,
 			label=quotient_topology];
@@ -260,21 +269,12 @@ digraph dependencies {
 		"theories/topology_theory/supremum_topology"	[URL="mathcomp.analysis.topology_theory.supremum_topology.html",
 			fillcolor=lightpink,
 			label=supremum_topology];
-		"theories/topology_theory/topology_structure"	[URL="mathcomp.analysis.topology_theory.topology_structure.html",
-			fillcolor=lightpink,
-			label=topology_structure];
 		"theories/topology_theory/uniform_metrizable"	[URL="mathcomp.analysis.topology_theory.uniform_metrizable.html",
 			fillcolor=lightpink,
 			label=uniform_metrizable];
-		"theories/topology_theory/uniform_structure"	[URL="mathcomp.analysis.topology_theory.uniform_structure.html",
-			fillcolor=lightpink,
-			label=uniform_structure];
 		"theories/topology_theory/weak_topology"	[URL="mathcomp.analysis.topology_theory.weak_topology.html",
 			fillcolor=lightpink,
 			label=weak_topology];
-		"theories/topology_theory/edist"	[URL="mathcomp.analysis.topology_theory.edist.html",
-			fillcolor=lightpink,
-			label=edist];
 		"theories/homotopy_theory/homotopy"	[URL="mathcomp.analysis.homotopy_theory.homotopy.html",
 			fillcolor=lightcoral,
 			label=homotopy];
@@ -496,60 +496,57 @@ digraph dependencies {
 	"experimental_reals/realseq" -> "experimental_reals/realsum";
 	"experimental_reals/realsum" -> "experimental_reals/distr";
 	"theories/ereal" -> "theories/topology_theory/edist";
-	"theories/ereal" -> "theories/normedtype_theory/pseudometric_normed_Zmodule";
-	"theories/ereal" -> "theories/normedtype_theory/ereal_normedtype";
 	"theories/esum" -> "experimental_reals/realsum";
 	"theories/esum" -> "theories/measure_theory/measure_function";
 	"theories/numfun" -> "theories/esum";
 	"theories/numfun" -> "theories/realfun";
 	"reals_stdlib/Rstruct" -> "analysis_stdlib/Rstruct_topology";
-	"theories/topology_theory/topology" -> "theories/ereal";
-	"theories/topology_theory/topology" -> "theories/homotopy_theory/wedge_sigT";
-	"theories/topology_theory/topology" -> "theories/cantor";
-	"theories/topology_theory/topology" -> "theories/normedtype_theory/num_normedtype";
-	"theories/topology_theory/topology" -> "theories/convex";
+	"theories/topology_theory/metric_structure" -> "theories/ereal";
+	"theories/topology_theory/num_topology" -> "theories/topology_theory/separation_axioms";
+	"theories/topology_theory/pseudometric_structure" -> "theories/topology_theory/compact";
+	"theories/topology_theory/pseudometric_structure" -> "theories/topology_theory/matrix_topology";
+	"theories/topology_theory/pseudometric_structure" -> "theories/topology_theory/uniform_metrizable";
+	"theories/topology_theory/topology_structure" -> "theories/topology_theory/uniform_structure";
+	"theories/topology_theory/topology_structure" -> "theories/topology_theory/connected";
+	"theories/topology_theory/topology_structure" -> "theories/topology_theory/quotient_topology";
+	"theories/topology_theory/uniform_structure" -> "theories/topology_theory/pseudometric_structure";
+	"theories/topology_theory/uniform_structure" -> "theories/topology_theory/supremum_topology";
 	"theories/landau" -> "theories/sequences";
 	"theories/landau" -> "theories/derive/differential";
 	"theories/normedtype_theory/normedtype" -> "theories/landau";
 	"theories/normedtype_theory/normedtype" -> "theories/functional_analysis/hahn_banach_theorem";
 	"theories/normedtype_theory/normedtype" -> "theories/showcase/summability";
+	"theories/topology_theory/topology" -> "theories/homotopy_theory/wedge_sigT";
+	"theories/topology_theory/topology" -> "theories/cantor";
+	"theories/topology_theory/topology" -> "theories/normedtype_theory/num_normedtype";
+	"theories/topology_theory/topology" -> "theories/convex";
 	"theories/topology_theory/bool_topology" -> "theories/topology_theory/topology";
 	"theories/topology_theory/compact" -> "theories/topology_theory/product_topology";
 	"theories/topology_theory/connected" -> "theories/topology_theory/subspace_topology";
 	"theories/topology_theory/discrete_topology" -> "theories/topology_theory/bool_topology";
 	"theories/topology_theory/discrete_topology" -> "theories/topology_theory/nat_topology";
 	"theories/topology_theory/discrete_topology" -> "theories/topology_theory/separation_axioms";
+	"theories/topology_theory/edist" -> "theories/topology_theory/topology";
 	"theories/topology_theory/function_spaces" -> "theories/topology_theory/topology";
 	"theories/topology_theory/initial_topology" -> "theories/topology_theory/one_point_compactification";
 	"theories/topology_theory/initial_topology" -> "theories/topology_theory/subspace_topology";
 	"theories/topology_theory/matrix_topology" -> "theories/topology_theory/num_topology";
-	"theories/topology_theory/metric_structure" -> "theories/topology_theory/topology";
 	"theories/topology_theory/nat_topology" -> "theories/topology_theory/topology";
-	"theories/topology_theory/num_topology" -> "theories/topology_theory/separation_axioms";
 	"theories/topology_theory/one_point_compactification" -> "theories/topology_theory/separation_axioms";
+	"theories/topology_theory/order_topology" -> "theories/topology_theory/num_topology";
 	"theories/topology_theory/order_topology" -> "theories/topology_theory/discrete_topology";
 	"theories/topology_theory/order_topology" -> "theories/topology_theory/initial_topology";
-	"theories/topology_theory/order_topology" -> "theories/topology_theory/num_topology";
 	"theories/topology_theory/order_topology" -> "theories/topology_theory/weak_topology";
 	"theories/topology_theory/product_topology" -> "theories/topology_theory/order_topology";
-	"theories/topology_theory/pseudometric_structure" -> "theories/topology_theory/compact";
-	"theories/topology_theory/pseudometric_structure" -> "theories/topology_theory/matrix_topology";
-	"theories/topology_theory/pseudometric_structure" -> "theories/topology_theory/uniform_metrizable";
 	"theories/topology_theory/quotient_topology" -> "theories/topology_theory/topology";
-	"theories/topology_theory/separation_axioms" -> "theories/topology_theory/function_spaces";
 	"theories/topology_theory/separation_axioms" -> "theories/topology_theory/metric_structure";
+	"theories/topology_theory/separation_axioms" -> "theories/topology_theory/function_spaces";
 	"theories/topology_theory/sigT_topology" -> "theories/topology_theory/separation_axioms";
 	"theories/topology_theory/subspace_topology" -> "theories/topology_theory/sigT_topology";
 	"theories/topology_theory/subspace_topology" -> "theories/topology_theory/subtype_topology";
 	"theories/topology_theory/subtype_topology" -> "theories/topology_theory/topology";
 	"theories/topology_theory/supremum_topology" -> "theories/topology_theory/uniform_metrizable";
-	"theories/topology_theory/topology_structure" -> "theories/topology_theory/connected";
-	"theories/topology_theory/topology_structure" -> "theories/topology_theory/quotient_topology";
-	"theories/topology_theory/topology_structure" -> "theories/topology_theory/uniform_structure";
 	"theories/topology_theory/uniform_metrizable" -> "theories/topology_theory/separation_axioms";
-	"theories/topology_theory/uniform_structure" -> "theories/topology_theory/pseudometric_structure";
-	"theories/topology_theory/uniform_structure" -> "theories/topology_theory/supremum_topology";
-	"theories/topology_theory/edist" -> "theories/normedtype_theory/urysohn";
 	"theories/homotopy_theory/continuous_path" -> "theories/homotopy_theory/homotopy";
 	"theories/homotopy_theory/wedge_sigT" -> "theories/homotopy_theory/continuous_path";
 	"theories/ess_sup_inf" -> "theories/hoelder";
