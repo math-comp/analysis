@@ -16,6 +16,9 @@
 # introduced in Rocq 9.3
 -arg -w -arg -rewrite-rw
 
+# This setting should be removed after dropping support for Rocq 9.2
+-arg -w -arg -notation-for-abbreviation
+
 classical/all_classical.v
 classical/internal_Eqdep_dec.v
 classical/boolp.v

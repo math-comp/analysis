@@ -770,10 +770,6 @@ by rewrite fin_num_adde_defl// fin_numN integrable_neg_fin_num.
 Qed.
 
 End integrable_lty_fin_num.
-#[deprecated(since="mathcomp-analysis 1.12.0", note="renamed to `integrable_lty`")]
-Notation integral_fune_lt_pinfty := integrable_lty (only parsing).
-#[deprecated(since="mathcomp-analysis 1.12.0", note="renamed to `integrable_fin_num`")]
-Notation integral_fune_fin_num := integrable_fin_num (only parsing).
 
 Section transfer.
 Context d1 d2 (X : measurableType d1) (Y : measurableType d2) (R : realType).

@@ -34,7 +34,6 @@ From mathcomp Require Import real_measure numfun realfun simple_functions.
 (*                                                                            *)
 (******************************************************************************)
 
-Unset SsrOldRewriteGoalsOrder.  (* remove the line when requiring MathComp >= 2.6 *)
 Set Implicit Arguments.
 Unset Strict Implicit.
 Unset Printing Implicit Defensive.
@@ -484,7 +483,7 @@ Lemma ge0_le_measure_integral (f : T -> \bar R) S : measurable S ->
   \int[m1]_(x in S) f x <= \int[m2]_(x in S) f x.
 Proof.
 move=> ms f0 mf; rewrite !ge0_integralE //= ge_ereal_sup// => _ [h/= hfS] <-.
-by apply: le_ereal_sup_tmp; exists (sintegral m2 h);
+by apply: le_ereal_sup; exists (sintegral m2 h);
   [exists h|exact: le_measure_sintegral].
 Qed.
 

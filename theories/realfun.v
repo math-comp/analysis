@@ -622,7 +622,7 @@ have <- : inf [set g x | x in [set` Interval (BRight a) b]] = fine l.
     + exists (g (a + 1)%R), (a + 1)%R => //=.
       by rewrite in_itv/= andbT ltrDl.
   rewrite fineK//; apply/eqP; rewrite eq_le; apply/andP; split; last first.
-    apply: ereal_inf_le_tmp => _ /= [_ [m _] <-] <-.
+    apply: ereal_inf_le => _ /= [_ [m _] <-] <-.
     rewrite /g; case: ifPn => [/andP[am mx]|].
       rewrite fineK// ?f_fin_num//; first by rewrite axA// am ltW.
       exists m => //=.
@@ -634,7 +634,7 @@ have <- : inf [set g x | x in [set` Interval (BRight a) b]] = fine l.
     exists x => /=.
       by rewrite in_itv/= -[X in _ && X]/(BLeft x < b)%O ax xb.
     by rewrite fineK// f_fin_num ?inE.
-  apply: le_ereal_inf_tmp => /= y [m] /=.
+  apply: le_ereal_inf => /= y [m] /=.
   rewrite in_itv/= -[X in _ && X]/(BLeft m < b)%O => /andP[am mb] <-{y}.
   have [mx|xm] := ltP m x.
     apply: ereal_inf_lbound => /=; exists (fine (f m)); last first.
@@ -790,7 +790,7 @@ Proof.
 apply/eqP; rewrite eq_le; apply/andP; split.
   apply: lime_ge => //; near=> e; apply: ereal_inf_lbound => /=.
   by exists (ball a e `\ a) => //=; exact: dnbhs_ball.
-apply: le_ereal_inf_tmp => /= _ [A [r /= r0 arA] <-].
+apply: le_ereal_inf => /= _ [A [r /= r0 arA] <-].
 apply: lime_le => //; near=> e.
 apply: ereal_sup_le => _ [s [ase /eqP sa] <- /=].
 exists s => //; apply: arA => //=; apply: (lt_le_trans ase).
@@ -828,7 +828,7 @@ Lemma lime_inf_ge0 f a : (forall x, 0 <= f x) -> 0 <= lime_inf f a.
 Proof.
 move=> f0; rewrite lime_inf_lim; apply: lime_ge; first exact: inf_ball_is_cvg.
 near=> b; rewrite inf_ballE.
-by apply: le_ereal_inf_tmp => /= _ [r [abr/= ra]] <-; exact: f0.
+by apply: le_ereal_inf => /= _ [r [abr/= ra]] <-; exact: f0.
 Unshelve. all: by end_near. Qed.
 
 Lemma lime_supD f g a : lime_sup f a +? lime_sup g a ->
@@ -853,7 +853,7 @@ Qed.
 Lemma lime_inf_sup f a : lime_inf f a <= lime_sup f a.
 Proof.
 rewrite lime_inf_lim lime_sup_lim; apply: lee_lim => //.
-near=> r; rewrite le_ereal_sup_tmp//.
+near=> r; rewrite le_ereal_sup//.
 have ? : exists2 x, ball a r x /\ x <> a & f x = f (a + r / 2)%R.
   exists (a + r / 2)%R => //; split.
     rewrite /ball/= opprD addrCA addKr normrN gtr0_norm ?divr_gt0//.
@@ -895,7 +895,7 @@ move/fcvg_is_fine : (fpA); rewrite near_map => -[d d0] fpA2.
 have := fpA1 _ e0 => -[q /= q0] H.
 near=> x.
 rewrite inf_ballE.
-apply: le_ereal_inf_tmp => //= _ [y [pry /= yp <-]].
+apply: le_ereal_inf => //= _ [y [pry /= yp <-]].
 have ? : f y \is a fin_num.
   apply: fpA2.
   rewrite /ball_ /= (lt_le_trans pry)//.
@@ -996,7 +996,7 @@ near=> n.
 rewrite /= ler_distlC; apply/andP; split.
   rewrite -lee_fin EFinB (le_trans Hd1)//.
   rewrite (@le_trans _ _ (ereal_inf [set f x | x in ball a d `\ a]))//.
-    apply: ereal_inf_le_tmp => _/= [r [adr ra] <-]; exists r => //; split => //.
+    apply: ereal_inf_le => _/= [r [adr ra] <-]; exists r => //; split => //.
     by rewrite /ball/= (lt_le_trans adr)// /d ge_min lexx.
   apply: ereal_inf_lbound => /=; exists (u n).
     split; last by apply/eqP; rewrite eq_sym lt_eqF.
@@ -1085,7 +1085,7 @@ Qed.
 Lemma derivable_oo_LRcontinuousZ (a b k : R) (f : R -> V) :
   derivable_oo_LRcontinuous f a b -> derivable_oo_LRcontinuous (k \*: f) a b.
 Proof.
-move=> [der_oo liml limr]; split; [|exact: cvgZl_tmp..].
+move=> [der_oo liml limr]; split; [|exact: cvgZl..].
 by move=> x x_ab; apply: derivableZ; exact: der_oo.
 Qed.
 
@@ -2027,7 +2027,7 @@ have BVabfg : BV a b (f \+ g).
 apply: ge_ereal_sup => y /= [r' [s' abs <-{r'} <-{y}]].
 apply: (@le_trans _ _ (variation a b f s' + variation a b g s')%:E).
   exact: variation_le.
-by rewrite EFinD leeD// le_ereal_sup_tmp//;
+by rewrite EFinD leeD// le_ereal_sup//;
   (eexists; last exact: lexx); (eexists; last reflexivity);
   exact: variations_variation.
 Qed.
@@ -2042,7 +2042,7 @@ have [abf|abf] := pselect (BV a b f); last first.
   by apply: variations_neq0 => //; rewrite (lt_trans ac).
 have H s t : itv_partition a c s -> itv_partition c b t ->
     (TV a b f >= (variation a c f s)%:E + (variation c b f t)%:E)%E.
-  move=> acs cbt; rewrite -EFinD; apply: le_ereal_sup_tmp.
+  move=> acs cbt; rewrite -EFinD; apply: le_ereal_sup.
   exists (variation a b f (s ++ t))%:E.
     eexists; last reflexivity.
     by exists (s ++ t) => //; exact: itv_partition_cat acs cbt.

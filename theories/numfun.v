@@ -414,8 +414,6 @@ by apply/funext=> ? /=; rewrite opprK.
 Qed.
 
 End variation_numDomainType.
-#[deprecated(since="mathcomp-analysis 1.12.0", note="use `variation_cat` instead")]
-Notation variationD := variation_cat (only parsing).
 
 Section variation_realDomainType.
 Context {R : realDomainType}.

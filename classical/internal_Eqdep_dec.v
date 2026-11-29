@@ -51,8 +51,10 @@ Proof. intro ere; simple destruct 1; intro; rewrite <-ere; auto. Qed.
 
 Lemma eq_rect_eq__eq_dep1_eq :
   Eq_rect_eq -> forall (P:U->Type) (p:U) (x y:P p), eq_dep1 _ _ p x p y -> x = y.
-Proof (fun eq_rect_eq P p y x =>
+Proof.
+exact (fun eq_rect_eq P p y x =>
   @eq_rect_eq_on__eq_dep1_eq_on p P x (eq_rect_eq p P x) y).
+Qed.
 
 Lemma eq_rect_eq_on__eq_dep_eq_on (p : U) (P : U -> Type) (x : P p) :
   Eq_rect_eq_on p P x -> Eq_dep_eq_on P p x.
@@ -62,8 +64,10 @@ symmetry; apply (eq_rect_eq_on__eq_dep1_eq_on _ _ _ eq_rect_eq).
 apply eq_dep_sym in H; apply eq_dep_dep1; trivial.
 Qed.
 Lemma eq_rect_eq__eq_dep_eq : Eq_rect_eq -> Eq_dep_eq.
-Proof (fun eq_rect_eq P p x y =>
+Proof.
+exact (fun eq_rect_eq P p x y =>
   @eq_rect_eq_on__eq_dep_eq_on p P x (eq_rect_eq p P x) y).
+Qed.
 
 Lemma Streicher_K_on__eq_rect_eq_on (p : U) (P : U -> Type) (x : P p) :
   Streicher_K_on_ p (fun h => x = rew -> [P] h in x) -> Eq_rect_eq_on p P x.
@@ -75,7 +79,6 @@ exact (fun Streicher_K p P x =>
 Qed.
 End Equivalences.
 
-Unset SsrOldRewriteGoalsOrder.  (* remove the line when requiring MathComp >= 2.6 *)
 Set Implicit Arguments.
 
 Section EqdepDec.
@@ -156,8 +159,10 @@ Lemma eq_dep_eq_on__inj_pair2_on (P : U -> Type) (p : U) (x : P p) :
   Eq_dep_eq_on U P p x -> Inj_dep_pair_on P p x.
 Proof. intro ede; red; intros; apply ede; apply eq_sigT_eq_dep; assumption. Qed.
 Lemma eq_dep_eq__inj_pair2 : Eq_dep_eq U -> Inj_dep_pair.
-Proof (fun eq_dep_eq P p x =>
+Proof.
+exact (fun eq_dep_eq P p x =>
   @eq_dep_eq_on__inj_pair2_on P p x (eq_dep_eq P p x)).
+Qed.
 
 End Corollaries.
 

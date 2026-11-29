@@ -65,7 +65,7 @@ Lemma continuous_compact_integrable (f : R -> R^o) (A : set R^o) :
 Proof.
 move=> cptA ctsfA; apply: measurable_bounded_integrable.
 - exact: compact_measurable.
-- exact: compact_finite_measure.
+- exact: compact_lebesgue_measure_lty.
 - by apply: subspace_continuous_measurable_fun => //; exact: compact_measurable.
 - have /compact_bounded[M [_ mrt]] := continuous_compact ctsfA cptA.
   by exists M; split; rewrite ?num_real // => ? ? ? ?; exact: mrt.
@@ -318,7 +318,7 @@ apply: (@le_lt_trans _ _ (\int[mu]_(x in K) cst 1 x)).
   - move=> y Kx; rewrite indicE.
     by case: (y \in A) => /=; rewrite ?(normr1,normr0,lexx,lee01).
 by rewrite integral_cst//= ?mul1e; [exact: compact_measurable|
-                                    exact: compact_finite_measure].
+                                    exact: compact_lebesgue_measure_lty].
 Qed.
 
 Lemma locally_integrableS (A B : set R) f :
@@ -430,7 +430,7 @@ Import MeasurableR.
 Lemma HL_maximal_ge0 f D : locally_integrable D f ->
   forall x, 0 <= HL (f \_ D) x.
 Proof.
-move=> Df x; apply: le_ereal_sup_tmp => //=.
+move=> Df x; apply: le_ereal_sup => //=.
 pose k := \int[mu]_(x in D `&` ball x 1) `|f x|%:E.
 exists ((mu (ball x 1))^-1 * k); last first.
   by rewrite mule_ge0 ?inve_ge0// integral_ge0.

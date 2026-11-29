@@ -890,7 +890,7 @@ Local Definition pmf_lim' f : T -> R :=
 Local Lemma pmf_lim_ge0' f x : (0 <= limn_einf (fun n => (f n x)%:E))%E.
 Proof.
 rewrite limn_einf_lim; apply: lime_ge; first exact: is_cvg_einfs.
-apply: nearW => n; apply: le_ereal_inf_tmp => _ [m _] <-.
+apply: nearW => n; apply: le_ereal_inf => _ [m _] <-.
 by rewrite lee_fin.
 Qed.
 
@@ -995,7 +995,7 @@ Lemma le_pmf_lim f g : (forall n, f n <=1 g n) -> pmf_lim f <=1 pmf_lim g.
 Proof.
 move=> le x; rewrite -lee_fin !EFin_pmf_lim !limn_einf_lim.
 apply: lee_lim; [exact: is_cvg_einfs..|].
-apply: nearW => n; apply: le_ereal_inf_tmp => _ [m /= nm] <-.
+apply: nearW => n; apply: le_ereal_inf => _ [m /= nm] <-.
 by apply: (@le_trans _ _ ((f m x)%:E)); [exact: ge_einfs|rewrite lee_fin].
 Qed.
 

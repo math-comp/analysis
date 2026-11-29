@@ -1251,7 +1251,7 @@ Lemma exchange_esum_ereal_sup (A : set T) :
   ereal_sup (range (fun n => \esum_(x in A) f x n)).
 Proof.
 rewrite ge0_esum.
-+ by move=> x Ax; apply: le_ereal_sup_tmp; exists (f x 0).
++ by move=> x Ax; apply: le_ereal_sup; exists (f x 0).
 under eq_imagel => B [fin BA] do rewrite fsbig_finite//= ereal_sup_sum//.
 rewrite exchange_ereal_sup; congr ereal_sup; apply: eq_imagel => n _.
 rewrite ge0_esum//; congr ereal_sup.

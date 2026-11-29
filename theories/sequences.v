@@ -513,11 +513,11 @@ Lemma lim_seriesN f : cvg (series f @ \oo) ->
 Proof. by move=> cf; rewrite seriesN limN. Qed.
 
 Lemma is_cvg_seriesZ f k : cvgn (series f) -> cvgn (series (k *: f)).
-Proof. by move=> cf; rewrite seriesZ; exact: is_cvgZl_tmp. Qed.
+Proof. by move=> cf; rewrite seriesZ; exact: is_cvgZl. Qed.
 
 Lemma lim_seriesZ f k : cvgn (series f) ->
   limn (series (k *: f)) = k *: limn (series f).
-Proof. by move=> cf; rewrite seriesZ limZl_tmp. Qed.
+Proof. by move=> cf; rewrite seriesZ limZl. Qed.
 
 Lemma is_cvg_seriesD f g :
   cvgn (series f) -> cvgn (series g) -> cvgn (series (f + g)).
@@ -905,7 +905,7 @@ Lemma cvg_expr (R : archiRealFieldType) (z : R) :
 Proof.
 move=> Nz_lt1; apply/norm_cvg0P; pose t := 1 - `|z|.
 apply: (squeeze_cvgr (cst 0) _ (t^-1 *: @harmonic R)) => //; last first.
-  by rewrite -(scaler0 _ t^-1); exact: (cvgZl_tmp cvg_harmonic).
+  by rewrite -(scaler0 _ t^-1); exact: (cvgZl cvg_harmonic).
 near=> n; rewrite normr_ge0 normrX/= ler_pdivlMl ?subr_gt0//.
 rewrite -(@ler_pM2l _ n.+1%:R)// mulfV// [t * _]mulrC mulr_natl.
 have -> : 1 = (`|z| + t) ^+ n.+1 by rewrite addrC addrNK expr1n.
@@ -930,7 +930,7 @@ Lemma cvg_geometric_series {R : archiRealFieldType} (a z : R) : `|z| < 1 ->
   series (geometric a z) @ \oo --> a * (1 - z)^-1.
 Proof.
 move=> Nz_lt1; rewrite geometric_seriesE ?lt_eqF 1?ltr_normlW//.
-by apply: cvgMr_tmp; apply: cvgM1 => //; apply: cvgB0 => //; exact: cvg_expr.
+by apply: cvgMr; apply: cvgM1 => //; apply: cvgB0 => //; exact: cvg_expr.
 Qed.
 
 Lemma cvg_geometric_series_half {R : archiRealFieldType} (r : R) n :
@@ -1113,7 +1113,7 @@ Let S0 N n := (N ^ N)%:R * \sum_(N.+1 <= i < n) (x / N%:R) ^+ i.
 
 Let is_cvg_S0 N : x < N%:R -> cvgn (S0 N).
 Proof.
-move=> xN; apply: is_cvgZl_tmp; rewrite is_cvg_series_restrict exprn_geometric.
+move=> xN; apply: is_cvgZl; rewrite is_cvg_series_restrict exprn_geometric.
 apply/is_cvg_geometric_series; rewrite normrM normfV.
 by rewrite ltr_pdivrMr ?mul1r !ger0_norm // 1?ltW // (lt_trans x0).
 Qed.
@@ -2501,7 +2501,7 @@ Qed.
 
 Lemma nondecreasing_einfs u : nondecreasing_seq (einfs u).
 Proof.
-move=> m n mn; apply: ereal_inf_le_tmp => _ /= [k nk <-]; exists k => //=.
+move=> m n mn; apply: ereal_inf_le => _ /= [k nk <-]; exists k => //=.
 by rewrite (leq_trans mn).
 Qed.
 
@@ -2564,7 +2564,7 @@ apply/eqP; rewrite eq_le; apply/andP; split.
   apply: lime_ge; first exact: is_cvg_esups.
   near=> m; apply: ereal_inf_lbound => /=.
   by exists [set k | (m <= k)%N] => //=; exists m.
-apply: le_ereal_inf_tmp => /= _ [A [r /= r0 rA] <-].
+apply: le_ereal_inf => /= _ [A [r /= r0 rA] <-].
 apply: lime_le; first exact: is_cvg_esups.
 near=> m; apply: ereal_sup_le => _ [n /= mn] <-.
 exists n => //; apply: rA => //=; apply: leq_trans mn.
@@ -2596,10 +2596,10 @@ apply: cvg_trans; last first.
 suff : einfs (fun n => l + u n) = (fun n => l + einfs u n) by move=> ->.
 rewrite funeqE => n.
 apply/eqP; rewrite eq_le; apply/andP; split.
-- rewrite addeC -leeBlDr//; apply: le_ereal_inf_tmp => /= _ [m /= mn] <-.
+- rewrite addeC -leeBlDr//; apply: le_ereal_inf => /= _ [m /= mn] <-.
   rewrite leeBlDr//; apply: ereal_inf_lbound.
   by exists m => //; rewrite addeC.
-- apply: le_ereal_inf_tmp => /= _ [m /= mn] <-.
+- apply: le_ereal_inf => /= _ [m /= mn] <-.
   by rewrite leeD2l//; apply: ereal_inf_lbound; exists m.
 Qed.
 
@@ -2614,7 +2614,7 @@ apply/cvg_closeP; split; first exact: is_cvg_esups.
 rewrite closeE//; apply/eqP.
 rewrite eq_le -[X in X <= _ <= _]limn_esup_lim supul/=.
 apply: (lime_ge (@is_cvg_esups _ _)); apply: nearW => m.
-have /le_trans : l <= einfs u m by apply: le_ereal_inf_tmp => _ [p /= pm] <-.
+have /le_trans : l <= einfs u m by apply: le_ereal_inf => _ [p /= pm] <-.
 by apply; exact: einfs_le_esups.
 Qed.
 

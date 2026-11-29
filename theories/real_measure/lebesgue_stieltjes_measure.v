@@ -538,8 +538,6 @@ Lemma measurable_funP1 {d} {aT : measurableType d} {rT : realType}
    (f : {mfun aT >-> rT}) D (y : rT) :
   measurable D -> measurable (D `&` f @^-1` [set y]).
 Proof. by move=> /(measurable_funP f); exact. Qed.
-#[deprecated(since="mathcomp-analysis 1.13.0", use=measurable_funP1)]
-Notation measurable_sfun_inP := measurable_funP1 (only parsing).
 #[global] Hint Extern 0 (measurable (_ `&` _ @^-1` [set _])) =>
   solve [apply: measurable_funP1; assumption] : core.
 

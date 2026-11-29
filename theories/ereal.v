@@ -446,7 +446,7 @@ rewrite /ereal_sup /supremum; case: ifPn => [/eqP ->|]; first by rewrite leNye.
 - by move=> _ SM; case: xgetP => [_ -> [_]| _] /=; [exact |rewrite leNye].
 Qed.
 
-Lemma le_ereal_inf_tmp S M : lbound S M -> M <= ereal_inf S.
+Lemma le_ereal_inf S M : lbound S M -> M <= ereal_inf S.
 Proof.
 move=> SM; rewrite /ereal_inf leeNr; apply: ge_ereal_sup => x [y Sy <-{x}].
 by rewrite leeNl oppeK; exact: SM.
@@ -497,10 +497,8 @@ Lemma ereal_supEN S : ereal_sup S = - ereal_inf (-%E @` S).
 Proof. by rewrite ereal_infN oppeK. Qed.
 
 End ereal_supremum.
-#[deprecated(since="mathcomp-analysis 1.14.0", note="Renamed `ge_ereal_sup`.")]
-Notation ub_ereal_sup := ge_ereal_sup (only parsing).
-(*#[deprecated(since="mathcomp-analysis 1.14.0", note="Renamed `le_ereal_inf_tmp`.")]
-Notation lb_ereal_inf := le_ereal_inf_tmp (only parsing).*)
+#[deprecated(since="mathcomp-analysis 1.20.0", use=le_ereal_inf)]
+Notation le_ereal_inf_tmp := le_ereal_inf (only parsing).
 
 Section ereal_supremum_realType.
 Variable R : realType.
@@ -560,7 +558,7 @@ Proof.
 by move=> Soo; apply/eqP; rewrite eq_le leey/=; exact: ereal_sup_ubound.
 Qed.
 
-Lemma le_ereal_sup_tmp S x : (exists2 y, S y & x <= y) -> x <= ereal_sup S.
+Lemma le_ereal_sup S x : (exists2 y, S y & x <= y) -> x <= ereal_sup S.
 Proof. by move=> [y Sy] /le_trans; apply; exact: ereal_sup_ubound. Qed.
 
 Lemma ereal_sup_ninfty S : ereal_sup S = -oo <-> S `<=` [set -oo].
@@ -586,9 +584,9 @@ Proof.
 by move=> A B AB; apply: ge_ereal_sup => x Ax; exact/ereal_sup_ubound/AB.
 Qed.
 
-Lemma ereal_inf_le_tmp : {homo @ereal_inf R : A B / A `<=` B >-> B <= A}.
+Lemma ereal_inf_le : {homo @ereal_inf R : A B / A `<=` B >-> B <= A}.
 Proof.
-by move=> A B AB; apply: le_ereal_inf_tmp => x Bx; exact/ereal_inf_lbound/AB.
+by move=> A B AB; apply: le_ereal_inf => x Bx; exact/ereal_inf_lbound/AB.
 Qed.
 
 Lemma hasNub_ereal_sup (A : set R) : ~ has_ubound A ->
@@ -632,7 +630,7 @@ Lemma ereal_supP S x :
   reflect (forall y : \bar R, S y -> y <= x) (ereal_sup S <= x).
 Proof.
 apply/(iffP idP) => [+ y Sy|].
-  by move=> /(le_trans _)->//; rewrite le_ereal_sup_tmp//; exists y.
+  by move=> /(le_trans _)->//; rewrite le_ereal_sup//; exists y.
 apply: contraPP => /negP; rewrite -ltNge -existsPNP.
 by move=> /ereal_sup_gt[y Sy ltyx]; exists y => //; rewrite lt_geF.
 Qed.
@@ -656,9 +654,9 @@ suff suf : forall (U V : Type) (g : U -> V -> \bar R) (C : set U) (D : set V),
   by apply/le_anti/andP; split; exact: suf.
 move=> U V g C D.
 apply/ereal_supP => _ [x Cx <-]; apply/ereal_supP => _ [y Dy <-].
-apply: le_ereal_sup_tmp; exists (ereal_sup [set g x y | x in C]).
+apply: le_ereal_sup; exists (ereal_sup [set g x y | x in C]).
 - by exists y.
-- by apply: le_ereal_sup_tmp; exists (g x y) => //; exists x.
+- by apply: le_ereal_sup; exists (g x y) => //; exists x.
 Qed.
 
 Lemma ereal_sup_gtP S x :
@@ -685,7 +683,7 @@ Qed.
 Lemma ereal_sup_geP S x : S (ereal_sup S) ->
   reflect (exists2 y : \bar R, S y & x <= y) (x <= ereal_sup S).
 Proof.
-move=> Ssup; apply: (iffP idP); last exact: le_ereal_sup_tmp.
+move=> Ssup; apply: (iffP idP); last exact: le_ereal_sup.
 by move=> Sx; exists (ereal_sup S).
 Qed.
 
@@ -709,14 +707,10 @@ by move=> _ <-; exists (-y%:E); first (by exists (-y)%R); rewrite oppeK.
 Qed.
 
 End ereal_supremum_realType.
-#[deprecated(since="mathcomp-analysis 1.14.0", note="Renamed `ge_ereal_inf`.")]
-Notation ereal_inf_le := ge_ereal_inf.
-#[deprecated(since="mathcomp-analysis 1.14.0", note="Renamed `ereal_sup_le`.")]
-Notation le_ereal_sup := ereal_sup_le.
-#[deprecated(since="mathcomp-analysis 1.14.0", note="Renamed `ereal_inf_le_tmp`.")]
-Notation le_ereal_inf := ereal_inf_le_tmp.
-#[deprecated(since="mathcomp-analysis 1.14.0", note="Renamed `le_ereal_sup_tmp`.")]
-Notation ereal_sup_ge := le_ereal_sup_tmp.
+#[deprecated(since="mathcomp-analysis 1.20.0", use=le_ereal_sup)]
+Notation le_ereal_sup_tmp := le_ereal_sup (only parsing).
+#[deprecated(since="mathcomp-analysis 1.20.0", use=ereal_inf_le)]
+Notation ereal_inf_le_tmp := ereal_inf_le (only parsing).
 Arguments ereal_supP {R S x}.
 Arguments ereal_infP {R S x}.
 Arguments ereal_sup_gtP {R S x}.
@@ -864,7 +858,7 @@ rewrite {}/r; case: i S => [//| [l u]] S /=.
 apply/and3P; split.
 - by rewrite real_fine -real_leNye leNye.
 - case: l S => [[] [l | l] S |//]; rewrite /= bnd_simp//;
-     apply: le_ereal_inf_tmp => _ [[x /=/and3P[_ /= + _]] _ <-]; rewrite bnd_simp.
+     apply: le_ereal_inf => _ [[x /=/and3P[_ /= + _]] _ <-]; rewrite bnd_simp.
   + by apply: le_trans; rewrite lee_fin ler0z.
   + by move=> /ltW; apply: le_trans; rewrite lee_fin ler0z.
 - by case: ereal_inf.
