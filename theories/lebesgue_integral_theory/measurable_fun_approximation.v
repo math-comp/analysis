@@ -18,20 +18,19 @@ From mathcomp Require Import simple_functions.
 (* Main reference:                                                            *)
 (* - Daniel Li, Intégration et applications, 2016                             *)
 (*                                                                            *)
-(* ```                                                                        *)
-(*         dyadic_itv n k == the interval                                     *)
-(*                           `[(k%:R * 2 ^- n), (k.+1%:R * 2 ^- n)[           *)
-(*             approx D f == nondecreasing sequence of functions that         *)
-(*                           approximates f over D using dyadic intervals     *)
-(*                           It uses the sets dyadic_approx and               *)
-(*                           integer_approx.                                  *)
-(*      nnsfun_approx D f == same as approx D f but as a nnsfun               *)
-(*                           approximates f over D using dyadic intervals     *)
-(* ```                                                                        *)
+(* `dyadic_itv n k`                                                           *)
+(* : the interval `[(k%:R * 2 ^- n), (k.+1%:R * 2 ^- n)[`                     *)
+(*                                                                            *)
+(* `approx D f`                                                               *)
+(* : nondecreasing sequence of functions that approximates `f` over `D` using *)
+(* : dyadic intervals                                                         *)
+(* : It uses the sets `dyadic_approx` and `integer_approx`.                   *)
+(*                                                                            *)
+(* `nnsfun_approx D f`                                                        *)
+(* : same as `approx D f` but as a `nnsfun`                                   *)
 (*                                                                            *)
 (******************************************************************************)
 
-Unset SsrOldRewriteGoalsOrder.  (* remove the line when requiring MathComp >= 2.6 *)
 Set Implicit Arguments.
 Unset Strict Implicit.
 Unset Printing Implicit Defensive.
@@ -623,14 +622,6 @@ by apply: measurableU; exact: measurable_lte.
 Qed.
 
 End emeasurable_comparison.
-#[deprecated(since="mathcomp-analysis 1.11.0", note="renamed to `measurable_lte`")]
-Notation emeasurable_fun_lt := measurable_lte (only parsing).
-#[deprecated(since="mathcomp-analysis 1.11.0", note="renamed to `measurable_lee`")]
-Notation emeasurable_fun_le := measurable_lee (only parsing).
-#[deprecated(since="mathcomp-analysis 1.11.0", note="renamed to `measurable_eqe`")]
-Notation emeasurable_fun_eq := measurable_eqe (only parsing).
-#[deprecated(since="mathcomp-analysis 1.11.0", note="renamed to `measurable_neqe`")]
-Notation emeasurable_fun_neq := measurable_neqe (only parsing).
 
 Section emeasurable_fun_comparison.
 Context d (T : measurableType d) (R : realType).

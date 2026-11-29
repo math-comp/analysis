@@ -286,9 +286,9 @@ End monotone_convergence_theorem.
 
 Section fatou.
 Local Open Scope ereal_scope.
-Context d (T : measurableType d) (R : realType).
-Variables (mu : {measure set T -> \bar R}) (D : set T) (mD : measurable D).
-Variable f : (T -> \bar R)^nat.
+Context {d} {T : measurableType d} {R : realType}
+  (mu : {measure set T -> \bar R}) (D : set T) (mD : measurable D)
+  (f : (T -> \bar R)^nat).
 Hypothesis mf : forall n, measurable_fun D (f n).
 Hypothesis f0 : forall n x, D x -> 0 <= f n x.
 
@@ -298,23 +298,23 @@ Proof.
 pose g n := fun x => einfs (f ^~ x) n.
 have mg := measurable_fun_einfs mf.
 have g0 n x : D x -> 0 <= g n x.
-  by move=> Dx; apply: le_ereal_inf_tmp => _ [m /= nm <-]; exact: f0.
+  by move=> Dx; apply: le_ereal_inf => _ [m /= nm <-]; exact: f0.
 under eq_integral do rewrite limn_einf_lim.
 rewrite limn_einf_lim monotone_convergence //.
-  move=> x Dx m n mn /=; apply: ereal_inf_le_tmp => _ /= [p /= np <-].
+  move=> x Dx m n mn /=; apply: ereal_inf_le => _ /= [p /= np <-].
   by exists p => //=; rewrite (leq_trans mn).
 apply: lee_lim.
 - apply/cvg_ex; eexists; apply/ereal_nondecreasing_cvgn => a b ab.
   apply: ge0_le_integral => //; [exact: g0| exact: mg| exact: mg|].
-  move=> x Dx; apply: ereal_inf_le_tmp => _ [n /= bn <-].
+  move=> x Dx; apply: ereal_inf_le => _ [n /= bn <-].
   by exists n => //=; rewrite (leq_trans ab).
 - apply/cvg_ex; eexists; apply/ereal_nondecreasing_cvgn => a b ab.
-  apply: ereal_inf_le_tmp => // _ [n /= bn <-].
+  apply: ereal_inf_le => // _ [n /= bn <-].
   by exists n => //=; rewrite (leq_trans ab).
 - apply: nearW => m.
   have : forall n p, (p >= n)%N ->
       \int[mu]_(x in D) g n x <= einfs (fun k => \int[mu]_(x in D) f k x) n.
-    move=> n p np; apply: le_ereal_inf_tmp => /= _ [k /= nk <-].
+    move=> n p np; apply: le_ereal_inf => /= _ [k /= nk <-].
     apply: ge0_le_integral => //; [exact: g0|exact: mg|].
     by move=> x Dx; apply: ereal_inf_lbound; exists k.
   exact.

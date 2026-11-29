@@ -350,7 +350,7 @@ have cdf_s : cdf X r @[r --> a^'+] --> s%:E.
     apply: nondecreasing_at_right_cvge; first by rewrite ltBSide /= ?ltrDl.
     by move=> *; exact: cdf_nondecreasing.
   apply/fin_numPlt/andP; split=>//.
-    by rewrite (lt_le_trans (ltNyr 0%R)) ?le_ereal_inf_tmp//= => l[? _] <-.
+    by rewrite (lt_le_trans (ltNyr 0%R)) ?le_ereal_inf//= => l[? _] <-.
   rewrite (le_lt_trans _ (ltry 1%R))// ge_ereal_inf//=.
   exists (cdf X (a + 1)); last exact: cdf_le1.
   by exists (a + 1)%R => //; rewrite in_itv/= ltrDl// ltr01/=.

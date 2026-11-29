@@ -165,7 +165,7 @@ Proof.
 move=> df; evar (h : R -> W); rewrite [X in X @ _](_ : _ = h) /=.
   rewrite funeqE => r.
   by rewrite scalerBr !scalerA mulrC -!scalerA -!scalerBr /h.
-exact: cvgZl_tmp.
+exact: cvgZl.
 Qed.
 
 Lemma deriveZ f (k : R) (x v : V) : derivable f x v ->
@@ -210,7 +210,7 @@ apply: cvgD.
     exact: cvg_within_filter.
   + rewrite -/(continuous_at x f).
     exact/differentiable_continuous/derivable1_diffP.
-- exact: cvgZl_tmp der_f.
+- exact: cvgZl der_f.
 Unshelve. all: by end_near. Qed.
 
 Global Instance is_derive1ZLR k f x (dk : R) (df : V) :
@@ -276,7 +276,7 @@ evar (fg : R -> R); rewrite [X in X @ _](_ : _ = fg) /=.
     by rewrite !scalerBr -addrA ![g x *: _]mulrC addKr.
   rewrite scalerDr scalerA mulrC -scalerA.
   by rewrite [_ *: (g x *: _)]scalerA mulrC -scalerA /fg.
-apply: cvgD; last exact: cvgZl_tmp df.
+apply: cvgD; last exact: cvgZl df.
 apply: cvg_comp2 (@scale_continuous _ _ _ (_, _)) => /=; last exact: dg.
 suff : {for 0, continuous (fun h : R => f(h *: v + x))}.
   by move=> /continuous_withinNx; rewrite scale0r add0r.

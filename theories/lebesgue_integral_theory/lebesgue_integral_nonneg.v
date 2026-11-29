@@ -30,7 +30,6 @@ From mathcomp Require Import lebesgue_integral_monotone_convergence.
 (*                                                                            *)
 (******************************************************************************)
 
-Unset SsrOldRewriteGoalsOrder.  (* remove the line when requiring MathComp >= 2.6 *)
 Set Implicit Arguments.
 Unset Strict Implicit.
 Unset Printing Implicit Defensive.
@@ -1103,7 +1102,7 @@ rewrite -ge0_integral_bigsetU//=.
 rewrite big_mkord -bigsetU_seqDU.
 move: n => [|n].
   rewrite big_ord0 integral_set0.
-  apply: le_ereal_sup_tmp.
+  apply: le_ereal_sup.
   exists (\int[mu]_(x in `[0%R, 1%:R]) (f x)%:E) => //.
   by apply: integral_ge0 => /= ? _; rewrite lee_fin f0.
 rewrite [X in \int[_]_(_ in X) _](_ : _ = `[0%R, n.+1%:R]%classic).
@@ -1116,7 +1115,7 @@ rewrite [X in \int[_]_(_ in X) _](_ : _ = `[0%R, n.+1%:R]%classic).
   rewrite -(bigcup_mkord _ (fun k => `[0%R, k.+1%:R]%classic)).
   exists n => //=.
   by rewrite in_itv/= x0 Snx.
-apply: le_ereal_sup_tmp.
+apply: le_ereal_sup.
 exists (\int[mu]_(x in `[0%R, n.+1%:R]) (f x)%:E); first by exists n.
 apply: ge0_subset_integral => //= [|? _]; last by rewrite lee_fin f0.
 exact/measurable_EFinP/measurableT_comp.
@@ -1637,9 +1636,9 @@ apply/eqP; rewrite eq_le; apply/andP; split.
   by move=> ? [? _]; exact: f0.
 - rewrite patchE; case: ifPn=> [|/negP].
     rewrite inE => -[n _ Fnx].
-    by apply: le_ereal_sup_tmp; exists (f \_ (F n) x) => //; rewrite patchE mem_set.
+    by apply: le_ereal_sup; exists (f \_ (F n) x) => //; rewrite patchE mem_set.
   rewrite inE -[X in X -> _]/((~` _) x) setC_bigcup => nFx.
-  apply/le_ereal_sup_tmp; exists point => //=; exists 0%R => //.
+  apply/le_ereal_sup; exists point => //=; exists 0%R => //.
   by rewrite patchE memNset//; exact: nFx.
 Qed.
 

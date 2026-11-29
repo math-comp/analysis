@@ -315,8 +315,6 @@ Proof. exact: @nbhs_pfilter T x. Qed.
 Reserved Notation "A ^°" (at level 1, format "A ^°").
 Notation "A °" := (@interior _ _ A) (only parsing)
   : classical_set_scope.
-#[deprecated(since="mathcomp-analysis 1.10.0", note="use the notation instead ° instead of ^°")]
-Notation "A ^°" := (A°) (only parsing).
 
 Lemma continuousP d (S : topologicalType d) d' (T : topologicalType d')
     (f : S -> T) :

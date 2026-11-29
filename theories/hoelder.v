@@ -772,8 +772,7 @@ rewrite fin_numEn => /orP[|/eqP ->]; last by rewrite leey.
 by rewrite gt_eqF// (lt_le_trans _ (Lnorm_ge0 _ _ _)).
 Qed.
 
-(* TODO: rename to minkowski after version 1.12.0 *)
-Lemma eminkowski f g (p : \bar R) :
+Lemma minkowski f g (p : \bar R) :
   measurable_fun [set: T] f -> measurable_fun [set: T] g -> 1 <= p ->
   'N_p[(f \+ g)%R] <= 'N_p[f] + 'N_p[g].
 Proof.
@@ -784,6 +783,8 @@ exact: ess_sup_normD.
 Qed.
 
 End minkowski.
+#[deprecated(since="mathcomp-analysis 1.20.0", use=minkowski)]
+Notation eminkowski := minkowski (only parsing).
 
 Definition finite_norm d (T : measurableType d) (R : realType)
     (mu : {measure set T -> \bar R}) (p : \bar R) (f : T -> \bar R) :=
@@ -975,7 +976,7 @@ split.
   by rewrite inE rpred0/= inE/=; exact: finite_norm_cst0.
 move=> f g /andP[mf /[!inE]/= lf] /andP[mg /[!inE]/= lg].
 rewrite rpredD//= inE/= /finite_norm.
-rewrite (le_lt_trans (@eminkowski _ _ _ mu f g p _ _ _))//.
+rewrite (le_lt_trans (@minkowski _ _ _ mu f g p _ _ _))//.
 - by rewrite inE in mf.
 - by rewrite inE in mg.
 - by rewrite lte_add_pinfty.
@@ -1015,7 +1016,7 @@ move=> a/= f g fP gP.
 rewrite -[f]Lfun_valP -[g]Lfun_valP.
 move: (Lfun_Sub _) (Lfun_Sub _) => {fP} f {gP} g.
 rewrite !inE rpredD ?rpredZ ?mfunP//=.
-apply: mem_set => /=; apply: (le_lt_trans (eminkowski _ _ _ _)) => //.
+apply: mem_set => /=; apply: (le_lt_trans (minkowski _ _ _ _)) => //.
 - suff: a *: (g : T -> R) \in mfun by exact: set_mem.
   by rewrite rpredZ//; exact: mfunP.
 - rewrite lte_add_pinfty//; last exact: Lfunction_finite.
@@ -1047,7 +1048,7 @@ exact: Lfunction_finite.
 Qed.
 
 Lemma ler_LnormD (f g : ty) : nm (f + g) <= nm f + nm g.
-Proof. by rewrite -lee_fin EFinD !finite_norm_fine eminkowski. Qed.
+Proof. by rewrite -lee_fin EFinD !finite_norm_fine minkowski. Qed.
 
 Lemma LnormrN (f : ty) : nm (\-f) = nm f.
 Proof.

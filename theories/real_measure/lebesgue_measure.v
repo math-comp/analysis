@@ -881,7 +881,7 @@ Lemma outer_measure_open A : (l^* A)%mu =
   ereal_inf [set (l^* U)%mu | U in [set U | open U /\ A `<=` U]].
 Proof.
 apply/eqP; rewrite eq_le; apply/andP; split.
-  by apply: le_ereal_inf_tmp => /= _ /= [U [oU AU] <-]; exact: le_outer_measure.
+  by apply: le_ereal_inf => /= _ /= [U [oU AU] <-]; exact: le_outer_measure.
 apply/lee_addgt0Pr => /= e e0; apply: ge_ereal_inf.
 have [U [oU AU UAe]] := @outer_measure_open_le A _ e0.
 by exists (mu U) => //=; exists U.

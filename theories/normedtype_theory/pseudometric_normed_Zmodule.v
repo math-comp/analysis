@@ -1094,8 +1094,6 @@ by exists e => //= y; exact/le_lt_trans/ler_dist_dist.
 Qed.
 
 End continuity_metricNormedZmodType.
-(*#[deprecated(since="mathcomp-analysis 1.11.0", note="renamed to `oppr_continuous`")]
-Notation opp_continuous := oppr_continuous (only parsing).*)
 
 Section at_left_right.
 Context {R : numFieldType}.
@@ -1699,7 +1697,8 @@ Proof.
 rewrite compact_cover => cA.
 have : A `<=` \bigcup_(x in A) ball x 1.
   by move=> x Ax; exists x => //; exact: ballxx.
-have : forall x, A x -> open (ball x 1) by move=> ? _; exact: ball_open.
+have : forall x, A x -> open (ball x 1).
+  by move=> ? _; exact: metric_structure.ball_open.
 move=> /cA /[apply] -[I _ A_cov_I].
 exists (1 + \big[Num.max/0]_(i : I) `|fsval i|); split.
   by rewrite realD// bigmax_real.
@@ -1721,7 +1720,7 @@ split; rewrite /bounded_set /bounded_near.
 - by apply: filterS => r /= + t At => /(_ (f t)); apply; exists t.
 Qed.
 
-Lemma ub_bounded d (K : realFieldType) (V : metricNormedZmodType d K) 
+Lemma ub_bounded d (K : realFieldType) (V : metricNormedZmodType d K)
     (M : K) T (f : T -> V) (A : set T) :
   (forall x, A x -> `|f x| <= M) -> [bounded f x | x in A].
 Proof.

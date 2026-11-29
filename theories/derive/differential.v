@@ -312,7 +312,7 @@ Fact dscale `{V : normedModType d R} `{W : normedModType d' R}
   differentiable f x -> continuous (k \*: 'd f x) /\
   (k *: f) \o shift x = cst ((k *: f) x) + k \*: 'd f x +o_ 0 id.
 Proof.
-move=> df; split; first by move=> ?; apply: continuousZl_tmp.
+move=> df; split; first by move=> ?; exact: continuousZl_tmp.
 apply/eqaddoE; rewrite funeqE => y /=.
 by rewrite -[(k *: f) _]/(_ *: _) diff_locallyx // !scalerDr scaleox.
 Qed.

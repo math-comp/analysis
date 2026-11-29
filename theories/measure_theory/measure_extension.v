@@ -503,13 +503,13 @@ Local Notation "mu^*" := mu_ext.
 
 Lemma le_mu_ext : {homo mu^* : A B / A `<=` B >-> A <= B}.
 Proof.
-move=> A B AB; apply/ereal_inf_le_tmp => x [B' [mB' BB']].
+move=> A B AB; apply/ereal_inf_le => x [B' [mB' BB']].
 by move=> <-{x}; exists B' => //; split => //; apply: subset_trans AB BB'.
 Qed.
 
 Lemma mu_ext_ge0 A : 0 <= mu^* A.
 Proof.
-apply: le_ereal_inf_tmp => x [B [mB AB] <-{x}]; rewrite lime_ge //=.
+apply: le_ereal_inf => x [B [mB AB] <-{x}]; rewrite lime_ge //=.
   exact: is_cvg_nneseries.
 by near=> n; rewrite sume_ge0.
 Unshelve. all: by end_near. Qed.
@@ -543,7 +543,7 @@ have [G PG] : {G : ((set T)^nat)^nat & forall n, P n (G n)}.
     move=> [x [B [mB AnB muBx] xS]].
     by exists B; split => //; rewrite muBx -Sr; exact/ltW.
   - by have := Aoo n; rewrite /mu^* Soo.
-  - suff : lbound S 0 by move/le_ereal_inf_tmp; rewrite Soo.
+  - suff : lbound S 0 by move/le_ereal_inf; rewrite Soo.
     by move=> /= _ [B [mB AnB] <-]; exact: nneseries_ge0.
 have muG_ge0 x : 0 <= (mu \o uncurry G) x by exact: measure_ge0.
 apply: (@le_trans _ _ (\esum_(i in setT) (mu \o uncurry G) i)).
@@ -607,7 +607,7 @@ Lemma Rmu_ext d (R : realType) (T : semiRingOfSetsType d)
   (measure mu)^* = mu^*.
 Proof.
 apply/funeqP => /= X; rewrite /mu_ext/=; apply/eqP; rewrite eq_le.
-rewrite !le_ereal_inf_tmp// => _ [F [Fm XS] <-]; rewrite ereal_inf_lbound//.
+rewrite !le_ereal_inf// => _ [F [Fm XS] <-]; rewrite ereal_inf_lbound//.
   exists F; first by split=> // i; exact: sub_gen_smallest.
   by rewrite (eq_eseriesr (fun _ _ => RmuE _ (Fm _))).
 pose K := [set: nat] `*`` fun i => decomp (F i).
@@ -642,7 +642,7 @@ move=> mX; apply/eqP; rewrite eq_le; apply/andP; split.
   apply/cvg_lim => //; rewrite -cvg_shiftS -[X in _ --> X]/(nbhs (mu X)).
   rewrite [X in X @ _](_ : _ = cst (mu X))//.
   by rewrite funeqE => n /=; rewrite big_nat_recl//= big1 ?adde0.
-apply/le_ereal_inf_tmp => x [A [mA XA] <-{x}].
+apply/le_ereal_inf => x [A [mA XA] <-{x}].
 have XUA : X = \bigcup_n (X `&` A n).
   rewrite predeqE => t; split => [Xt|[i _ []//]].
   by have [i _ Ait] := XA _ Xt; exists i.
@@ -661,8 +661,7 @@ Local Close Scope measure_scope.
 Section measure_extension.
 Local Open Scope ereal_scope.
 Local Open Scope measure_scope.
-Context d (T : semiRingOfSetsType d) (R : realType).
-Variable mu : {measure set T -> \bar R}.
+Context {d} {T : semiRingOfSetsType d} {R : realType} (mu : {measure set T -> \bar R}).
 Let Rmu := SetRing.measure mu.
 Notation rT := (SetRing.type T).
 
@@ -675,7 +674,7 @@ apply: smallest_sub.
   split => //; [by move=> X mX; rewrite setTD; exact: measurableC |
                 by move=> u_ mu_; exact: bigcupT_measurable].
 move=> A mA; apply le_caratheodory_measurable => // X.
-apply: le_ereal_inf_tmp => _ [B [mB XB] <-].
+apply: le_ereal_inf => _ [B [mB XB] <-].
 rewrite -(eq_eseriesr (fun _ _ => SetRing.RmuE _ (mB _))) => //.
 have RmB i : measurable (B i : set rT) by exact: sub_gen_smallest.
 set BA := eseries (fun n => Rmu (B n `&` A)).

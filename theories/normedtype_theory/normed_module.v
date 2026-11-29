@@ -613,7 +613,7 @@ Lemma is_cvgZ s f : cvg (s @ F) ->
   cvg (f @ F) -> cvg ((fun x => s x *: f x) @ F).
 Proof. by have := cvgP _ (cvgZ _ _); apply. Qed.
 
-Lemma cvgZr_tmp s k a : s @ F --> k -> s x *: a @[x --> F] --> k *: a.
+Lemma cvgZr s k a : s @ F --> k -> s x *: a @[x --> F] --> k *: a.
 Proof. by move=> ?; exact: cvgZ. Qed.
 
 Lemma cvg1Z s f a : s @ F --> (1 : K) -> f @ F --> a -> s x *: f x @[x --> F] --> a.
@@ -625,39 +625,36 @@ Proof. by move=> /cvgZ /[apply]; rewrite scale0r. Qed.
 Lemma cvgZ0 s f k : s @ F --> k -> f @ F --> (0 : V) -> s x *: f x @[x --> F] --> 0.
 Proof. by move=> /cvgZ /[apply]; rewrite scaler0. Qed.
 
-Lemma is_cvgZr_tmp s a : cvg (s @ F) -> cvg ((fun x => s x *: a) @ F).
-Proof. by have := cvgP _ (cvgZr_tmp  _); apply. Qed.
+Lemma is_cvgZr s a : cvg (s @ F) -> cvg ((fun x => s x *: a) @ F).
+Proof. by have := cvgP _ (cvgZr  _); exact. Qed.
 
-Lemma cvgZl_tmp k f a : f @ F --> a -> k \*: f @ F --> k *: a.
+Lemma cvgZl k f a : f @ F --> a -> k \*: f @ F --> k *: a.
 Proof. exact: cvgZ. Qed.
 
-Lemma is_cvgZl_tmp k f : cvg (f @ F) -> cvg (k *: f  @ F).
-Proof. by have := cvgP _ (cvgZl_tmp  _); apply. Qed.
+Lemma is_cvgZl k f : cvg (f @ F) -> cvg (k *: f  @ F).
+Proof. by have := cvgP _ (cvgZl  _); exact. Qed.
 
 Lemma is_cvgZlE k f : k != 0 -> cvg (k *: f @ F) = cvg (f @ F).
 Proof.
 move=> k_neq0.
-rewrite propeqE; split => [/(@cvgZl_tmp k^-1)|/(@cvgZl_tmp k)/cvgP//].
+rewrite propeqE; split => [/(@cvgZl k^-1)|/(@cvgZl k)/cvgP//].
 by under [_ \*: _]funext => x /= do rewrite scalerK//; exact: cvgP.
 Qed.
 
 End cvg_composition_normed.
+#[deprecated(since="mathcomp-analysis 1.20.0", note="renamed `cvgZr`")]
+Notation cvgZr_tmp := cvgZr (only parsing).
+#[deprecated(since="mathcomp-analysis 1.20.0", note="renamed `is_cvgZr`")]
+Notation is_cvgZr_tmp := is_cvgZr (only parsing).
+#[deprecated(since="mathcomp-analysis 1.20.0", note="renamed `cvgZl`")]
+Notation cvgZl_tmp := cvgZl (only parsing).
+#[deprecated(since="mathcomp-analysis 1.20.0", note="renamed `is_cvgZl`")]
+Notation is_cvgZl_tmp := is_cvgZl (only parsing).
 
 Lemma within_continuousZ d (T : topologicalType d) (A : set T)
   d' (K : numFieldType) (V : normedModType d' K) (k : K) (f : T -> V) :
   {within A, continuous f} -> {within A, continuous k *: f}.
-Proof. by move=> cf x; apply: cvgZl_tmp; exact: cf. Qed.
-
-#[deprecated(since="mathcomp-analysis 1.12.0", note="renamed to `cvgZr_tmp`")]
-Notation cvgZl := cvgZr_tmp (only parsing).
-#[deprecated(since="mathcomp-analysis 1.12.0", note="renamed to `is_cvgZr_tmp`")]
-Notation is_cvgZl := is_cvgZr_tmp (only parsing).
-#[deprecated(since="mathcomp-analysis 1.12.0", note="renamed to `cvgZl_tmp`")]
-Notation cvgZr := cvgZl_tmp (only parsing).
-#[deprecated(since="mathcomp-analysis 1.12.0", note="renamed to `is_cvgZl_tmp`")]
-Notation is_cvgZr := is_cvgZl_tmp (only parsing).
-#[deprecated(since="mathcomp-analysis 1.12.0", note="renamed to `is_cvgZlE`")]
-Notation is_cvgZrE := is_cvgZlE (only parsing).
+Proof. by move=> cf x; apply: cvgZl; exact: cf. Qed.
 
 Section cvg_composition_field.
 Context {K : numFieldType} {T : Type} (F : set_system T) {FF : Filter F}.
@@ -680,11 +677,11 @@ Proof. by move=> /cvgV cvf /cvf /cvgP. Qed.
 Lemma cvgM f g a b : f @ F --> a -> g @ F --> b -> (f \* g) @ F --> a * b.
 Proof. exact: cvgZ. Qed.
 
-Lemma cvgMr_tmp f a b : f @ F --> a -> f x * b @[x --> F] --> a * b.
-Proof. exact: cvgZr_tmp. Qed.
+Lemma cvgMr f a b : f @ F --> a -> f x * b @[x --> F] --> a * b.
+Proof. exact: cvgZr. Qed.
 
-Lemma cvgMl_tmp g a b : g @ F --> b -> a * g x @[x --> F] --> a * b.
-Proof. exact: cvgZl_tmp. Qed.
+Lemma cvgMl g a b : g @ F --> b -> a * g x @[x --> F] --> a * b.
+Proof. exact: cvgZl. Qed.
 
 Lemma cvg1M f g a : f @ F --> (1 :> K) -> g @ F --> a -> f \* g @ F --> a.
 Proof. by move=> /cvgM /[apply]; rewrite mul1r. Qed.
@@ -701,37 +698,37 @@ Proof. by move=> /cvgM /[apply]; rewrite mulr0. Qed.
 Lemma is_cvgM f g : cvg (f @ F) -> cvg (g @ F) -> cvg (f \* g @ F).
 Proof. exact: is_cvgZ. Qed.
 
-Lemma is_cvgMl_tmp g a (f := fun=> a) : cvg (g @ F) -> cvg (f \* g @ F).
-Proof. exact: is_cvgZl_tmp. Qed.
+Lemma is_cvgMl g a (f := fun=> a) : cvg (g @ F) -> cvg (f \* g @ F).
+Proof. exact: is_cvgZl. Qed.
 
-Lemma is_cvgMlE_tmp g a (f := fun=> a) : a != 0 -> cvg (f \* g @ F) = cvg (g @ F).
+Lemma is_cvgMlE g a (f := fun=> a) : a != 0 -> cvg (f \* g @ F) = cvg (g @ F).
 Proof. exact: is_cvgZlE. Qed.
 
-Lemma is_cvgMr_tmp f a (g := fun=> a) : cvg (f @ F) -> cvg (f \* g @ F).
+Lemma is_cvgMr f a (g := fun=> a) : cvg (f @ F) -> cvg (f \* g @ F).
 Proof.
 move=> f_cvg; have -> : f \* g = g \* f by apply/funeqP=> x; rewrite /= mulrC.
-exact: is_cvgMl_tmp.
+exact: is_cvgMl.
 Qed.
 
-Lemma is_cvgMrE_tmp f a (g := fun=> a) : a != 0 -> cvg (f \* g @ F) = cvg (f @ F).
+Lemma is_cvgMrE f a (g := fun=> a) : a != 0 -> cvg (f \* g @ F) = cvg (f @ F).
 Proof.
 move=> a_neq0; have -> : f \* g = g \* f by apply/funeqP=> x; rewrite /= mulrC.
-exact: is_cvgMlE_tmp.
+exact: is_cvgMlE.
 Qed.
 
 End cvg_composition_field.
-#[deprecated(since="mathcomp-analysis 1.12.0", note="renamed to `cvgMr_tmp`")]
-Notation cvgMl := cvgMr_tmp (only parsing).
-#[deprecated(since="mathcomp-analysis 1.12.0", note="renamed to `cvgMl_tmp`")]
-Notation cvgMr := cvgMl_tmp (only parsing).
-#[deprecated(since="mathcomp-analysis 1.12.0", note="renamed to `is_cvgMl_tmp`")]
-Notation is_cvgMr := is_cvgMl_tmp (only parsing).
-#[deprecated(since="mathcomp-analysis 1.12.0", note="renamed to `is_cvgMr_tmp`")]
-Notation is_cvgMl := is_cvgMr_tmp (only parsing).
-#[deprecated(since="mathcomp-analysis 1.12.0", note="renamed to `is_cvgMrE_tmp`")]
-Notation is_cvgMlE := is_cvgMrE_tmp (only parsing).
-#[deprecated(since="mathcomp-analysis 1.12.0", note="renamed to `is_cvgMlE_tmp`")]
-Notation is_cvgMrE := is_cvgMlE_tmp (only parsing).
+#[deprecated(since="mathcomp-analysis 1.20.0", note="renamed `cvgMr`")]
+Notation cvgMr_tmp := cvgMr (only parsing).
+#[deprecated(since="mathcomp-analysis 1.20.0", note="renamed `cvgMl`")]
+Notation cvgMl_tmp := cvgMl (only parsing).
+#[deprecated(since="mathcomp-analysis 1.20.0", note="renamed `is_cvgMl`")]
+Notation is_cvgMl_tmp := is_cvgMl (only parsing).
+#[deprecated(since="mathcomp-analysis 1.20.0", note="renamed `is_cvgMlE`")]
+Notation is_cvgMlE_tmp := is_cvgMlE (only parsing).
+#[deprecated(since="mathcomp-analysis 1.20.0", note="renamed `is_cvgMr`")]
+Notation is_cvgMr_tmp := is_cvgMr (only parsing).
+#[deprecated(since="mathcomp-analysis 1.20.0", note="renamed `is_cvgMrE`")]
+Notation is_cvgMrE_tmp := is_cvgMrE (only parsing).
 
 Section within_continuous_lemmas.
 Context {d} {T : topologicalType d} {K : numFieldType} (A : set T).
@@ -743,11 +740,11 @@ Proof. by move=> cf cg x; apply: cvgM; [exact: cf | exact: cg]. Qed.
 
 Lemma within_continuousMl (c : K) f :
   {within A, continuous f} -> {within A, continuous cst c * f}.
-Proof. by move=> cf x; apply: cvgMl_tmp; exact: cf. Qed.
+Proof. by move=> cf x; apply: cvgMl; exact: cf. Qed.
 
 Lemma within_continuousMr (c : K) f :
   {within A, continuous f} -> {within A, continuous f * cst c}.
-Proof. by move=> cf x; apply: cvgMr_tmp; exact: cf. Qed.
+Proof. by move=> cf x; apply: cvgMr; exact: cf. Qed.
 
 End within_continuous_lemmas.
 
@@ -760,18 +757,18 @@ Lemma limZ s f : cvg (s @ F) -> cvg (f @ F) ->
   lim ((fun x => s x *: f x) @ F) = lim (s @ F) *: lim (f @ F).
 Proof. by move=> ? ?; apply: cvg_lim => //; exact: cvgZ. Qed.
 
-Lemma limZr_tmp s a : cvg (s @ F) ->
+Lemma limZr s a : cvg (s @ F) ->
   lim ((fun x => s x *: a) @ F) = lim (s @ F) *: a.
-Proof. by move=> ?; apply: cvg_lim => //; exact: cvgZr_tmp. Qed.
+Proof. by move=> ?; apply: cvg_lim => //; exact: cvgZr. Qed.
 
-Lemma limZl_tmp k f : cvg (f @ F) -> lim (k *: f @ F) = k *: lim (f @ F).
-Proof. by move=> ?; apply: cvg_lim => //; exact: cvgZl_tmp. Qed.
+Lemma limZl k f : cvg (f @ F) -> lim (k *: f @ F) = k *: lim (f @ F).
+Proof. by move=> ?; apply: cvg_lim => //; exact: cvgZl. Qed.
 
 End limit_composition_normed.
-#[deprecated(since="mathcomp-analysis 1.12.0", note="renamed to `limZr_tmp`")]
-Notation limZl := limZr_tmp (only parsing).
-#[deprecated(since="mathcomp-analysis 1.12.0", note="renamed to `limZl_tmp`")]
-Notation limZr := limZl_tmp (only parsing).
+#[deprecated(since="mathcomp-analysis 1.20.0", note="renamed `limZr`")]
+Notation limZr_tmp := limZr (only parsing).
+#[deprecated(since="mathcomp-analysis 1.20.0", note="renamed `limZl`")]
+Notation limZl_tmp := limZl (only parsing).
 
 Section limit_composition_field.
 Context {K : numFieldType} {T : Type}.
@@ -848,11 +845,11 @@ Proof. by move=> ? ?; exact: cvgZ. Qed.
 
 Lemma continuousZl_tmp f k x :
   {for x, continuous f} -> {for x, continuous (k \*: f)}.
-Proof. by move=> ?; exact: cvgZl_tmp. Qed.
+Proof. by move=> ?; exact: cvgZl. Qed.
 
 Lemma continuousZr_tmp s a x :
   {for x, continuous s} -> {for x, continuous (fun z => s z *: a)}.
-Proof. by move=> ?; exact: cvgZr_tmp. Qed.
+Proof. by move=> ?; exact: cvgZr. Qed.
 
 Lemma continuousM s t x :
   {for x, continuous s} -> {for x, continuous t} ->
@@ -864,10 +861,6 @@ Lemma continuousV s x : s x != 0 ->
 Proof. by move=> ?; exact: cvgV. Qed.
 
 End local_continuity.
-#[deprecated(since="mathcomp-analysis 1.12.0", note="renamed to `continuousZl_tmp`")]
-Notation continuousZr := continuousZl_tmp (only parsing).
-#[deprecated(since="mathcomp-analysis 1.12.0", note="renamed to `continuousZr_tmp`")]
-Notation continuousZl := continuousZr_tmp (only parsing).
 
 Section cvg_fin.
 Context {R : numFieldType} {I : Type} {F : set_system I} {FF : Filter F}
@@ -2805,7 +2798,7 @@ rewrite (@eq_cvg _ _ _ _ (fun y => \sum_(i < \dim V') coord B i y *: f B`_i)).
   by apply: eq_big => // i _; apply: linearZ.
 apply: cvg_sum => i _.
 rewrite [X in _ --> X]linearZ/= -/B.
-apply: cvgZr_tmp.
+apply: cvgZr.
 move: x; apply/linear_bounded_continuous/bounded_funP => r/=.
 have [M M0 MP] := equivalence_norms (@Num.norm _ V) (@max_norm V).
 exists (M * r) => x.

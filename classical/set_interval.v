@@ -675,9 +675,6 @@ Lemma memB_itv0 (x y : bool) (a b : R) :
   (a \in Interval (BSide (~~ y) 0) (BSide (~~ x) b)).
 Proof. by rewrite memB_itv add0r. Qed.
 
-Lemma __deprepcated__mem_1B_itvcc t : (1 - t \in `[0, 1]) = (t \in `[0, 1]).
-Proof. exact: memB_itv0. Qed.
-
 Definition line_path a b t : R := (1 - t) * a + t * b.
 
 Lemma line_path_id : line_path 0 1 = id.
@@ -728,8 +725,6 @@ Lemma ndline_pathE a b (ab : a < b) : ndline_path ab = line_path a b.
 Proof. by []. Qed.
 
 End line_path_factor_numDomainType.
-#[deprecated(since="mathcomp-analysis 1.12.0", note="use `memB_itv0` instead")]
-Notation mem_1B_itvcc := __deprepcated__mem_1B_itvcc (only parsing).
 
 Section line_path_factor_numFieldType.
 Context {R : numFieldType}.

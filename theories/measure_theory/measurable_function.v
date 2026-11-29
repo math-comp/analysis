@@ -63,9 +63,6 @@ Lemma measurable_funPTI {d d'} {aT : measurableType d} {rT : measurableType d'}
   (f : {mfun aT >-> rT}) (Y : set rT) : measurable Y -> measurable (f @^-1` Y).
 Proof. by move=> mY; rewrite -[f @^-1` _]setTI; exact: measurable_funP. Qed.
 
-#[deprecated(since="mathcomp-analysis 1.13.0", note="renamed to `measurable_funPTI`")]
-Notation measurable_sfunP := measurable_funPTI (only parsing).
-
 Section mfun_pred.
 Context {d d'} {aT : sigmaRingType d} {rT : sigmaRingType d'}.
 Definition mfun : {pred aT -> rT} := mem [set f | measurable_fun setT f].

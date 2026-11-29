@@ -13,28 +13,42 @@ From mathcomp Require Import sequences derive realfun.
 (* This file defines exponential and logarithm functions and develops their   *)
 (* theory.                                                                    *)
 (*                                                                            *)
-(* ## Differentiability of series (Section PseriesDiff)                       *)
+(* ## Differentiability of series (`Section PseriesDiff`)                     *)
 (*                                                                            *)
-(* This formalization is inspired by HOL-Light (transc.ml). This part is      *)
+(* This formalization is inspired by HOL-Light (`transc.ml`). This part is    *)
 (* temporary: it should be subsumed by a proper theory of power series.       *)
-(* ```                                                                        *)
-(*         pseries f x == [series f n * x ^ n]_n                              *)
-(*   pseries_diffs f i == (i + 1) * f (i + 1)                                 *)
 (*                                                                            *)
-(*             expeR x == extended real number-valued exponential function    *)
-(*                ln x == the natural logarithm, in ring_scope                *)
-(*               lne x == the natural logarithm, in ereal_scope               *)
-(*              s `^ r == power function, in ring_scope (assumes s >= 0)      *)
-(*              e `^ r == power function, in ereal_scope (assumes e >= 0)     *)
-(*          riemannR a == sequence n |-> 1 / (n.+1) `^ a where a has a type   *)
-(*                        of type realType                                    *)
-(*       e `^?(r +? s) == validity condition for the distributivity of        *)
-(*                        the power of the addition, in ereal_scope           *)
-(* ```                                                                        *)
+(* `pseries f x`                                                              *)
+(* : `:= [series f n * x ^ n]_n`                                              *)
+(*                                                                            *)
+(* `pseries_diffs f i`                                                        *)
+(* : `(i + 1) * f (i + 1)`                                                    *)
+(*                                                                            *)
+(* `expeR x`                                                                  *)
+(* : extended real number-valued exponential function                         *)
+(*                                                                            *)
+(* `ln x`                                                                     *)
+(* : the natural logarithm, in `ring_scope`                                   *)
+(*                                                                            *)
+(* `lne x`                                                                    *)
+(* : the natural logarithm, in `ereal_scope`                                  *)
+(*                                                                            *)
+(* `` s `^ r ``                                                               *)
+(* : power function, in `ring_scope` (assumes $s\geq 0$)                      *)
+(*                                                                            *)
+(* `` e `^ r ``                                                               *)
+(* : power function, in `ereal_scope` (assumes $e\geq 0$)                     *)
+(*                                                                            *)
+(* `riemannR a`                                                               *)
+(* : sequence ``n |-> 1 / (n.+1) `^ a`` where `a` has a type of type          *)
+(* : `realType`                                                               *)
+(*                                                                            *)
+(* `` e `^?(r +? s) ``                                                        *)
+(* : validity condition for the distributivity of the power of the addition,  *)
+(* : in `ereal_scope`                                                         *)
 (*                                                                            *)
 (******************************************************************************)
 
-Unset SsrOldRewriteGoalsOrder.  (* remove the line when requiring MathComp >= 2.6 *)
 Set Implicit Arguments.
 Unset Strict Implicit.
 Unset Printing Implicit Defensive.
@@ -47,12 +61,9 @@ Local Open Scope ring_scope.
 Reserved Notation "x '`^?' ( r +? s )"
  (format "x  '`^?' ( r  +?  s )", r at next level, at level 11) .
 
-(* PR to mathcomp in progress *)
-Lemma normr_nneg (R : numDomainType) (x : R) : `|x| \is Num.nneg.
-Proof. by rewrite qualifE/=. Qed.
+(**md NB: The lemma `normr_nneg` is now in MathComp but the hint is still needed *)
 #[global] Hint Extern 0 (is_true (@Num.norm _ _ _ \is Num.nneg)) =>
   solve [apply: normr_nneg] : core.
-(* /PR to mathcomp in progress *)
 
 Section PseriesDiff.
 Context {R : realType}.
@@ -214,7 +225,7 @@ suff Cc : limn (h^-1 *: (series (shx h - sx))) @[h --> 0^'] --> limn (series s).
   rewrite (le_lt_trans _ eps_gt0)//.
   rewrite normr_le0 subr_eq0 -/sx -/(shx _); apply/eqP.
   suff Cshx' : cvgn (series (shx h)).
-    rewrite limZl_tmp; first exact/is_cvg_seriesB/Csx.
+    rewrite limZl; first exact/is_cvg_seriesB/Csx.
     by rewrite lim_seriesB; [|exact: Csx|].
   apply: is_cvg_pseries_inside Ck _.
   rewrite (le_lt_trans (ler_normD _ _))// -(subrK  `|x| `|K|) ltrD2r.
@@ -687,10 +698,6 @@ by rewrite lte_fin => /expR_total[y <-]; exists y%:E.
 Qed.
 
 End expeR.
-#[deprecated(since="mathcomp-analysis 1.13.0", note="renamed `lte_expeR`")]
-Notation ltr_expeR := lte_expeR (only parsing).
-#[deprecated(since="mathcomp-analysis 1.13.0", note="renamed `lee_expeR`")]
-Notation ler_expeR := lee_expeR (only parsing).
 
 Section Ln.
 Context {R : realType}.
