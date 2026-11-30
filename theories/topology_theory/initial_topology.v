@@ -485,7 +485,6 @@ Qed.
 
 Local Open Scope fset_scope.
 
-
 Let initial_fam_ent_nbhs : nbhs = nbhs_ initial_fam_ent.
 Proof.
 (* Adapting the proof of sup topo *)
@@ -540,9 +539,12 @@ exists (\bigcap_i (F i) @^-1` (xsection V' (F i x))); split => /=.
  - rewrite /openU_from /=.
    exists [set ( \bigcap_i F i @^-1` xsection V' (F i x))].
    + move => z -> /=. rewrite /open_finI_from /=. 
-     exists [fset ( \bigcap_i F i @^-1` xsection V' (F i x))].
-     *  admit. (* look at above proof for sup*)
-     * rewrite set_imfset bigcap_image //=. rewrite /bigcap /=.
+     exists [fset ( \bigcap_i F i @^-1` xsection V' (F i x))]. 
+     *  move=> /= B /imfsetP [/= C]; rewrite inE => /eqP  /[dup] BC  -> /[dup] entw ->; apply/mem_set.
+        rewrite /init_fam_subbase /=.  [[[/= i w /[dup] /asboolP entw ? Fiw ->]]].
+    by apply/mem_set; rewrite /f /=; exists i => //; exact: open_interior. admit. (
+* look at above proof for sup*)
+     * rewrite set_imfset bigcap_image //=; rewrite /bigcap /=.
    + by rewrite bigcup_set1.
  - move=> /= i _; apply: nbhs_singleton; apply: H.
  - move=> a /= biga; apply/mem_set/V'subW => i /= _; rewrite /map_pair /=.
