@@ -232,7 +232,7 @@ split=> [Amu|/integrableP[_]].
 by rewrite integral_measure_of_pmf// => x; rewrite abse_ge0.
 Qed.
 
-Lemma expectation_pmf mu (f : T -> \bar R) :
+Lemma expectation_pmfE mu (f : T -> \bar R) :
   'E_(measure_of_pmf mu)[f] = \esum_(x in [set:T]) (f x * (mu x)%:E).
 Proof.
 rewrite expectation_def integralE esumE; congr (_ - _).
@@ -244,7 +244,7 @@ Qed.
 
 Lemma expectation_pmfEFin mu (g : T -> R) :
   'E_(measure_of_pmf mu) [EFin \o g] = \esum_(x in [set: T]) (g x * mu x)%:E.
-Proof. by rewrite expectation_pmf. Qed.
+Proof. by rewrite expectation_pmfE. Qed.
 
 Lemma expectation_pmf0 mu : 'E_(measure_of_pmf mu) [cst 0] = 0.
 Proof. by rewrite unlock integral0. Qed.
@@ -772,7 +772,7 @@ apply /(@esum_eq0P _ _  [set: T] (fun i => (mu i * f i y)%:E)) => //.
 Qed.
 
 Lemma pmf_bind_mem_supp f mu x y :
-  x \in supp mu -> f x y != 0 -> y \in supp (pmf_bind f mu).
+  x \in supp mu -> f x y != 0 -> y \in supp (\bind_(x <- mu) f x).
 Proof.
 move=> /mem_suppP /eqP mux nz_fxy.
 apply/memNsuppP => /(esum_eq0_pmf_bind_elt x).
@@ -937,31 +937,31 @@ Definition pmf_lim f : R.-pmf T := pmf_lim' f.
 Lemma pmf_limE f x : pmf_lim f x = fine (limn_einf (fun n => (f n x)%:E)).
 Proof. by []. Qed.
 
-Lemma pmf_lim_limn f : nondecreasing_fun (f : _ -> _ -> R) ->
+Lemma pmf_lim_limn f :
+  (forall x, nondecreasing_seq (fun n : nat => (f n x)%:E)) ->
   forall x, pmf_lim f x = fine (limn (fun n => (f n x)%:E)).
 Proof.
 move=> ndf x; rewrite pmf_limE is_cvg_limn_einfE//=.
-apply: ereal_nondecreasing_is_cvgn => m n mn.
-by rewrite lee_fin; exact/lefP/ndf.
+by apply: ereal_nondecreasing_is_cvgn.
 Qed.
 
 Lemma EFin_pmf_lim f x : (pmf_lim f x)%:E = limn_einf (fun n => (f n x)%:E).
 Proof. exact: EFin_pmf_lim'. Qed.
 
-Lemma EFin_pmf_lim_limn f : nondecreasing_fun (f : _ -> _ -> R) ->
+Lemma EFin_pmf_lim_limn f :
+   (forall x, nondecreasing_seq (fun n : nat => (f n x)%:E)) ->
   forall x, (pmf_lim f x)%:E = limn (fun n => (f n x)%:E).
 Proof.
 move=> ndf x; rewrite EFin_pmf_lim is_cvg_limn_einfE//.
-apply: ereal_nondecreasing_is_cvgn => m n mn.
-by rewrite lee_fin; exact/lefP/ndf.
+by apply: ereal_nondecreasing_is_cvgn.
 Qed.
 
-Lemma EFin_pmf_lim_sup f : nondecreasing_fun (f : _ -> _ -> R) ->
+Lemma EFin_pmf_lim_sup f :
+  (forall x, nondecreasing_seq (fun n : nat => (f n x)%:E)) ->
   forall x, (pmf_lim f x)%:E = ereal_sup (range (fun n => (f n x)%:E)).
 Proof.
 move=> ndf x.
-rewrite (EFin_pmf_lim_limn ndf) -sup_range_lim// => m n mn.
-by rewrite lee_fin; exact/lefP/ndf.
+by rewrite (EFin_pmf_lim_limn ndf) -sup_range_lim.
 Qed.
 
 End pmf_lim.
@@ -1009,29 +1009,30 @@ Qed.
 Lemma leub_pmf_lim f mu : (forall n, f n <=1 mu) -> pmf_lim f <=1 mu.
 Proof. by move => le x; rewrite -(pmf_limC mu x) le_pmf_lim. Qed.
 
-Lemma pmf_lim_ub f k : nondecreasing_fun (f : nat -> T -> R) -> f k <=1 pmf_lim f.
+Lemma pmf_lim_ub f k :
+  (forall x, nondecreasing_seq (fun n : nat => (f n x)%:E)) ->
+  f k <=1 pmf_lim f.
 Proof.
 move=> hf x; rewrite -lee_fin (EFin_pmf_lim_limn hf).
 apply: lime_ge.
-  apply: ereal_nondecreasing_is_cvgn => m n mn.
-  by rewrite lee_fin; exact/lefP/hf.
-near do (rewrite lee_fin; apply/lefP/hf).
+  by apply: ereal_nondecreasing_is_cvgn.
+near do (rewrite lee_fin; apply/hf).
 exact: nbhs_infty_ge.
-Unshelve. all: by end_near. Qed.
+Unshelve. all: by end_near.
+Qed.
 
 End Pmf_LimTheory.
 
 Section Pmf_BindPmf_Lim.
-Context {R : realType} {T U : choiceType}.
+Context {R : realType} {T U : choiceType} (f : nat -> R.-pmf T).
+Hypothesis (fmono: forall x, nondecreasing_seq (fun n : nat => (f n x)%:E)).
 
-Implicit Types (f : (R.-pmf T)^nat) (h : T -> R.-pmf R).
-
-Lemma pmf_limM_sup f (hf : nondecreasing_fun (f : _ -> _ -> _)) (c : R) x :
+Lemma pmf_limM_sup (c : R) x :
   0 <= c ->
   (pmf_lim f x * c)%:E = ereal_sup (range (fun n => (f n x * c)%:E)).
 Proof.
 move=> c0.
-rewrite EFinM (EFin_pmf_lim_sup hf) muleC.
+rewrite EFinM (EFin_pmf_lim_sup fmono) muleC.
 rewrite (@ge0_ereal_supZl_range R T (fun t n => (f n t)%:E)) //=.
   by move=> t n; rewrite lee_fin.
 congr ereal_sup; apply/seteqP; split.
@@ -1039,18 +1040,16 @@ congr ereal_sup; apply/seteqP; split.
 - by move=> ? [x0 ?]; rewrite mulrC EFinM => <- //=; exists x0.
 Qed.
 
-Lemma pmf_bind_lim f h : nondecreasing_fun (f : _ -> _ -> _) ->
+Lemma pmf_bind_lim (h : T -> R.-pmf U) :
   \bind_(x <- pmf_lim f) h x =1 \lim_(n) (\bind_(x <- f n) h x).
 Proof.
-move=> ndf y; apply: EFin_inj.
-have nd : nondecreasing_fun (fun n => \bind_(i <- f n) h i : _ -> _).
-  move=> n m hnm; apply/lefP => x.
-  by apply: le_pmf_bind => ?; exact/lefP/ndf.
-rewrite EFin_pmf_bind (EFin_pmf_lim_sup nd).
-under eq_esum => x _ do rewrite (pmf_limM_sup ndf)//.
+move=> y; apply: EFin_inj.
+rewrite EFin_pmf_bind EFin_pmf_lim_sup.
++ by move => x n m hnm; apply: le_pmf_bind => x0; exact: fmono.
+under eq_esum => x _ do rewrite pmf_limM_sup //.
 rewrite (@exchange_esum_ereal_sup _ _ (fun x n => (f n x * h x y)%:E))/=.
 - by move=> t n; rewrite lee_fin mulr_ge0.
-- by move=> x n m nm; rewrite lee_fin ler_wpM2r//; exact/lefP/ndf.
+- by move=> x n m nm; rewrite lee_fin ler_wpM2r//; exact: fmono.
 congr ereal_sup; apply/seteqP; split.
 - by move=> ? [x0 ?]; rewrite -EFin_pmf_bind => <- //=; exists x0.
 - by move=> ? [x0 ?]; rewrite EFin_pmf_bind => <- //=; exists x0.
@@ -1060,22 +1059,19 @@ End Pmf_BindPmf_Lim.
 
 Section Pmf_LimPmf_Bind.
 Context {R : realType} {T U : choiceType} (f : nat -> T -> R.-pmf U).
-Hypothesis hmono : forall x n m, (n <= m)%N -> f n x <=1 f m x.
+Hypothesis (fmono: forall k x, nondecreasing_seq (fun n : nat => (f n k x)%:E)).
 
 Lemma pmf_lim_bind (mu : R.-pmf T) :
   \lim_(n) \bind_(x <- mu) (f n x) =1 \bind_(x <- mu) \lim_(n) (f n x).
 Proof.
-have nd1 y : nondecreasing_fun (f ^~ y : _ -> _ -> _).
-  by move=> n m hnm; apply/lefP => x; exact: hmono.
-have nd2 : nondecreasing_fun (fun n => \bind_(i <- mu) f n i : _ -> _).
-  move=> n m hnm; apply/lefP => x.
-  by apply: supp_le_pmf_bind => z _; exact: hmono.
 move=> z; apply: EFin_inj.
-rewrite (EFin_pmf_lim_sup nd2) EFin_pmf_bind.
-under eq_esum => t _ do rewrite mulrC (pmf_limM_sup (nd1 t))//.
+rewrite EFin_pmf_lim_sup.
++ move => x n m hnm; apply: supp_le_pmf_bind => ???; exact: fmono.
+rewrite EFin_pmf_bind.
+under eq_esum => t _ do  rewrite mulrC pmf_limM_sup //.
 rewrite (@exchange_esum_ereal_sup _ _ (fun t n => (f n t z * mu t)%:E))/=.
 - by move=> t n; rewrite lee_fin mulr_ge0.
-- by move=> n m nm t; rewrite lee_fin ler_wpM2r// hmono.
+- by move=> ????; rewrite lee_fin ler_wpM2r//; exact: fmono.
 congr ereal_sup; apply/seteqP; split.
 - move=> ? [x0 ?]; rewrite EFin_pmf_bind => <-//=; exists x0 => //=.
   by under eq_esum do rewrite  mulrC.
@@ -1087,53 +1083,53 @@ End Pmf_LimPmf_Bind.
 
 Section Pmf_LimPmf_Lim.
 Context {R : realType} {T : choiceType} (f : nat -> nat -> R.-pmf T).
-Hypotheses (hmono1 : forall k n1 n2, (n1 <= n2)%N -> f n1 k <=1 f n2 k)
-           (hmono2 : forall k n1 n2, (n1 <= n2)%N -> f k n1 <=1 f k n2).
+Hypotheses (fmono1: forall k x, nondecreasing_seq (fun n : nat => (f n k x)%:E))
+           (fmono2: forall k x, nondecreasing_seq (fun n : nat => (f k n x)%:E)).
 
-Local Lemma dhomo_apply2 : nondecreasing_fun (fun n => f n n : _ -> R).
+Local Lemma dhomo_apply2 x : nondecreasing_seq (fun n : nat => (f n n x)%:E).
 Proof.
-move=> n m hnm; apply/lefP => x.
+move=> n m h; rewrite lee_fin.
 apply/le_trans.
-  exact/hmono1/hnm.
-exact: hmono2.
+- exact/fmono1/h.
+- exact: fmono2.
 Qed.
 
 Lemma leub_pmf_lim_pmf_lim1 : \lim_(n) pmf_lim (f n) <=1 \lim_(n) f n n.
 Proof.
 apply: leub_pmf_lim => n; apply: leub_pmf_lim => m x.
 apply: (@le_trans _ _ (f (maxn n m) (maxn n m) x)).
-  apply: (@le_trans _ _ (f (maxn n m) m x)).
-  - by rewrite hmono1// leq_maxl.
-  - by rewrite hmono2// leq_maxr.
-by rewrite pmf_lim_ub//; exact : dhomo_apply2.
+- apply: (@le_trans _ _ (f (maxn n m) m x)).
+  - by apply fmono1; rewrite leq_maxl.
+  - by apply fmono2; rewrite leq_maxr.
+- by rewrite pmf_lim_ub//; exact : dhomo_apply2.
 Qed.
 
 Lemma pmf_lim_pmf_lim_ub1 : \lim_(n) (f n n) <=1 \lim_(n) \lim_(m) f n m.
 Proof.
 apply: leub_pmf_lim => n x; apply: (@le_trans _ _ (pmf_lim (f n) x)).
-- apply: pmf_lim_ub => ? ? ?.
-  by apply/lefP => ?; exact: hmono2.
-- apply: pmf_lim_ub => ? ? ?.
-  by apply/lefP => ?; apply le_pmf_lim => ? ?; exact: hmono1.
+- apply: pmf_lim_ub => ????.
+  exact: fmono2.
+- apply: pmf_lim_ub => ????.
+  by apply le_pmf_lim => ? ?; exact: fmono1.
 Qed.
 
 Lemma leub_pmf_lim_pmf_lim2 : \lim_(m) (\lim_(n) (f n m)) <=1 \lim_(n) f n n.
 Proof.
 apply: leub_pmf_lim => n; apply: leub_pmf_lim => m x.
 apply: (@le_trans _ _ (f (maxn n m) (maxn n m) x)).
-  apply: (@le_trans _ _ (f (maxn n m) n x)).
-  - by rewrite hmono1// leq_maxr.
-  - by rewrite hmono2// leq_maxl.
-by apply: pmf_lim_ub; exact : dhomo_apply2.
+- apply: (@le_trans _ _ (f (maxn n m) n x)).
+  - by apply fmono1;rewrite leq_maxr.
+  - by apply fmono2; rewrite leq_maxl.
+- by apply: pmf_lim_ub; exact : dhomo_apply2.
 Qed.
 
 Lemma pmf_lim_pmf_lim_ub2 : \lim_(n) (f n n) <=1 \lim_(m) (\lim_(n) f n m).
 Proof.
 apply: leub_pmf_lim => n x; apply: (@le_trans _ _ (pmf_lim (fun k => f k n) x)).
-- apply: pmf_lim_ub => ? ? ?.
-  by apply/lefP => ?; exact: hmono1.
-- apply: pmf_lim_ub => ? ? ?.
-  by apply/lefP => y; apply le_pmf_lim => ? ?; exact: hmono2.
+- apply: pmf_lim_ub => ????.
+  exact: fmono1.
+- apply: pmf_lim_ub => ????.
+  apply le_pmf_lim => ? ?; exact: fmono2.
 Qed.
 
 Lemma pmf_lim_pmf_lim :
@@ -1148,29 +1144,22 @@ End Pmf_LimPmf_Lim.
 
 Section pmf_bind_pmf_lim_diag.
 Context {R : realType} {T U : choiceType}
-  (d : (R.-pmf T)^nat) (h : nat -> T -> R.-pmf R).
-Hypotheses (hd : nondecreasing_fun (d : nat -> _ -> R))
-           (Hmono: forall k n1 n2, (n1 <= n2)%N -> h n1 k <=1 h n2 k).
-
-Lemma nondecreasing_pmf_bind (nmu : nat -> R.-pmf T) :
-  nondecreasing_fun (nmu : (_ -> R)^nat) ->
-  nondecreasing_fun (fun n => \bind_(i <- nmu n) h n i : _ -> _).
-Proof.
-move=> hnmu n m hnm; apply/lefP => x; apply: supp_le_pmf_bind2.
-  by move=> ?; exact/lefP/hnmu.
-by move=> ? ? ?; exact: Hmono.
-Qed.
+  (d : (R.-pmf T)^nat) (h : nat -> T -> R.-pmf U).
+Hypotheses (dmono: forall x, nondecreasing_seq (fun n : nat => (d n x)%:E))
+           (hmono: forall k x, nondecreasing_seq (fun n : nat => (h n k x)%:E)).
 
 Let pmf_bind_pmf_lim_diag_n n :
   \bind_(x <- d n) (\lim_(n) (h n x)) <=1 \lim_(n) (\bind_(x <- d n) h n x).
 Proof.
-move=> u; rewrite -(pmf_lim_bind Hmono); apply: leub_pmf_lim => m w.
+move=> u; rewrite -(pmf_lim_bind hmono); apply: leub_pmf_lim => m w.
 apply: (@le_trans _ _ ((\bind_(i <- d (maxn m n)) h (maxn m n) i) w)).
-  apply: supp_le_pmf_bind2.
-    by move=> x; exact/lefP/hd/leq_maxr.
-  by move=> ? _; apply: Hmono; exact: leq_maxl.
-exact: (@pmf_lim_ub _ _ (fun n => \bind_(x <- d n) h n x) (maxn m n)
-  (nondecreasing_pmf_bind hd)).
+- apply: supp_le_pmf_bind2.
+  - by move=> x; exact/dmono/leq_maxr.
+  - by move=> ???; apply: hmono; exact: leq_maxl.
+- apply: pmf_lim_ub => ?.
+move => ???; rewrite lee_fin; apply: supp_le_pmf_bind2.
++ by move=> ?; exact: dmono.
+by move=> ???; exact: hmono.
 Qed.
 
 Lemma pmf_bind_pmf_lim_diag :
@@ -1181,9 +1170,9 @@ move=> z; apply/eqP; rewrite eq_le; apply/andP; split.
 - rewrite pmf_bind_lim//; apply: leub_pmf_lim => n.
   exact: pmf_bind_pmf_lim_diag_n.
 apply: leub_pmf_lim => n; apply: supp_le_pmf_bind2.
-  exact: (@pmf_lim_ub _ _ d n hd).
-move=> x _; apply: pmf_lim_ub => ? ? ?.
-by apply/lefP => ?; exact: Hmono.
+  exact: (@pmf_lim_ub _ _ d n dmono).
+move=> x _; apply: pmf_lim_ub => ????.
+exact: hmono.
 Qed.
 
 End pmf_bind_pmf_lim_diag.
@@ -1407,7 +1396,7 @@ Qed.
 
 Lemma pmf_expectationE mu (g : T -> R) :
   \E_[mu] g = fine ('E_(measure_of_pmf mu) [EFin \o g]).
-Proof. by rewrite expectation_pmf. Qed.
+Proof. by rewrite expectation_pmfE. Qed.
 
 Lemma pmf_expectationB mu (f g : T -> R) :
     pmf_esummable mu f -> pmf_esummable mu g ->
@@ -1432,6 +1421,10 @@ Context {R : realType} {T : choiceType}.
 Implicit Types (mu : R.-pmf T) (A B E : pred T).
 
 Local Open Scope ereal_scope.
+
+Lemma expectation_eq (f g: T -> \bar R) mu :
+  f =1 g -> 'E_(measure_of_pmf mu) [f] = 'E_(measure_of_pmf mu) [g].
+Proof. by move=> fg; rewrite !expectation_def; exact: eq_integral. Qed.
 
 Lemma expectation_pmf_ret (f : T -> \bar R) (x : T) :
   'E_(measure_of_pmf (pmf_ret x)) [f] = f x.
@@ -1481,8 +1474,8 @@ Lemma expectation_pmf_bind_EFin {U : choiceType} mu (nu : T -> R.-pmf U)
   'E_(measure_of_pmf (pmf_bind nu mu)) [EFin \o g] =
   'E_(measure_of_pmf mu) [EFin \o (fun x => \E_[nu x] g)].
 Proof.
-move=> g0 sg; rewrite (expectation_pmf_bind mu nu)//= !expectation_pmf.
-apply: eq_esum => t _ //=; rewrite expectation_pmf; congr (_ * _)%E.
+move=> g0 sg; rewrite (expectation_pmf_bind mu nu)//= !expectation_pmfE.
+apply: eq_esum => t _ //=; rewrite expectation_pmfE; congr (_ * _)%E.
 by rewrite /pmf_expectation fineK// (esummable_esum_fin_num (sg (nu _))).
 Qed.
 
@@ -1579,7 +1572,7 @@ Qed.
 Lemma expectation_pmf_cst mu r :
   ('E_(measure_of_pmf mu) [cst r] = (\P_[mu] predT)%:E * r)%E.
 Proof.
-rewrite expectation_pmf esumZ; first by move=> ?; rewrite lee_fin.
+rewrite expectation_pmfE esumZ; first by move=> ?; rewrite lee_fin.
 rewrite muleC; congr (_ * _)%E.
 rewrite pmf_prob_predT fineK//= esum_abse//=.
 have := @subpmf_summable _ _ mu.
@@ -1713,7 +1706,7 @@ have hE : (E1 x)%:R <= (E2 x)%:R :> R.
 by rewrite ler_wpM2r // ?ge0_mu.
 Qed.
 
-Lemma le_pmf_pmf_prob A (mu nu : R.-pmf T) :
+Lemma le_pmf_prob A (mu nu : R.-pmf T) :
     (forall x, x \in supp nu -> x \in A -> nu x <= mu x) ->
   \P_[nu] A <= \P_[mu] A.
 Proof.
@@ -1998,7 +1991,7 @@ End PrTheory.
 
 Section mono_esum.
 Context {R : realType} {T : choiceType} {f : (R.-pmf T)^nat}.
-Hypothesis ndf : nondecreasing_fun (f : _ -> _ -> _).
+Hypothesis (fmono: forall x, nondecreasing_seq (fun n : nat => (f n x)%:E)).
 
 Lemma nondecreasing_esum_Efn (E : T -> \bar R):
   (forall m, 0 <= E m)%E ->
@@ -2007,7 +2000,7 @@ Lemma nondecreasing_esum_Efn (E : T -> \bar R):
    \esum_(x in [set:T]) (E x * (f n x)%:E))%E.
 Proof.
 move=> hE m n le_mn.
-by apply/le_esum => x _; rewrite lee_pmul ?lee_fin//=; exact/lefP/ndf.
+by apply/le_esum => x _; rewrite lee_pmul ?lee_fin//=; exact: fmono.
 Qed.
 
 Lemma esum_pmf_lim_r [E : T -> \bar R] [r : \bar R]:
@@ -2022,7 +2015,7 @@ rewrite (@eq_esum _ _ _ _ (fun x => ereal_sup (range (fun n =>  E x * (f n x)%:E
   by move => ? ?; rewrite lee_fin.
 rewrite exchange_esum_ereal_sup//.
 - by move => ? ?; rewrite mule_ge0 ?lee_fin.
-- by move => ? ? ? ?; rewrite lee_pmul ?lee_fin //; exact/lefP/ndf.
+- by move => ? ? ? ?; rewrite lee_pmul ?lee_fin //; exact: fmono.
 by rewrite ge_ereal_sup//= => x [n s] <-; exact: h.
 Qed.
 
@@ -2047,19 +2040,18 @@ Proof.
 have hmono n m : (n <= m)%N -> forall x,
     (((E x)%:R * f n x)%:E <= ((E x)%:R * f m x)%:E)%E.
   move=> nm x; rewrite lee_fin ler_wpM2l ?ler0n//.
-  exact/lefP/ndf.
+  exact: fmono.
 transitivity (ereal_sup (range
     (fun n => \esum_(x in [set: T]) ((E x)%:R * f n x)%:E))); last first.
   apply: sup_range_lim => n m nm; apply: le_esum => x _.
-  exact: (hmono n m nm x).
+  exact: hmono.
 rewrite -(@exchange_esum_ereal_sup _ _ (fun x n => ((E x)%:R * f n x)%:E))//.
 - by move=> x n; rewrite lee_fin mulr_ge0// ler0n.
-- by move => x n m nm; exact: hmono.
+- move => ????; exact: hmono.
 apply: eq_esum => x _.
 rewrite EFinM EFin_pmf_lim_sup//.
-rewrite (@ge0_ereal_supZl_range R T (fun a b => (f b a)%:E)) //.
-  by move=> t n; rewrite lee_fin.
-by rewrite lee_fin.
+rewrite (@ge0_ereal_supZl_range R T (fun a b => (f b a)%:E)) //; last by rewrite lee_fin.
+by move=> t n; rewrite lee_fin.
 Qed.
 
 End mono_esum.

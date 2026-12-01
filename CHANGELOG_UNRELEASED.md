@@ -45,6 +45,8 @@
 - in file `compact.v`:
   + definition `nbhs_cover_
   + lemma `nbhs_compact_cover`
+- in `subpmf.v`:
+  + lemma `expectation_eq`
 
 ### Changed
 
@@ -71,6 +73,8 @@
   + `nonincreasing_fun_itv_partition` -> `nonincreasing_fun_subdivision`
   + `itv_partition_rev` -> `subdivision_rev`
   + `variation_itv_partitionLR` -> `variation_subdivisionLR`
+- in `submpf.v`:
+  + `expectation_pmf` -> `expectation_pmfE`
 
 ### Generalized
 
