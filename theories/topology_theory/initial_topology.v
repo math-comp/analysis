@@ -434,143 +434,110 @@ Context d (S : choiceType) (T : uniformType d) (I : pointedType) (F : I -> (S ->
 
 Local Open Scope relation_scope.
 
-(* For sup topology :
-
-Local Open Scope relation_scope.
-Context {Ii : Type} {d : Ii -> _} {T : choiceType} 
-  (Tc : forall i, Uniform (d i) T).
-
-Let I : choiceType := {classic I}.
-Let TS := fun i => Uniform.Pack (Tc i).
-Notation Tt := (sup_topology Tc).
-Let ent_of (p : I * set (T * T)) := `[< @entourage _ (TS p.1) p.2 >].
-Let IEntType := {p : (I * set (T * T)) | ent_of p}.
-Let IEnt : choiceType := IEntType.
-*)
-
 Let W := initial_fam_topology F.
 
+Let ent_of (p : I * set (W * W)) :=
+  `[< @entourage _ (@initial_topology S T (F p.1)) p.2 >].
+Let IEntType := {p : I * set (W * W) | ent_of p}.
+Let IEnt : choiceType := IEntType.
+
 Definition initial_fam_ent : set_system (W * W) :=
-  filter_from (@entourage _ T) (fun V => \bigcap_i (map_pair (F i))@^-1` V).
+  filter_from (open_finI_from [set: IEnt] (fun p => (projT1 p).2)) id.
 
 Let initial_fam_ent_filter : Filter initial_fam_ent.
 Proof.
-apply: filter_from_filter; first by exists setT; exact: entourageT.
-move=> P Q eP eQ; exists (P `&` Q); first by exact: filterI.
-by move=> [a b]; rewrite /bigcap /= => H; split => i _; have [] := H i.
+apply: filter_from_filter.
+  by exists setT => //; exists fset0 => //; rewrite set_fset0 bigcap_set0.
+by move=> P Q eP eQ; exists (P `&` Q) => //; exact: open_finI_fromI.
 Qed.
+
+Let IEntP (p : IEnt) :
+  @entourage _ (@initial_topology S T (F (projT1 p).1)) (projT1 p).2.
+Proof. by case: p => /= -[i U] /asboolP. Qed.
 
 Let initial_fam_ent_refl A : initial_fam_ent A -> diagonal `<=` A.
 Proof.
-move=> [B ? sBA] [x y]/diagonalP ->; apply/sBA; rewrite /bigcap /= => i _.
-exact: entourage_refl.
+move=> [B IB BA] [_ y] /diagonalP ->; apply: BA.
+case: IB => J/= _ <- => p /= _.
+exact: entourage_refl (IEntP p).
+Qed.
+
+Let mkIEnt {i : I} {E : set (W * W)}
+    (H : @entourage _ (@initial_topology S T (F i)) E) : IEnt :=
+  exist _ (i, E) (asboolT H).
+
+Let init_IEnt (p : IEnt) : initial_fam_ent (projT1 p).2.
+Proof.
+exists (projT1 p).2 => //.
+exists [fset p]%fset => /=; first by move=> ? _; rewrite in_setT.
+by rewrite set_fset1 bigcap_set1.
 Qed.
 
 Let initial_fam_ent_inv A : initial_fam_ent A -> initial_fam_ent A^-1.
 Proof.
-move=> [B ? sBA]; exists B^-1; first exact: entourage_inv.
-by move=> ??; exact/sBA.
+move=> [_ [D _ <-] DA].
+apply: (@filterS _ _ _ (\bigcap_(p in [set` D]) (projT1 p).2)^-1).
+- exact: initial_fam_ent_filter.
+- by move=> xy H; apply: DA => p Dp; exact: H.
+apply: filter_bigI => // p Dp.
+exact: (init_IEnt (mkIEnt (entourage_inv (IEntP p)))).
 Qed.
 
-Let initial_fam_ent_split A : initial_fam_ent A -> exists2 B, initial_fam_ent B & B \; B `<=` A.
+Let initial_fam_ent_split A :
+  initial_fam_ent A -> exists2 B, initial_fam_ent B & B \; B `<=` A.
 Proof.
-move=> [B entB sBA]; have : exists C, entourage C /\ C \; C `<=` B.
-  exact/exists2P/entourage_split_ex.
-case=> C [entC CsubB].
-exists (\bigcap_i map_pair (F i) @^-1` C); first by exists C.
-case=> x y [a /= P Q]. apply/sBA => i /= _.
-apply: CsubB. exists ((F i) a) => /=; first by apply: P.
-by apply: Q.
+have fam_split (p : IEnt) :
+    exists B, initial_fam_ent B /\ B \; B `<=` (projT1 p).2.
+  have [C entC CU] := entourage_split_ex (IEntP p).
+  by exists C; split => //; exact: (init_IEnt (mkIEnt entC)).
+have /choice[Es HEs] := fam_split.
+move=> [_ [D _ <-] DA].
+exists (\bigcap_(p in [set` D]) Es p).
+  apply: filter_bigI; first exact: initial_fam_ent_filter.
+  by move=> p pD; apply HEs.
+move=> xy [z Bxz Bzy]; apply: DA => p Dp.
+by apply HEs; exists z; [exact: Bxz|exact: Bzy].
 Qed.
 
 Local Open Scope fset_scope.
 
 Let initial_fam_ent_nbhs : nbhs = nbhs_ initial_fam_ent.
 Proof.
-(* Adapting the proof of sup topo *)
-(*
-rewrite predeq2E => x V; split.
-  move=> [/= X [[/= B + <-] [W' BW' W'x BV]]] => /(_ W' BW') [] /=.
-  move=> G Gsup W'eq; move: W'eq W'x BW' => <- Gx BG.
-  case (pselect ([set: I] = set0)) => [ I0 | /eqP/set0P [i0 _]].
-    suff -> : V = setT  by exists setT; apply: filterT.
-    rewrite -subTset => ??; apply: BV; exists (\bigcap_(i in [set` G]) i) => //.
-    move=> w /Gsup/set_mem; rewrite /init_fam_subbase.
-    by move=> /= [i]; have := (in_setT i); rewrite I0 => /set_mem.
-(* have f : forall w, {p : IEnt |  w \in G -> xsection ((projT1 p).2) x `<=` w}.
-    move=> /= v; apply: cid; case (pselect (v \in F)); first last.
-      by move=> ?; exists (exist ent_of _ (IEnt_pointT i0)).
-    move=> /[dup] /Fx vx /Fsup/set_mem [i _]; rewrite openE => /(_ x vx).
-    by move=> /(@nbhsP _ (TS i)) [w /asboolP ent]; exists (exist _ (i, w) ent).
-  exists (\bigcap_(w in [set` F]) (projT1 (projT1 (f w))).2); first last.
-    move=> v /= /xsectionP Fgw; apply: BV; exists (\bigcap_(i in [set` F]) i) => //.
-    by move=> w /[dup] ? /Fgw /= /mem_set/(projT2 (f w)); exact.
-  exists (\bigcap_(w in [set` F]) (projT1 (projT1 (f w))).2) => //.
-  exists [fset (fun i => projT1 (f i)) w | w in F]%fset.
-    by move=> u ?; exact: in_setT.
-  rewrite eqEsubset; split => y + z.
-    by move=>/(_ (projT1 (f z))) => + ?; apply; apply/imfsetP; exists z.
-  by move=> Fgy /imfsetP [/= u uF ->]; exact: Fgy.
-case=> E [D [/= F FsubEnt <-] FsubE EsubV].
-have F_nbhs_x : Filter (nbhs x) by typeclasses eauto.
-apply: (filterS EsubV).
-pose f : IEnt -> set T := fun w =>
-  @interior _ (TS (projT1 w).1) (xsection (projT1 w).2 x).
-exists (\bigcap_(w in [set` F]) f w); repeat split.
-- exists [set \bigcap_(w in [set` F]) f w]; last by rewrite bigcup_set1.
-  move=> ? ->; exists [fset f w | w in F]%fset.
-    move=> /= ? /imfsetP [[[/= i w /[dup] /asboolP entw ? Fiw ->]]].
-    by apply/mem_set; rewrite /f /=; exists i => //; exact: open_interior.
-  by rewrite set_imfset bigcap_image //=.
-- IEntP=> cI1 E7 /open_nbhs_entourage entw ent_of_cI1 ?.
-  exact: (nbhs_singleton (entw _).2).
-- move=> t /= Ifwt.
-  by apply/mem_set/FsubE => it /Ifwt/interior_subset => /set_mem.
-Qed.v *)
-*)
-rewrite predeq2E => x V; split.
-  case=> [P [[/= B Q <-]]] [b /[dup] Bb /Q] [/= J]. rewrite /init_fam_subbase /= => JF.
-  move=> <- Jx BV.
-  (* TODO : show that we have for every O such that J O and O = (F i) @^-1` A  :  nbhs (F ) x A, and thenuse /nbhsP on it to deduce the entourage to put in the proof *) admit.
-case=> A [V' entV' V'subW] /filterS; apply.
-have : forall i, nbhs (F i x) (xsection V' (F i x)). by move=> i; apply/nbhsP; exists V'.
-move=> H.
-exists (\bigcap_i (F i) @^-1` (xsection V' (F i x))); split => /=.
- - rewrite /openU_from /=.
-   exists [set ( \bigcap_i F i @^-1` xsection V' (F i x))].
-   + move => z -> /=. rewrite /open_finI_from /=. 
-     exists [fset ( \bigcap_i F i @^-1` xsection V' (F i x))]. 
-     *  move=> /= B /imfsetP [/= C]; rewrite inE => /eqP  /[dup] BC  -> /[dup] entw ->; apply/mem_set.
-        rewrite /init_fam_subbase /=.  [[[/= i w /[dup] /asboolP entw ? Fiw ->]]].
-    by apply/mem_set; rewrite /f /=; exists i => //; exact: open_interior. admit. (
-* look at above proof for sup*)
-     * rewrite set_imfset bigcap_image //=; rewrite /bigcap /=.
-   + by rewrite bigcup_set1.
- - move=> /= i _; apply: nbhs_singleton; apply: H.
- - move=> a /= biga; apply/mem_set/V'subW => i /= _; rewrite /map_pair /=.
-   by have:= biga i => /=; rewrite /xsection /= => VF; apply/set_mem/VF.
-rewrite (@nbhsE _ T) => [[O [openU Ofx Osub]]].
-(exists (f @^-1` O); repeat split => //); first by exists O => //.
-by move=> w ?; apply/mem_set; apply: V'subW; apply/set_mem; exact: Osub.
-Admitted.
-
-
-(* proof in the initial case :
-Let initial_ent_nbhs : nbhs = nbhs_ initial_ent.
-Proof.
-rewrite predeq2E => x V; split.
-  case=> [? [[B  ? <-] ? BsubV]]; have: nbhs (f x) B by exact: open_mem_nbhs.
-  move=> /nbhsP [W ? WsubB]; exists ((map_pair f) @^-1` W); first by exists W.
-  by move=> ? ?; exact/BsubV/WsubB.
-case=> W [V' entV' V'subW] /filterS; apply.
-have : nbhs (f x) (xsection V' (f x)) by apply/nbhsP; exists V'.
-rewrite (@nbhsE _ U) => [[O [openU Ofx Osub]]].
-(exists (f @^-1` O); repeat split => //); first by exists O => //.
-by move=> w ?; apply/mem_set; apply: V'subW; apply/set_mem; exact: Osub.
+apply/funext => x; apply/seteqP; split=> A.
+- move=> -[] /= _ [[G GF <-] [B GB Bx] GA].
+  have BA : (B `<=` A)%classic by move=> y By; apply: GA; exists B.
+  have Fx : Filter (nbhs_ initial_fam_ent x).
+    apply: filter_from_filter; first by exists setT; exact: filterT.
+    move=> P Q entP entQ; exists (P `&` Q)%classic; first exact: filterI.
+    by move=> y /xsectionP[Pxy Qxy]; split; exact/xsectionP.
+  apply: (filterS BA).
+  have [/= H HF HB] := GF _ GB.
+  rewrite -{}HB in GB Bx BA *.
+  apply: filter_bigI => /= O OC.
+  have /HF /set_mem [i [D OD oD]] := OC.
+  have /nbhsP [V entV VD] : nbhs (F i x) D.
+    apply: open_mem_nbhs => //.
+    rewrite -[D (F i x)]/((F i @^-1` D) x).
+    apply: Bx.
+    by rewrite -OD.
+  exists (map_pair (F i) @^-1` V).
+    by apply: (init_IEnt (mkIEnt _)); exists V => //; exact: subset_refl.
+  by move=> y /xsectionP Hy; rewrite OD; apply: VD; exact/xsectionP.
+- move=> [E [_ [D _ <-] DE]].
+  move/filterS; apply.
+  apply: (@filterS _ _ _ (\bigcap_(p in [set` D]) xsection (projT1 p).2 x)).
+    by move=> y Dy; apply/xsectionP; apply: DE => p /Dy /xsectionP.
+  apply: filter_bigI => p Dp.
+  have [V entV FV] := IEntP p.
+  have : nbhs (F (projT1 p).1 x) (xsection V (F (projT1 p).1 x)).
+    by apply/nbhsP; exists V.
+  move/initial_fam_continuous => h.
+  apply: filterS; last exact: h.
+  by move=> y /= /xsectionP Vy; apply/xsectionP; exact: FV.
 Qed.
-*)
 
 HB.instance Definition _ := @Nbhs_isUniform.Build d (initial_fam_topology F)
-  initial_fam_ent initial_fam_ent_filter initial_fam_ent_refl initial_fam_ent_inv
-  initial_fam_ent_split initial_fam_ent_nbhs.
+  initial_fam_ent initial_fam_ent_filter initial_fam_ent_refl
+  initial_fam_ent_inv initial_fam_ent_split initial_fam_ent_nbhs.
+
 End initial_fam_topology_uniform.
