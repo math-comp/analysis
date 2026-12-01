@@ -441,13 +441,17 @@ Module completely_regular_uniformity.
 Section completely_regular_uniformity.
 Context {d} {R : realType} {X : topologicalType d}.
 Hypothesis crs : completely_regular_space X.
+
+HB.about sigT. 
+
+(* Issue here to replace sup @ initial with initial_fam_topology : see https://rocq-prover.zulipchat.com/#narrow/channel/237666-math-comp-analysis/topic/pointed.20Type.20on.20continuous.20functions *)
 (*
 Definition zero_continuous : {f : X -> R | continuous f} :=
  exist _ (fun=> 0) (@cst_continuous _ X _ R (0 : R)).
 
 HB.instance Definition _  :=
   @isPointed.Build  {f : X -> R | continuous f} zero_continuous.
-Check ( X -> R : pointedType). 
+Check ( X -> R : pointedType).
 Fail Check ({f : X -> R | continuous f} : pointedType).
 
 Let X' : uniformType _ := @initial_fam_topology X R ({f : X -> R | continuous f} : pointedType) (fun g : {f : X -> R | continuous f} => (g : X ->R)).  *)
