@@ -5,7 +5,7 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <title>Module mathcomp.analysis_stdlib.Rstruct_topology</title>
-<meta name="description" content="Documentation of Coq module Mathcomp Analysis 437426c 2026.12.01-08:48">
+<meta name="description" content="Documentation of Coq module Mathcomp Analysis 437426c 2026.12.02-15:20">
 <link  rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css">
 <script src="https://cdn.jsdelivr.net/npm/markdown-it/dist/markdown-it.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/markdown-it-deflist/dist/markdown-it-deflist.min.js"></script>
@@ -163,7 +163,14 @@ Qed.</div></details>
 <span class="id">Unshelve</span>. <span class="id">all:</span><span class="id"> by</span><span class="id"> end_near</span>. Qed.</div></details>
 <br>
 <span class="vernacular">End </span><span class="id link"><a href="mathcomp.analysis_stdlib.Rstruct_topology.html#RexpE">RexpE</a></span><span class="id">.</span></div><br>
-<span class="vernacular">Definition</span><span class="id"> </span><span id="RexpE" class="id"><span name="RexpE" class="id anchor tooltip">RexpE<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><hr><a href="https://github.com/math-comp/analysis/tree/437426c32f4984d6861507cf676febffab0cf7d6/analysis_stdlib/Rstruct_topology.v#L114" target="_blank">Source code</a></span></span></span><span class="id"> :=</span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis_stdlib.Rstruct_topology.html#RexpE">RexpE</a></span>.<span class="id link"><a href="mathcomp.analysis_stdlib.Rstruct_topology.html#RexpE">RexpE</a></span>.<br>
+<span class="vernacular">Definition</span><span class="id"> </span><span id="RexpE" class="id"><span name="RexpE" class="id anchor tooltip">RexpE<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>lower_bound : forall [T : Type], rel T -&gt; {pred T} -&gt; T -&gt; Prop
+
+lower_bound is not universe polymorphic
+Arguments lower_bound [T]%_type_scope R A z
+lower_bound is transparent
+Expands to: Constant mathcomp.classical.wochoice.lower_bound
+Declared in library mathcomp.classical.wochoice, line 78, characters 11-22
+</p><hr><a href="https://github.com/math-comp/analysis/tree/437426c32f4984d6861507cf676febffab0cf7d6/analysis_stdlib/Rstruct_topology.v#L114" target="_blank">Source code</a></span></span></span><span class="id"> :=</span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis_stdlib.Rstruct_topology.html#RexpE">RexpE</a></span>.<span class="id link"><a href="mathcomp.analysis_stdlib.Rstruct_topology.html#RexpE">RexpE</a></span>.<br>
 <br>
 <span class="vernacular">Lemma</span><span class="id"> </span><span id="RlnE" class="id"><span name="RlnE" class="id anchor tooltip">RlnE<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/437426c32f4984d6861507cf676febffab0cf7d6/analysis_stdlib/Rstruct_topology.v#L116" target="_blank">Source code</a></span></span></span>&nbsp;(<span id="x:20" class="id"><span name="x:20" class="id anchor tooltip">x<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/437426c32f4984d6861507cf676febffab0cf7d6/analysis_stdlib/Rstruct_topology.v#L116" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span class="id link"><a href="https://rocq-prover.org/doc/V9.1.0/stdlib/Stdlib.Reals.Rdefinitions.html#RbaseSymbolsImpl.R">R</a></span>)<span class="id"> :</span><span class="id"> </span><span class="id link"><a href="https://rocq-prover.org/doc/V9.1.0/stdlib/Stdlib.Reals.Rpower.html#ln">Rpower</a></span>.<span class="id link"><a href="https://rocq-prover.org/doc/V9.1.0/stdlib/Stdlib.Reals.Rpower.html#ln">ln</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis_stdlib.Rstruct_topology.html#x:20">x</a></span><span class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Logic.html#6cd0f7b28b6092304087c7049437bb1a"> =</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.exp.html#ln">exp</a></span>.<span class="id link"><a href="mathcomp.analysis.exp.html#ln">ln</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis_stdlib.Rstruct_topology.html#x:20">x</a></span>.<br>
 <details>
@@ -250,64 +257,38 @@ Qed.</div></details>
 <span class="id"> by</span><span class="id"> rewrite</span><span class="id"> </span><span class="id link"><a href="https://rocq-prover.org/doc/V9.1.0/stdlib/Stdlib.Reals.Rtrigo1.html#sin_cos">sin_cos</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis_stdlib.Rstruct_topology.html#RtrigoE.RcosE">RcosE</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis_stdlib.Rstruct_topology.html#RtrigoE.PIE">PIE</a></span><span class="id"> !</span><span class="id link"><a href="mathcomp.reals_stdlib.Rstruct.html#RealsE">RealsE</a></span><span class="id">/=</span><span class="id"> </span><span class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.boot.nmodule.html#Algebra.Theory.addrC">addrC</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.elementary_functions.trigonometry_functions.html#cosDpihalf">cosDpihalf</a></span><span class="id"> </span><span class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.boot.nmodule.html#Algebra.Theory.opprK">opprK</a></span>. Qed.</div></details>
 <br>
 <span class="vernacular">End </span><span class="id link"><a href="mathcomp.analysis_stdlib.Rstruct_topology.html#RtrigoE">RtrigoE</a></span><span class="id">.</span></div><br>
-<span class="vernacular">Definition</span><span class="id"> </span><span id="RcosE" class="id"><span name="RcosE" class="id anchor tooltip">RcosE<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>set_itv_infty_set0 :
-forall {disp : Order.disp_t} {T : porderType disp},
-(forall a : itv_bound T, [set` Interval a -oo%O]%classic = set0) *
-(forall a : itv_bound T, [set` Interval +oo%O a]%classic = set0)
+<span class="vernacular">Definition</span><span class="id"> </span><span id="RcosE" class="id"><span name="RcosE" class="id anchor tooltip">RcosE<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>partial_order : forall [T : Type], rel T -&gt; Prop
 
-set_itv_infty_set0 is not universe polymorphic
-Arguments set_itv_infty_set0 {disp T}
-set_itv_infty_set0 is transparent
-Expands to: Constant mathcomp.classical.set_interval.set_itv_infty_set0
-Declared in
-library mathcomp.classical.set_interval, line 189, characters 11-29
+partial_order is not universe polymorphic
+Arguments partial_order [T]%_type_scope R
+partial_order is transparent
+Expands to: Constant mathcomp.classical.wochoice.partial_order
+Declared in library mathcomp.classical.wochoice, line 82, characters 11-24
 </p><hr><a href="https://github.com/math-comp/analysis/tree/437426c32f4984d6861507cf676febffab0cf7d6/analysis_stdlib/Rstruct_topology.v#L187" target="_blank">Source code</a></span></span></span><span class="id"> :=</span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis_stdlib.Rstruct_topology.html#RcosE">RtrigoE</a></span>.<span class="id link"><a href="mathcomp.analysis_stdlib.Rstruct_topology.html#RcosE">RcosE</a></span>.<br>
-<span class="vernacular">Definition</span><span class="id"> </span><span id="Rtrigo_PIE" class="id"><span name="Rtrigo_PIE" class="id anchor tooltip">Rtrigo_PIE<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>set_itvE :
-forall {disp : Order.disp_t} {T : porderType disp},
-(forall x : T, `[x, x]%classic = [set x]%classic) *
-(forall x : T, `]x, x[%classic = set0) *
-(forall x : T, `]x, x]%classic = set0) *
-(forall x : T, `[x, x[%classic = set0) *
-(forall x y : T, `]x, y[%classic = [set z | (x &lt; z &lt; y)%O]%classic) *
-(forall x y : T, `[x, y]%classic = [set z | (x &lt;= z &lt;= y)%O]%classic) *
-(forall x y : T, `]x, y]%classic = [set z | (x &lt; z &lt;= y)%O]%classic) *
-(forall x y : T, `[x, y[%classic = [set z | (x &lt;= z &lt; y)%O]%classic) *
-(`]-oo, +oo[%classic = [set: T]%classic) *
-(forall x : T, `]x, +oo[%classic = [set z | (x &lt; z)%O]%classic) *
-(forall x : T, `[x, +oo[%classic = [set z | (x &lt;= z)%O]%classic) *
-(forall x : T, `]-oo, x[%classic = [set z | (z &lt; x)%O]%classic) *
-(forall x : T, `]-oo, x]%classic = [set z | (z &lt;= x)%O]%classic) *
-((forall a : itv_bound T, [set` Interval a -oo%O]%classic = set0) *
- (forall a : itv_bound T, [set` Interval +oo%O a]%classic = set0))
+<span class="vernacular">Definition</span><span class="id"> </span><span id="Rtrigo_PIE" class="id"><span name="Rtrigo_PIE" class="id anchor tooltip">Rtrigo_PIE<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>total_order : forall [T : Type], rel T -&gt; Prop
 
-set_itvE is not universe polymorphic
-Arguments set_itvE {disp T}
-set_itvE is transparent
-Expands to: Constant mathcomp.classical.set_interval.set_itvE
-Declared in
-library mathcomp.classical.set_interval, line 191, characters 11-19
+total_order is not universe polymorphic
+Arguments total_order [T]%_type_scope R
+total_order is transparent
+Expands to: Constant mathcomp.classical.wochoice.total_order
+Declared in library mathcomp.classical.wochoice, line 84, characters 11-22
 </p><hr><a href="https://github.com/math-comp/analysis/tree/437426c32f4984d6861507cf676febffab0cf7d6/analysis_stdlib/Rstruct_topology.v#L188" target="_blank">Source code</a></span></span></span><span class="id"> :=</span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis_stdlib.Rstruct_topology.html#PIE">RtrigoE</a></span>.<span class="id link"><a href="mathcomp.analysis_stdlib.Rstruct_topology.html#PIE">PIE</a></span>.<br>
-<span class="vernacular">Definition</span><span class="id"> </span><span id="RsinE" class="id"><span name="RsinE" class="id anchor tooltip">RsinE<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>line_path : forall {R : numDomainType}, R -&gt; R -&gt; R -&gt; R
+<span class="vernacular">Definition</span><span class="id"> </span><span id="RsinE" class="id"><span name="RsinE" class="id anchor tooltip">RsinE<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>minimum_of : forall [T : Type], rel T -&gt; {pred T} -&gt; T -&gt; Prop
 
-line_path is not universe polymorphic
-Arguments line_path {R} (a b t)%_ring_scope
-line_path is transparent
-Expands to: Constant mathcomp.classical.set_interval.line_path
-Declared in
-library mathcomp.classical.set_interval, line 678, characters 11-20
+minimum_of is not universe polymorphic
+Arguments minimum_of [T]%_type_scope R A z
+minimum_of is transparent
+Expands to: Constant mathcomp.classical.wochoice.minimum_of
+Declared in library mathcomp.classical.wochoice, line 86, characters 11-21
 </p><hr><a href="https://github.com/math-comp/analysis/tree/437426c32f4984d6861507cf676febffab0cf7d6/analysis_stdlib/Rstruct_topology.v#L189" target="_blank">Source code</a></span></span></span><span class="id"> :=</span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis_stdlib.Rstruct_topology.html#RsinE">RtrigoE</a></span>.<span class="id link"><a href="mathcomp.analysis_stdlib.Rstruct_topology.html#RsinE">RsinE</a></span>.<br>
 <br>
-<span class="vernacular">Definition</span><span class="id"> </span><span id="RealsE" class="id"><span name="RealsE" class="id anchor tooltip">RealsE<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>factor :
-forall {R : numDomainType},
-R -&gt;
-R -&gt; R -&gt; join_GRing_Ring_between_Algebra_BaseZmodule_and_GRing_SemiRing R
+<span class="vernacular">Definition</span><span class="id"> </span><span id="RealsE" class="id"><span name="RealsE" class="id anchor tooltip">RealsE<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>maximum_of : forall [T : Type], rel T -&gt; {pred T} -&gt; T -&gt; Prop
 
-factor is not universe polymorphic
-Arguments factor {R} (a b x)%_ring_scope
-factor is transparent
-Expands to: Constant mathcomp.classical.set_interval.factor
-Declared in
-library mathcomp.classical.set_interval, line 709, characters 11-17
+maximum_of is not universe polymorphic
+Arguments maximum_of [T]%_type_scope R A z
+maximum_of is transparent
+Expands to: Constant mathcomp.classical.wochoice.maximum_of
+Declared in library mathcomp.classical.wochoice, line 88, characters 11-21
 </p><hr><a href="https://github.com/math-comp/analysis/tree/437426c32f4984d6861507cf676febffab0cf7d6/analysis_stdlib/Rstruct_topology.v#L192" target="_blank">Source code</a></span></span></span><span class="id"> :=</span>&nbsp;(<span class="id link"><a href="mathcomp.reals_stdlib.Rstruct.html#RealsE">RealsE</a></span><span class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Datatypes.html#e6756e10c36f149b18b4a8741ed83079">,</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis_stdlib.Rstruct_topology.html#RexpE">RexpE</a></span><span class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Datatypes.html#e6756e10c36f149b18b4a8741ed83079">,</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis_stdlib.Rstruct_topology.html#RlnE">RlnE</a></span><span class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Datatypes.html#e6756e10c36f149b18b4a8741ed83079">,</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis_stdlib.Rstruct_topology.html#RcosE">RcosE</a></span><span class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Datatypes.html#e6756e10c36f149b18b4a8741ed83079">,</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis_stdlib.Rstruct_topology.html#Rtrigo_PIE">Rtrigo_PIE</a></span><span class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Datatypes.html#e6756e10c36f149b18b4a8741ed83079">,</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis_stdlib.Rstruct_topology.html#RsinE">RsinE</a></span>).<br>
 
       <div class="footer"><hr>Generated by <a href="https://github.com/affeldt-aist/rocqnavi/">rocqnavi</a></div>

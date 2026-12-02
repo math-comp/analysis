@@ -5,7 +5,7 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <title>Module mathcomp.classical.wochoice</title>
-<meta name="description" content="Documentation of Coq module Mathcomp Analysis 437426c 2026.12.01-08:48">
+<meta name="description" content="Documentation of Coq module Mathcomp Analysis 437426c 2026.12.02-15:20">
 <link  rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css">
 <script src="https://cdn.jsdelivr.net/npm/markdown-it/dist/markdown-it.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/markdown-it-deflist/dist/markdown-it-deflist.min.js"></script>
@@ -77,40 +77,13 @@ can be found in `classical_sets.v` but expressed with `Prop` instead of
 <span class="vernacular">Unset</span><span class="vernacular"> Strict</span><span class="vernacular"> Implicit</span>.<br>
 <span class="vernacular">Unset</span><span class="vernacular"> Printing</span><span class="vernacular"> Implicit</span><span class="vernacular"> Defensive</span>.<br>
 <br>
-<span class="vernacular">Definition</span><span class="id"> </span><span id="nonempty" class="id"><span name="nonempty" class="id anchor tooltip">nonempty<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>variation :
-forall {R : numDomainType},
-R -&gt;
-R -&gt;
-(R -&gt; R) -&gt;
-seq R -&gt;
-{|
-  Num.POrderZmodule.sort := R;
-  Num.POrderZmodule.class :=
-    {|
-      Num.POrderZmodule.choice_hasChoice_mixin := Num.NumDomain.class R;
-      Num.POrderZmodule.eqtype_hasDecEq_mixin := Num.NumDomain.class R;
-      Num.POrderZmodule.Order_isDuallyPreorder_mixin := Num.NumDomain.class R;
-      Num.POrderZmodule.Order_Preorder_isDuallyPOrder_mixin :=
-        Num.NumDomain.class R;
-      Num.POrderZmodule.Algebra_hasOpp_mixin := Num.NumDomain.class R;
-      Num.POrderZmodule.Algebra_hasZero_mixin := Num.NumDomain.class R;
-      Num.POrderZmodule.Algebra_hasAdd_mixin := Num.NumDomain.class R;
-      Num.POrderZmodule.Algebra_BaseZmoduleNmodule_isZmodule_mixin :=
-        Num.NumDomain.class R;
-      Num.POrderZmodule.Algebra_BaseAddUMagma_isAddUMagma_mixin :=
-        Num.NumDomain.class R;
-      Num.POrderZmodule.Algebra_BaseAddMagma_isAddMagma_mixin :=
-        Num.NumDomain.class R;
-      Num.POrderZmodule.Algebra_AddMagma_isAddSemigroup_mixin :=
-        Num.NumDomain.class R
-    |}
-|}
+<span class="vernacular">Definition</span><span class="id"> </span><span id="nonempty" class="id"><span name="nonempty" class="id anchor tooltip">nonempty<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>bounded_variation : forall {R : numDomainType}, R -&gt; R -&gt; (R -&gt; R) -&gt; Prop
 
-variation is not universe polymorphic
-Arguments variation {R} (a b)%_ring_scope f%_function_scope s%_seq_scope
-variation is transparent
-Expands to: Constant mathcomp.analysis.numfun.variation
-Declared in library mathcomp.analysis.numfun, line 257, characters 11-20
+bounded_variation is not universe polymorphic
+Arguments bounded_variation {R} (a b)%_ring_scope f%_function_scope
+bounded_variation is transparent
+Expands to: Constant mathcomp.analysis.numfun.bounded_variation
+Declared in library mathcomp.analysis.numfun, line 524, characters 11-28
 </p><hr><a href="https://github.com/math-comp/analysis/tree/437426c32f4984d6861507cf676febffab0cf7d6/classical/wochoice.v#L41" target="_blank">Source code</a></span></span></span><span class="id"> {</span><span id="T:1" class="id"><span name="T:1" class="id anchor tooltip">T<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/437426c32f4984d6861507cf676febffab0cf7d6/classical/wochoice.v#L41" target="_blank">Source code</a></span></span></span><span class="id">:</span><span class="id"> Type}</span>&nbsp;(<span id="A:2" class="id"><span name="A:2" class="id anchor tooltip">A<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/437426c32f4984d6861507cf676febffab0cf7d6/classical/wochoice.v#L41" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span class="id link"><a href="https://rocq-prover.org/corelib/Corelib.ssr.ssrbool.html#64f8873130736b599801d4930af00e74">{pred</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#T:1">T</a></span><span class="id link"><a href="https://rocq-prover.org/corelib/Corelib.ssr.ssrbool.html#64f8873130736b599801d4930af00e74">}</a></span>)<span class="id"> :=</span><span class="id"> </span><span class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Logic.html#a883bdd010993579f99d60b3775bcf54">exists</a></span><span class="id"> </span><span id="x:3" class="id"><span name="x:3" class="id anchor tooltip">x<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/437426c32f4984d6861507cf676febffab0cf7d6/classical/wochoice.v#L41" target="_blank">Source code</a></span></span></span><span class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Logic.html#a883bdd010993579f99d60b3775bcf54">,</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#x:3">x</a></span><span class="id link"><a href="https://rocq-prover.org/corelib/Corelib.ssr.ssrbool.html#b09457274bcb94927e289b8a9e9cd3f7"> \in</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#A:2">A</a></span>.<br>
 <br>
 <div class="block section">
@@ -121,41 +94,13 @@ Declared in library mathcomp.analysis.numfun, line 257, characters 11-20
 <span class="vernacular">Local</span><span class="vernacular"> Notation</span>&nbsp;<span id="89052c3227ae11b5fc5b06d7fdfaa55c" class="id"><span name="89052c3227ae11b5fc5b06d7fdfaa55c" class="quoted id anchor tooltip">&quot;{ 'allA' P }&quot;<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/437426c32f4984d6861507cf676febffab0cf7d6/classical/wochoice.v#L47" target="_blank">Source code</a></span></span></span><span class="id"> :=</span>&nbsp;(<span class="gallina-kwd">forall</span><span class="id"> </span><span id="A:8" class="id"><span name="A:8" class="id anchor tooltip">A<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/437426c32f4984d6861507cf676febffab0cf7d6/classical/wochoice.v#L47" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span class="id link"><a href="https://rocq-prover.org/corelib/Corelib.ssr.ssrbool.html#64f8873130736b599801d4930af00e74">{pred</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#LocalProperties.T">T</a></span><span class="id link"><a href="https://rocq-prover.org/corelib/Corelib.ssr.ssrbool.html#64f8873130736b599801d4930af00e74">}</a></span><span class="id">,</span><span class="id"> P</span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#A:8">A</a></span><span class="id"> :</span><span class="gallina-kwd"> Prop</span>)&nbsp;(<span class="gallina-kwd">at</span><span class="id"> level</span><span class="id"> 0</span>).<br>
 <span class="vernacular">Local</span><span class="vernacular"> Notation</span><span class="id"> </span><span id="ph" class="id"><span name="ph" class="id anchor tooltip">ph<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/437426c32f4984d6861507cf676febffab0cf7d6/classical/wochoice.v#L48" target="_blank">Source code</a></span></span></span><span class="id"> :=</span>&nbsp;(<span class="id link"><a href="https://rocq-prover.org/corelib/Corelib.ssr.ssreflect_rw.html#phantom">phantom</a></span><span class="id"> _</span>).<br>
 <br>
-<span class="vernacular">Definition</span><span class="id"> </span><span id="prop_within" class="id"><span name="prop_within" class="id anchor tooltip">prop_within<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>variations :
-forall {R : numDomainType},
-R -&gt;
-R -&gt;
-(R -&gt; R) -&gt;
-set
-  {|
-    Num.POrderZmodule.sort := R;
-    Num.POrderZmodule.class :=
-      {|
-        Num.POrderZmodule.choice_hasChoice_mixin := Num.NumDomain.class R;
-        Num.POrderZmodule.eqtype_hasDecEq_mixin := Num.NumDomain.class R;
-        Num.POrderZmodule.Order_isDuallyPreorder_mixin :=
-          Num.NumDomain.class R;
-        Num.POrderZmodule.Order_Preorder_isDuallyPOrder_mixin :=
-          Num.NumDomain.class R;
-        Num.POrderZmodule.Algebra_hasOpp_mixin := Num.NumDomain.class R;
-        Num.POrderZmodule.Algebra_hasZero_mixin := Num.NumDomain.class R;
-        Num.POrderZmodule.Algebra_hasAdd_mixin := Num.NumDomain.class R;
-        Num.POrderZmodule.Algebra_BaseZmoduleNmodule_isZmodule_mixin :=
-          Num.NumDomain.class R;
-        Num.POrderZmodule.Algebra_BaseAddUMagma_isAddUMagma_mixin :=
-          Num.NumDomain.class R;
-        Num.POrderZmodule.Algebra_BaseAddMagma_isAddMagma_mixin :=
-          Num.NumDomain.class R;
-        Num.POrderZmodule.Algebra_AddMagma_isAddSemigroup_mixin :=
-          Num.NumDomain.class R
-      |}
-  |}
+<span class="vernacular">Definition</span><span class="id"> </span><span id="prop_within" class="id"><span name="prop_within" class="id anchor tooltip">prop_within<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>funrpos : forall [T : Type] [R : realDomainType], (T -&gt; R) -&gt; T -&gt; R
 
-variations is not universe polymorphic
-Arguments variations {R} (a b)%_ring_scope f%_function_scope _
-variations is transparent
-Expands to: Constant mathcomp.analysis.numfun.variations
-Declared in library mathcomp.analysis.numfun, line 498, characters 11-21
+funrpos is not universe polymorphic
+Arguments funrpos [T]%_type_scope [R] f%_function_scope x
+funrpos is transparent
+Expands to: Constant mathcomp.analysis.numfun.funrpos
+Declared in library mathcomp.analysis.numfun, line 680, characters 11-18
 </p><hr><a href="https://github.com/math-comp/analysis/tree/437426c32f4984d6861507cf676febffab0cf7d6/classical/wochoice.v#L50" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="d:9" class="id"><span name="d:9" class="id anchor tooltip">d<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/437426c32f4984d6861507cf676febffab0cf7d6/classical/wochoice.v#L50" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="P:10" class="id"><span name="P:10" class="id anchor tooltip">P<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/437426c32f4984d6861507cf676febffab0cf7d6/classical/wochoice.v#L50" target="_blank">Source code</a></span></span></span><span class="id"> &amp;</span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#ph">ph</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#89052c3227ae11b5fc5b06d7fdfaa55c">{allA</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#P:10">P</a></span><span class="id link"><a href="mathcomp.classical.wochoice.html#89052c3227ae11b5fc5b06d7fdfaa55c">}</a></span><span class="id"> :=</span><span class="gallina-kwd"> forall</span><span class="id"> </span><span id="A:11" class="id"><span name="A:11" class="id anchor tooltip">A<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/437426c32f4984d6861507cf676febffab0cf7d6/classical/wochoice.v#L50" target="_blank">Source code</a></span></span></span><span class="id">,</span><span class="id"> </span><span class="id link"><a href="https://rocq-prover.org/corelib/Corelib.ssr.ssrbool.html#sub_mem">sub_mem</a></span>&nbsp;(<span class="id link"><a href="https://rocq-prover.org/corelib/Corelib.ssr.ssrbool.html#mem">mem</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#A:11">A</a></span>)<span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#d:9">d</a></span><span class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"> -&gt;</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#P:10">P</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#A:11">A</a></span>.<br>
 <br>
 <span class="vernacular">Lemma</span><span class="id"> </span><span id="withinW" class="id"><span name="withinW" class="id anchor tooltip">withinW<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/437426c32f4984d6861507cf676febffab0cf7d6/classical/wochoice.v#L52" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="A:12" class="id"><span name="A:12" class="id anchor tooltip">A<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/437426c32f4984d6861507cf676febffab0cf7d6/classical/wochoice.v#L52" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="P:13" class="id"><span name="P:13" class="id anchor tooltip">P<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/437426c32f4984d6861507cf676febffab0cf7d6/classical/wochoice.v#L52" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#89052c3227ae11b5fc5b06d7fdfaa55c">{allA</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#P:13">P</a></span><span class="id link"><a href="mathcomp.classical.wochoice.html#89052c3227ae11b5fc5b06d7fdfaa55c">}</a></span><span class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"> -&gt;</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#prop_within">prop_within</a></span>&nbsp;(<span class="id link"><a href="https://rocq-prover.org/corelib/Corelib.ssr.ssrbool.html#mem">mem</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#A:12">A</a></span>)&nbsp;(<span class="id link"><a href="https://rocq-prover.org/corelib/Corelib.ssr.ssrbool.html#inPhantom">inPhantom</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#89052c3227ae11b5fc5b06d7fdfaa55c">{allA</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#P:13">P</a></span><span class="id link"><a href="mathcomp.classical.wochoice.html#89052c3227ae11b5fc5b06d7fdfaa55c">}</a></span>).<br>
@@ -186,25 +131,7 @@ Declared in library mathcomp.analysis.numfun, line 498, characters 11-21
 <span class="vernacular">Variables</span>&nbsp;(<span id="RelDefs.T" class="id"><span name="RelDefs.T" class="id anchor tooltip">T<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/437426c32f4984d6861507cf676febffab0cf7d6/classical/wochoice.v#L68" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="gallina-kwd"> Type</span>)&nbsp;(<span id="RelDefs.R" class="id"><span name="RelDefs.R" class="id anchor tooltip">R<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/437426c32f4984d6861507cf676febffab0cf7d6/classical/wochoice.v#L68" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span class="id link"><a href="https://rocq-prover.org/corelib/Corelib.ssr.ssrbool.html#rel">rel</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#T:20">T</a></span>).<br>
 <span class="vernacular">Implicit</span><span class="id"> Types</span>&nbsp;(<span class="id">x</span><span class="id"> y</span><span class="id"> z</span><span class="id"> :</span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#RelDefs.T">T</a></span>)&nbsp;(<span class="id">A</span><span class="id"> C</span><span class="id"> :</span><span class="id"> </span><span class="id link"><a href="https://rocq-prover.org/corelib/Corelib.ssr.ssrbool.html#64f8873130736b599801d4930af00e74">{pred</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#RelDefs.T">T</a></span><span class="id link"><a href="https://rocq-prover.org/corelib/Corelib.ssr.ssrbool.html#64f8873130736b599801d4930af00e74">}</a></span>).<br>
 <br>
-<span class="vernacular">Definition</span><span class="id"> </span><span id="maximal" class="id"><span name="maximal" class="id anchor tooltip">maximal<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>bounded_variation : forall {R : numDomainType}, R -&gt; R -&gt; (R -&gt; R) -&gt; Prop
-
-bounded_variation is not universe polymorphic
-Arguments bounded_variation {R} (a b)%_ring_scope f%_function_scope
-bounded_variation is transparent
-Expands to: Constant mathcomp.analysis.numfun.bounded_variation
-Declared in library mathcomp.analysis.numfun, line 524, characters 11-28
-</p><hr><a href="https://github.com/math-comp/analysis/tree/437426c32f4984d6861507cf676febffab0cf7d6/classical/wochoice.v#L72" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="z:23" class="id"><span name="z:23" class="id anchor tooltip">z<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/437426c32f4984d6861507cf676febffab0cf7d6/classical/wochoice.v#L72" target="_blank">Source code</a></span></span></span><span class="id"> :=</span><span class="gallina-kwd"> forall</span><span class="id"> </span><span id="x:24" class="id"><span name="x:24" class="id anchor tooltip">x<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/437426c32f4984d6861507cf676febffab0cf7d6/classical/wochoice.v#L72" target="_blank">Source code</a></span></span></span><span class="id">,</span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#RelDefs.R">R</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#z:23">z</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#x:24">x</a></span><span class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"> -&gt;</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#RelDefs.R">R</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#x:24">x</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#z:23">z</a></span>.<br>
-<br>
-<span class="vernacular">Definition</span><span class="id"> </span><span id="minimal" class="id"><span name="minimal" class="id anchor tooltip">minimal<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>funrpos : forall [T : Type] [R : realDomainType], (T -&gt; R) -&gt; T -&gt; R
-
-funrpos is not universe polymorphic
-Arguments funrpos [T]%_type_scope [R] f%_function_scope x
-funrpos is transparent
-Expands to: Constant mathcomp.analysis.numfun.funrpos
-Declared in library mathcomp.analysis.numfun, line 680, characters 11-18
-</p><hr><a href="https://github.com/math-comp/analysis/tree/437426c32f4984d6861507cf676febffab0cf7d6/classical/wochoice.v#L74" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="z:25" class="id"><span name="z:25" class="id anchor tooltip">z<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/437426c32f4984d6861507cf676febffab0cf7d6/classical/wochoice.v#L74" target="_blank">Source code</a></span></span></span><span class="id"> :=</span><span class="gallina-kwd"> forall</span><span class="id"> </span><span id="x:26" class="id"><span name="x:26" class="id anchor tooltip">x<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/437426c32f4984d6861507cf676febffab0cf7d6/classical/wochoice.v#L74" target="_blank">Source code</a></span></span></span><span class="id">,</span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#RelDefs.R">R</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#x:26">x</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#z:25">z</a></span><span class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"> -&gt;</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#RelDefs.R">R</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#z:25">z</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#x:26">x</a></span>.<br>
-<br>
-<span class="vernacular">Definition</span><span class="id"> </span><span id="upper_bound" class="id"><span name="upper_bound" class="id anchor tooltip">upper_bound<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>funrneg :
+<span class="vernacular">Definition</span><span class="id"> </span><span id="maximal" class="id"><span name="maximal" class="id anchor tooltip">maximal<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>funrneg :
 forall [T : Type] [R : realDomainType],
 (T -&gt; R) -&gt;
 T -&gt; join_Num_POrderZmodule_between_Algebra_BaseZmodule_and_Order_Preorder R
@@ -214,6 +141,28 @@ Arguments funrneg [T]%_type_scope [R] f%_function_scope x
 funrneg is transparent
 Expands to: Constant mathcomp.analysis.numfun.funrneg
 Declared in library mathcomp.analysis.numfun, line 682, characters 11-18
+</p><hr><a href="https://github.com/math-comp/analysis/tree/437426c32f4984d6861507cf676febffab0cf7d6/classical/wochoice.v#L72" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="z:23" class="id"><span name="z:23" class="id anchor tooltip">z<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/437426c32f4984d6861507cf676febffab0cf7d6/classical/wochoice.v#L72" target="_blank">Source code</a></span></span></span><span class="id"> :=</span><span class="gallina-kwd"> forall</span><span class="id"> </span><span id="x:24" class="id"><span name="x:24" class="id anchor tooltip">x<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/437426c32f4984d6861507cf676febffab0cf7d6/classical/wochoice.v#L72" target="_blank">Source code</a></span></span></span><span class="id">,</span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#RelDefs.R">R</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#z:23">z</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#x:24">x</a></span><span class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"> -&gt;</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#RelDefs.R">R</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#x:24">x</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#z:23">z</a></span>.<br>
+<br>
+<span class="vernacular">Definition</span><span class="id"> </span><span id="minimal" class="id"><span name="minimal" class="id anchor tooltip">minimal<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>funepos_unlock_subterm :
+unlockable
+  (fun (T : Type) (R : realDomainType) (f : T -&gt; \bar R) (x : T) =&gt;
+   maxe (f x) 0%R)
+
+funepos_unlock_subterm is not universe polymorphic
+funepos_unlock_subterm is transparent
+Expands to: Constant mathcomp.analysis.numfun.funepos_unlock_subterm
+Declared in library mathcomp.analysis.numfun, line 857, characters 0-95
+</p><hr><a href="https://github.com/math-comp/analysis/tree/437426c32f4984d6861507cf676febffab0cf7d6/classical/wochoice.v#L74" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="z:25" class="id"><span name="z:25" class="id anchor tooltip">z<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/437426c32f4984d6861507cf676febffab0cf7d6/classical/wochoice.v#L74" target="_blank">Source code</a></span></span></span><span class="id"> :=</span><span class="gallina-kwd"> forall</span><span class="id"> </span><span id="x:26" class="id"><span name="x:26" class="id anchor tooltip">x<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/437426c32f4984d6861507cf676febffab0cf7d6/classical/wochoice.v#L74" target="_blank">Source code</a></span></span></span><span class="id">,</span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#RelDefs.R">R</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#x:26">x</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#z:25">z</a></span><span class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"> -&gt;</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#RelDefs.R">R</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#z:25">z</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#x:26">x</a></span>.<br>
+<br>
+<span class="vernacular">Definition</span><span class="id"> </span><span id="upper_bound" class="id"><span name="upper_bound" class="id anchor tooltip">upper_bound<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>funepos_unlock_subterm :
+unlockable
+  (fun (T : Type) (R : realDomainType) (f : T -&gt; \bar R) (x : T) =&gt;
+   maxe (f x) 0%R)
+
+funepos_unlock_subterm is not universe polymorphic
+funepos_unlock_subterm is transparent
+Expands to: Constant mathcomp.analysis.numfun.funepos_unlock_subterm
+Declared in library mathcomp.analysis.numfun, line 857, characters 0-95
 </p><hr>Used by
 <ul><li>mathcomp.classical.classical_sets</li></ul><hr><a href="https://github.com/math-comp/analysis/tree/437426c32f4984d6861507cf676febffab0cf7d6/classical/wochoice.v#L76" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="A:27" class="id"><span name="A:27" class="id anchor tooltip">A<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/437426c32f4984d6861507cf676febffab0cf7d6/classical/wochoice.v#L76" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="z:28" class="id"><span name="z:28" class="id anchor tooltip">z<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/437426c32f4984d6861507cf676febffab0cf7d6/classical/wochoice.v#L76" target="_blank">Source code</a></span></span></span><span class="id"> :=</span><span class="id"> </span><span class="id link"><a href="https://rocq-prover.org/corelib/Corelib.ssr.ssrbool.html#8c08d4203604dbed63e7afa9b689d858">{in</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#A:27">A</a></span><span class="id link"><a href="https://rocq-prover.org/corelib/Corelib.ssr.ssrbool.html#8c08d4203604dbed63e7afa9b689d858">,</a></span><span class="gallina-kwd"> </span><span class="gallina-kwd">forall</span><span class="id"> </span><span id="x:29" class="id"><span name="x:29" class="id anchor tooltip">x<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/437426c32f4984d6861507cf676febffab0cf7d6/classical/wochoice.v#L76" target="_blank">Source code</a></span></span></span><span class="id">,</span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#RelDefs.R">R</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#x:29">x</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#z:28">z</a></span><span class="id link"><a href="https://rocq-prover.org/corelib/Corelib.ssr.ssrbool.html#8c08d4203604dbed63e7afa9b689d858">}</a></span>.<br>
 <br>
@@ -250,26 +199,26 @@ Expands to: Constant mathcomp.analysis.numfun.funepos_unlock_subterm
 Declared in library mathcomp.analysis.numfun, line 857, characters 0-95
 </p><hr><a href="https://github.com/math-comp/analysis/tree/437426c32f4984d6861507cf676febffab0cf7d6/classical/wochoice.v#L82" target="_blank">Source code</a></span></span></span><span class="id"> :=</span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#preorder">preorder</a></span><span class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Logic.html#ba2b0e492d2b4675a0acf3ea92aabadd"> /\</a></span><span class="id"> </span><span class="id link"><a href="https://rocq-prover.org/corelib/Corelib.ssr.ssrbool.html#antisymmetric">antisymmetric</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#RelDefs.R">R</a></span>.<br>
 <br>
-<span class="vernacular">Definition</span><span class="id"> </span><span id="total_order" class="id"><span name="total_order" class="id anchor tooltip">total_order<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>funepos_unlock_subterm :
+<span class="vernacular">Definition</span><span class="id"> </span><span id="total_order" class="id"><span name="total_order" class="id anchor tooltip">total_order<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>funeneg_unlock_subterm :
 unlockable
   (fun (T : Type) (R : realDomainType) (f : T -&gt; \bar R) (x : T) =&gt;
-   maxe (f x) 0%R)
+   maxe (- f x)%E 0%R)
 
-funepos_unlock_subterm is not universe polymorphic
-funepos_unlock_subterm is transparent
-Expands to: Constant mathcomp.analysis.numfun.funepos_unlock_subterm
-Declared in library mathcomp.analysis.numfun, line 857, characters 0-95
+funeneg_unlock_subterm is not universe polymorphic
+funeneg_unlock_subterm is transparent
+Expands to: Constant mathcomp.analysis.numfun.funeneg_unlock_subterm
+Declared in library mathcomp.analysis.numfun, line 860, characters 0-102
 </p><hr><a href="https://github.com/math-comp/analysis/tree/437426c32f4984d6861507cf676febffab0cf7d6/classical/wochoice.v#L84" target="_blank">Source code</a></span></span></span><span class="id"> :=</span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#partial_order">partial_order</a></span><span class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Logic.html#ba2b0e492d2b4675a0acf3ea92aabadd"> /\</a></span><span class="id"> </span><span class="id link"><a href="https://rocq-prover.org/corelib/Corelib.ssr.ssrbool.html#total">total</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#RelDefs.R">R</a></span>.<br>
 <br>
-<span class="vernacular">Definition</span><span class="id"> </span><span id="minimum_of" class="id"><span name="minimum_of" class="id anchor tooltip">minimum_of<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>funepos_unlock_subterm :
+<span class="vernacular">Definition</span><span class="id"> </span><span id="minimum_of" class="id"><span name="minimum_of" class="id anchor tooltip">minimum_of<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>funeneg_unlock_subterm :
 unlockable
   (fun (T : Type) (R : realDomainType) (f : T -&gt; \bar R) (x : T) =&gt;
-   maxe (f x) 0%R)
+   maxe (- f x)%E 0%R)
 
-funepos_unlock_subterm is not universe polymorphic
-funepos_unlock_subterm is transparent
-Expands to: Constant mathcomp.analysis.numfun.funepos_unlock_subterm
-Declared in library mathcomp.analysis.numfun, line 857, characters 0-95
+funeneg_unlock_subterm is not universe polymorphic
+funeneg_unlock_subterm is transparent
+Expands to: Constant mathcomp.analysis.numfun.funeneg_unlock_subterm
+Declared in library mathcomp.analysis.numfun, line 860, characters 0-102
 </p><hr><a href="https://github.com/math-comp/analysis/tree/437426c32f4984d6861507cf676febffab0cf7d6/classical/wochoice.v#L86" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="A:33" class="id"><span name="A:33" class="id anchor tooltip">A<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/437426c32f4984d6861507cf676febffab0cf7d6/classical/wochoice.v#L86" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="z:34" class="id"><span name="z:34" class="id anchor tooltip">z<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/437426c32f4984d6861507cf676febffab0cf7d6/classical/wochoice.v#L86" target="_blank">Source code</a></span></span></span><span class="id"> :=</span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#z:34">z</a></span><span class="id link"><a href="https://rocq-prover.org/corelib/Corelib.ssr.ssrbool.html#b09457274bcb94927e289b8a9e9cd3f7"> \in</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#A:33">A</a></span><span class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Logic.html#ba2b0e492d2b4675a0acf3ea92aabadd"> /\</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#lower_bound">lower_bound</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#A:33">A</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#z:34">z</a></span>.<br>
 <br>
 <span class="vernacular">Definition</span><span class="id"> </span><span id="maximum_of" class="id"><span name="maximum_of" class="id anchor tooltip">maximum_of<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>funeneg_unlock_subterm :
@@ -305,15 +254,13 @@ Expands to: Constant mathcomp.analysis.numfun.funeneg_unlock_subterm
 Declared in library mathcomp.analysis.numfun, line 860, characters 0-102
 </p><hr><a href="https://github.com/math-comp/analysis/tree/437426c32f4984d6861507cf676febffab0cf7d6/classical/wochoice.v#L92" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="C:39" class="id"><span name="C:39" class="id anchor tooltip">C<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/437426c32f4984d6861507cf676febffab0cf7d6/classical/wochoice.v#L92" target="_blank">Source code</a></span></span></span><span class="id"> :=</span><span class="id"> </span><span class="id link"><a href="https://rocq-prover.org/corelib/Corelib.ssr.ssrbool.html#b4f176550f5b849a7fbba2ee164934d3">{in</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#C:39">C</a></span><span class="id link"><a href="https://rocq-prover.org/corelib/Corelib.ssr.ssrbool.html#b4f176550f5b849a7fbba2ee164934d3"> &amp;,</a></span><span class="id"> </span><span class="id link"><a href="https://rocq-prover.org/corelib/Corelib.ssr.ssrbool.html#total">total</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#RelDefs.R">R</a></span><span class="id link"><a href="https://rocq-prover.org/corelib/Corelib.ssr.ssrbool.html#b4f176550f5b849a7fbba2ee164934d3">}</a></span>.<br>
 <br>
-<span class="vernacular">Definition</span><span class="id"> </span><span id="wo_chain" class="id"><span name="wo_chain" class="id anchor tooltip">wo_chain<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>funeneg_unlock_subterm :
-unlockable
-  (fun (T : Type) (R : realDomainType) (f : T -&gt; \bar R) (x : T) =&gt;
-   maxe (- f x)%E 0%R)
+<span class="vernacular">Definition</span><span class="id"> </span><span id="wo_chain" class="id"><span name="wo_chain" class="id anchor tooltip">wo_chain<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>indic : forall {T : Type} {R : ringType}, set T -&gt; T -&gt; R
 
-funeneg_unlock_subterm is not universe polymorphic
-funeneg_unlock_subterm is transparent
-Expands to: Constant mathcomp.analysis.numfun.funeneg_unlock_subterm
-Declared in library mathcomp.analysis.numfun, line 860, characters 0-102
+indic is not universe polymorphic
+Arguments indic {T}%_type_scope {R} A%_classical_set_scope x
+indic is transparent
+Expands to: Constant mathcomp.analysis.numfun.indic
+Declared in library mathcomp.analysis.numfun, line 1029, characters 11-16
 </p><hr>Used by
 <ul><li>mathcomp.classical.classical_sets</li></ul><hr><a href="https://github.com/math-comp/analysis/tree/437426c32f4984d6861507cf676febffab0cf7d6/classical/wochoice.v#L94" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="C:40" class="id"><span name="C:40" class="id anchor tooltip">C<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/437426c32f4984d6861507cf676febffab0cf7d6/classical/wochoice.v#L94" target="_blank">Source code</a></span></span></span><span class="id"> :=</span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#fe8092b4ca6d9c5e269c207de1270eed">{in</a></span><span class="id link"><a href="mathcomp.classical.wochoice.html#fe8092b4ca6d9c5e269c207de1270eed"> &lt;=</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#C:40">C</a></span><span class="id link"><a href="mathcomp.classical.wochoice.html#fe8092b4ca6d9c5e269c207de1270eed">,</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#well_order">well_order</a></span><span class="id link"><a href="mathcomp.classical.wochoice.html#fe8092b4ca6d9c5e269c207de1270eed">}</a></span>.<br>
 <br>

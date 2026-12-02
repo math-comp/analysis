@@ -5,7 +5,7 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <title>Module mathcomp.reals.constructive_ereal</title>
-<meta name="description" content="Documentation of Coq module Mathcomp Analysis 437426c 2026.12.01-08:48">
+<meta name="description" content="Documentation of Coq module Mathcomp Analysis 437426c 2026.12.02-15:20">
 <link  rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css">
 <script src="https://cdn.jsdelivr.net/npm/markdown-it/dist/markdown-it.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/markdown-it-deflist/dist/markdown-it-deflist.min.js"></script>
@@ -336,14 +336,6 @@ fine is transparent
 Expands to: Constant mathcomp.reals.constructive_ereal.fine
 Declared in
 library mathcomp.reals.constructive_ereal, line 189, characters 11-15
-eq_ereal : forall [R : eqType], \bar R -&gt; \bar R -&gt; bool
-
-eq_ereal is not universe polymorphic
-Arguments eq_ereal [R] (x y)%_ereal_scope
-eq_ereal is transparent
-Expands to: Constant mathcomp.reals.constructive_ereal.eq_ereal
-Declared in
-library mathcomp.reals.constructive_ereal, line 194, characters 11-19
 </p><hr><a href="https://github.com/math-comp/analysis/tree/437426c32f4984d6861507cf676febffab0cf7d6/reals/constructive_ereal.v#L254" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="x1:37" class="id"><span name="x1:37" class="id anchor tooltip">x1<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/437426c32f4984d6861507cf676febffab0cf7d6/reals/constructive_ereal.v#L254" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="x2:38" class="id"><span name="x2:38" class="id anchor tooltip">x2<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/437426c32f4984d6861507cf676febffab0cf7d6/reals/constructive_ereal.v#L254" target="_blank">Source code</a></span></span></span><span class="id"> :=</span><br>
 &nbsp;&nbsp;<span class="gallina-kwd">match</span><span class="id"> </span><span class="id link"><a href="mathcomp.reals.constructive_ereal.html#x1:37">x1</a></span><span class="id">,</span><span class="id"> </span><span class="id link"><a href="mathcomp.reals.constructive_ereal.html#x2:38">x2</a></span><span class="gallina-kwd"> with</span><br>
 &nbsp;&nbsp;<span class="id">|</span><span class="id"> </span><span class="id link"><a href="mathcomp.reals.constructive_ereal.html#::ereal_scope:'-oo'">-oo</a></span><span class="id">,</span><span class="id"> r</span><span class="id link"><a href="mathcomp.reals.constructive_ereal.html#bc34d0712444fb7fddc80987d6cdcb61">%:E</a></span><span class="id"> |</span><span class="id"> r</span><span class="id link"><a href="mathcomp.reals.constructive_ereal.html#bc34d0712444fb7fddc80987d6cdcb61">%:E</a></span><span class="id">,</span><span class="id"> </span><span class="id link"><a href="mathcomp.reals.constructive_ereal.html#d5becfdd26043e7de5a21e6270f35a00">+oo</a></span><span class="id"> =&gt;</span><span class="id"> r</span><span class="id link"><a href="https://rocq-prover.org/corelib/Corelib.ssr.ssrbool.html#c94c2df86ca03f22f8f8b739cd7e1e88"> \is</a></span><span class="id"> </span><span class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.order.orderedzmod.html#Num.real">Num</a></span>.<span class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.order.orderedzmod.html#Num.real">real</a></span><br>
@@ -454,7 +446,15 @@ Qed.</div></details>
 <span class="vernacular">Context</span><span class="id"> {</span><span id="ERealZsemimodule.R" class="id"><span name="ERealZsemimodule.R" class="id anchor tooltip">R<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/437426c32f4984d6861507cf676febffab0cf7d6/reals/constructive_ereal.v#L338" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.boot.nmodule.html#Algebra.Nmodule.Exports.nmodType">nmodType</a></span><span class="id">}</span>.<br>
 <span class="vernacular">Implicit</span><span class="id"> Types</span><span class="id"> x</span><span class="id"> y</span><span class="id"> z</span><span class="id"> :</span><span class="id"> </span><span class="id link"><a href="mathcomp.reals.constructive_ereal.html#4c9ddfb63ff52527d9adecfde4a667c3">\bar</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.reals.constructive_ereal.html#ERealZsemimodule.R">R</a></span>.<br>
 <br>
-<span class="vernacular">Definition</span><span class="id"> </span><span id="adde" class="id"><span name="adde" class="id anchor tooltip">adde<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>code : forall [R : choiceType], \bar R -&gt; GenTree.tree R
+<span class="vernacular">Definition</span><span class="id"> </span><span id="adde" class="id"><span name="adde" class="id anchor tooltip">adde<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>eq_ereal : forall [R : eqType], \bar R -&gt; \bar R -&gt; bool
+
+eq_ereal is not universe polymorphic
+Arguments eq_ereal [R] (x y)%_ereal_scope
+eq_ereal is transparent
+Expands to: Constant mathcomp.reals.constructive_ereal.eq_ereal
+Declared in
+library mathcomp.reals.constructive_ereal, line 194, characters 11-19
+code : forall [R : choiceType], \bar R -&gt; GenTree.tree R
 
 code is not universe polymorphic
 Arguments code [R] x%_ereal_scope
