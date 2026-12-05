@@ -91,9 +91,7 @@ Context {R : realFieldType}.
 (* NB: see cvg_addnl in topology.v *)
 Lemma cvg_addrl (M : R) : M + r @[r --> +oo] --> +oo.
 Proof.
-move=> P [r [rreal rP]]; exists (r - M); split.
-  by rewrite realB// num_real.
-by move=> m; rewrite ltrBlDl => /rP.
+by move=> P [r [rreal rP]]; exists (r - M); split => // m /[!ltrBlDl] /rP.
 Qed.
 
 (* NB: see cvg_addnr in topology.v *)
@@ -102,9 +100,7 @@ Proof. by under [X in X @ _]funext => n do rewrite addrC; exact: cvg_addrl. Qed.
 
 Lemma cvg_addrr_Ny (M : R) : r + M @[r --> -oo] --> -oo.
 Proof.
-move=> P [r [rreal rP]]; exists (r - M); split.
-  by rewrite realB// num_real.
-by move=> m/=; rewrite ltrBrDr => /rP.
+by move=> P [r [rreal rP]]; exists (r - M); split => // m /[!ltrBrDr] /rP.
 Qed.
 
 Lemma cvg_addrl_Ny (M : R) : M + r @[r --> -oo] --> -oo.
@@ -127,8 +123,7 @@ Lemma cvg_shiftr {d} {T : topologicalType d} (M : R) (f : R -> T) (l : T) :
 Proof.
 rewrite propeqE; split; last by apply: cvg_comp; exact: cvg_addrr.
 rewrite -[X in X -> _](cvg_centerr M); apply: cvg_trans => /=.
-apply: near_eq_cvg; near do rewrite subrK; exists M.
-by rewrite num_real.
+by apply: near_eq_cvg; near do rewrite subrK; exists M.
 Unshelve. all: by end_near. Qed.
 
 End fun_cvg_realFieldType.
@@ -267,7 +262,7 @@ apply/cvgrPdist_le => _/posnumP[e].
 have [p Mefp] : exists p, M - e%:num <= f p.
   have [_ -[p _] <- /ltW efp] := sup_adherent (gt0 e) supf.
   by exists p; rewrite efp.
-near=> n; have pn : p <= n by near: n; apply: nbhs_pinfty_ge; rewrite num_real.
+near=> n; have pn : p <= n by near: n; exact: nbhs_pinfty_ge.
 rewrite ler_distlC (le_trans Mefp (ndf _ _ _))//= (@le_trans _ _ M) ?lerDl//.
 by have /ubP := sup_upper_bound supf; apply; exists n.
 Unshelve. all: by end_near. Qed.
@@ -448,13 +443,11 @@ have [Spoo|Spoo] := pselect (S +oo).
     by have := ndf _ _ Nn; rewrite uNoo leye_eq => /eqP.
   have -> : l = +oo by rewrite /l /ereal_sup; exact: supremum_pinfty.
   rewrite -(cvg_shiftr `|N|); apply: cvg_near_cst.
-  exists N; split; first by rewrite num_real.
-  by move=> x /ltW Nx; rewrite Nf// ler_wpDr.
+  by exists N; split => // x /ltW Nx; rewrite Nf// ler_wpDr.
 have [lpoo|lpoo] := eqVneq l +oo.
   rewrite lpoo; apply/cvgeyPge => M.
   have /ereal_sup_gt[_ [n _] <- Mun] : M%:E < l by rewrite lpoo// ltry.
-  exists n; split; first by rewrite num_real.
-  by move=> m /= nm; rewrite (le_trans (ltW Mun))// ndf// ltW.
+  by exists n; split => // m /= nm; rewrite (le_trans (ltW Mun))// ndf// ltW.
 have [fnoo|fnoo] := pselect (f = cst -oo).
   rewrite /l (_ : S = [set -oo]); last first.
     by rewrite ereal_sup1 fnoo.
@@ -475,8 +468,7 @@ have xB r : (x <= r)%R -> B r.
   move=> /ndf xr; apply/negP => /eqP urnoo.
   by move: xr; rewrite urnoo leeNy_eq; exact/negP.
 rewrite -(@fineK _ l)//; apply/fine_cvgP; split.
-  exists x; split; first by rewrite num_real.
-  by move=> r A1r; rewrite f_fin_num //; exact/xB/ltW.
+  by exists x; split => // r A1r; rewrite f_fin_num //; exact/xB/ltW.
 set g := fun n => if (n < x)%R then fine (f x) else fine (f n).
 have <- : sup (range g) = fine l.
   apply: EFin_inj; rewrite -ereal_sup_EFin//.
@@ -503,7 +495,7 @@ have <- : sup (range g) = fine l.
 suff: g x @[x --> +oo%R] --> sup (range g).
   apply: cvg_trans; apply: near_eq_cvg; near=> n.
   rewrite /g ifF//; apply/negbTE; rewrite -leNgt.
-  by near: n; apply: nbhs_pinfty_ge; rewrite num_real.
+  by near: n; exact: nbhs_pinfty_ge.
 apply: nondecreasing_cvgr.
 - move=> m n mn; rewrite /g /=; have [_|xm] := ltP m x.
   + have [nx|nx] := ltP n x; first by rewrite fine_le// f_fin_num.
@@ -1673,10 +1665,9 @@ have glab : g l \in `[a, b].
     by case; rewrite -[f _ <= _]gle // ?fK // bound_itvE fle.
   by case => _; rewrite -[_ <= f _]gle // ?fK // bound_itvE fle.
 have faltu : f a < u.
-  rewrite /u comparable_lt_min ?real_comparable ?num_real// flt// aLb andbT.
-  by rewrite (@le_lt_trans _ _ (f x)) ?fle// ltrDl.
+  by rewrite lt_min flt// aLb andbT (@le_lt_trans _ _ (f x)) ?fle// ltrDl.
 have lltfb : l < f b.
-  rewrite /u comparable_gt_max ?real_comparable ?num_real// flt// aLb andbT.
+  rewrite gt_max flt// aLb andbT.
   by rewrite (@lt_le_trans _ _ (f x)) ?fle// ltrBlDr ltrDl.
 case: pselect => // _; rewrite near_withinE; near_simpl.
 have Fnbhs : Filter (nbhs x) by apply: nbhs_filter.

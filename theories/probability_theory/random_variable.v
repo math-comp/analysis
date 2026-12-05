@@ -1123,7 +1123,7 @@ have h (Y : {RV P >-> R}) :
   - exact: measurableT_comp.
   - by move=> x /=; exact: sqr_ge0.
   - by move=> x /=; exact: sqr_ge0.
-  - by apply/aeW => t /=; rewrite real_normK// num_real.
+  - by apply/aeW => t /=; rewrite real_normK.
 have := h (X \- cst (fine ('E_P[EFin \o X])))%R.
 by move=> /le_trans; apply; rewrite /variance [in leRHS]unlock.
 Qed.

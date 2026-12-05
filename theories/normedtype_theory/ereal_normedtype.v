@@ -311,18 +311,16 @@ Qed.
 Lemma open_ereal_lt' x y : x < y -> ereal_nbhs x (fun u => u < y).
 Proof.
 case: x => [x|//|] xy; first exact: open_ereal_lt.
-- case: y => [y||//] /= in xy *; last by exists 0%R.
-  by exists y; rewrite num_real; split => //= x ?.
-- case: y => [y||//] /= in xy *.
-  + by exists y; rewrite num_real; split => //= x ?.
-  + by exists 0%R; split => // x /lt_le_trans; apply; rewrite leey.
+  by case: y => [y||//] /= in xy *; [exists y; split | exists 0%R].
+case: y => [y||//] /= in xy *; first by exists y; split.
+by exists 0%R; split => // x /lt_le_trans; apply; rewrite leey.
 Qed.
 
 Lemma open_ereal_gt' x y : y < x -> ereal_nbhs x (fun u => y < u).
 Proof.
 case: x => [x||] //=; do ?[exact: open_ereal_gt];
   case: y => [y||] //=; do ?by exists 0.
-- by exists y; rewrite num_real.
+- by exists y.
 - by move=> _; exists 0%R; split => // x; apply/le_lt_trans; rewrite leNye.
 Qed.
 

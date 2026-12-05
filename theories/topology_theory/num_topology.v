@@ -402,8 +402,8 @@ Proof.
 split; last by move=> cts; split; exact: cvg_within_filter.
 move=> [+ +] U /= Uz => /(_ U Uz) + /(_ U Uz); near_simpl.
 rewrite !near_withinE => lf rf; apply: filter_app lf; apply: filter_app rf.
-near=> t => xlt xgt; have := @real_leVge R x t; rewrite !num_real.
-move=> /(_ isT isT) /orP; rewrite !le_eqVlt => -[|] /predU1P[|//].
+near=> t => xlt xgt.
+have := le_total x t; rewrite !le_eqVlt => /orP[] /predU1P[|//].
 - by move=> <-; exact: nbhs_singleton.
 - by move=> ->; exact: nbhs_singleton.
 Unshelve. all: by end_near. Qed.
