@@ -1,9 +1,9 @@
 (* mathcomp analysis (c) 2026 Inria and AIST. License: CeCILL-C.              *)
 From HB Require Import structures.
 From mathcomp Require Import boot order algebra interval_inference finmap.
-From mathcomp Require Import boolp classical_sets functions wochoice.
-From mathcomp Require Import cardinality fsbigop set_interval filter reals.
-From mathcomp Require Import topology_structure uniform_structure
+From mathcomp Require Import mathcomp_compat boolp classical_sets functions.
+From mathcomp Require Import wochoice cardinality fsbigop set_interval filter.
+From mathcomp Require Import reals topology_structure uniform_structure
   pseudometric_structure supremum_topology.
 
 (**md**************************************************************************)
@@ -333,7 +333,7 @@ Lemma countable_uniform_bounded (x y : T) : @ball _ _ type x 2 y.
 Proof.
 rewrite /ball; exists 0; rewrite /n_step_ball; split; rewrite // /distN.
 rewrite (_ : Num.truncn _ = 0)//.
-by apply/eqP; rewrite truncn_eq// invr_ge0// ler0n/= invf_lt1// ltr1n.
+by apply/eqP; rewrite eq_truncn// invr_ge0// ler0n/= invf_lt1// ltr1n.
 Qed.
 
 End countable_uniform.

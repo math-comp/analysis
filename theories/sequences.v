@@ -3,7 +3,7 @@ From HB Require Import structures.
 From mathcomp Require Import boot order ssralg ssrnum ssrint.
 From mathcomp Require Import interval interval_inference archimedean.
 #[warning="-warn-library-file-internal-analysis"]
-From mathcomp Require Import unstable.
+From mathcomp Require Import mathcomp_compat unstable.
 From mathcomp Require Import boolp contra classical_sets functions cardinality
   set_interval reals.
 From mathcomp Require Import topology ereal tvs normedtype landau.
@@ -1165,7 +1165,7 @@ Qed.
 Lemma is_cvg_series_exp_coeff_pos : cvgn (series (exp x)).
 Proof.
 rewrite /series; near \oo => N; have xN : x < N%:R.
-  by near: N; exists (truncn x).+1 => // m/= xm; rewrite -truncn_lt_nat// ltW.
+  by near: N; exists (truncn x).+1 => // m/= xm; rewrite -truncn_ltn// ltW.
 rewrite -(@is_cvg_series_restrict _ N.+1).
 by apply: (nondecreasing_is_cvgn (incr_S1 N)); eexists; exact: S1_sup.
 Unshelve. all: by end_near. Qed.
@@ -3364,7 +3364,7 @@ have O_infempty : O_inf = set0.
   rewrite -subset0 => x.
   have [M FxM] := BoundedF x; rewrite /O_inf /O /=.
   move=> /(_ (truncn M).+1 Logic.I)[f Ff]; apply/negP; rewrite -leNgt.
-  by apply/ltW; rewrite -truncn_le_nat le_truncn ?FxM.
+  by apply/ltW; rewrite -truncn_leq le_truncn ?FxM.
 have ContraBaire : exists i, not (dense (O i)).
   have dOinf : ~ dense O_inf.
     rewrite /dense O_infempty ; apply /existsNP; exists setT; elim.

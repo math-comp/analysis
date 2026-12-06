@@ -2,9 +2,9 @@
 From HB Require Import structures.
 From mathcomp Require Import boot order ssralg ssrnum ssrint interval.
 From mathcomp Require Import interval_inference archimedean finmap.
-From mathcomp Require Import boolp classical_sets functions cardinality fsbigop.
-From mathcomp Require Import reals real_interval topology ereal.
-From mathcomp Require Import normedtype sequences esum measure.
+From mathcomp Require Import mathcomp_compat boolp classical_sets functions.
+From mathcomp Require Import cardinality fsbigop reals real_interval topology.
+From mathcomp Require Import ereal normedtype sequences esum measure.
 From mathcomp Require Import real_measure numfun realfun simple_functions.
 From mathcomp Require Import measurable_fun_approximation.
 From mathcomp Require Import lebesgue_integral_definition.
@@ -892,7 +892,7 @@ move=> Ef; have {Ef} : mu.-negligible (E `&` [set x | 0 < f^* x]).
   near \oo => m; exists m => //=.
   rewrite -(@fineK _ (f^* x)) ?gt0_fin_numE ?ltey// lte_fin.
   rewrite invf_plt ?posrE//; first by rewrite fine_gt0// ltey fx0.
-  by rewrite -truncn_le_nat; near: m; exact: nbhs_infty_ge.
+  by rewrite -truncn_leq; near: m; exact: nbhs_infty_ge.
 apply: negligibleS => z /= /not_implyP[Ez H]; split => //.
 rewrite ltNge; apply: contra_notN H.
 rewrite le_eqVlt ltNge limf_esup_ge0/= ?orbF//.
@@ -1091,7 +1091,7 @@ have fE y k r : (ball 0%R k.+1%:R) y -> (r < 1)%R ->
   by rewrite (le_trans (ltW yk1))// lerBrDr natr1 ler_nat -muln2 ltn_Pmulr.
 have := h (truncn `|x|) Logic.I.
 have Bxx : B (truncn `|x|) x.
-  rewrite /B /ball/= sub0r normrN doubleS -truncn_le_nat.
+  rewrite /B /ball/= sub0r normrN doubleS -truncn_leq.
   by rewrite -addnn -addnS leq_addr.
 move=> /(_ Bxx)/fine_cvgP[davg_fk_fin_num davg_fk0].
 have f_fk_ceil : \forall t \near 0^'+,
@@ -1100,10 +1100,10 @@ have f_fk_ceil : \forall t \near 0^'+,
   near=> t.
   apply: eq_integral => /= y /[1!inE] xty.
   rewrite -(fE x _ t)//.
-    by rewrite /ball/= sub0r normrN -truncn_le_nat.
+    by rewrite /ball/= sub0r normrN -truncn_leq.
   rewrite -(fE x _ t)//; last first.
     by apply: ballxx; near: t; exact: nbhs_right_gt.
-  by rewrite /ball/= sub0r normrN -truncn_le_nat.
+  by rewrite /ball/= sub0r normrN -truncn_leq.
 apply/fine_cvgP; split=> [{davg_fk0}|{davg_fk_fin_num}].
 - move: davg_fk_fin_num => -[M /= M0] davg_fk_fin_num.
   apply: filter_app f_fk_ceil; near=> t => Ht.
