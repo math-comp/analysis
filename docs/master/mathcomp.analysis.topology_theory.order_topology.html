@@ -5,7 +5,7 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <title>Module mathcomp.analysis.topology_theory.order_topology</title>
-<meta name="description" content="Documentation of Coq module Mathcomp Analysis 2f6faf3 2026.12.06-00:23">
+<meta name="description" content="Documentation of Coq module Mathcomp Analysis 2f6faf3 2026.12.07-00:20">
 <link  rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css">
 <script src="https://cdn.jsdelivr.net/npm/markdown-it/dist/markdown-it.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/markdown-it-deflist/dist/markdown-it-deflist.min.js"></script>
@@ -296,7 +296,21 @@ Qed.</div></details>
 <span class="vernacular">Hint</span><span class="id"> Resolve</span><span class="id"> rray_closed</span><span class="id"> :</span><span class="id"> core</span>.<br>
 <span class="vernacular">Hint</span><span class="id"> Resolve</span><span class="id"> itv_closed</span><span class="id"> :</span><span class="id"> core</span>.<br>
 <br>
-<span class="vernacular">Definition</span><span class="id"> </span><span id="order_topology" class="id"><span name="order_topology" class="id anchor tooltip">order_topology<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><hr>Used by
+<span class="vernacular">Definition</span><span class="id"> </span><span id="order_topology" class="id"><span name="order_topology" class="id anchor tooltip">order_topology<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>ereal_dnbhs : forall {R : numFieldType}, \bar R -&gt; set_system \bar R
+
+ereal_dnbhs is not universe polymorphic
+Arguments ereal_dnbhs {R} x%_ereal_scope _
+ereal_dnbhs is transparent
+Expands to: Constant mathcomp.analysis.ereal.ereal_dnbhs
+Declared in library mathcomp.analysis.ereal, line 877, characters 11-22
+ereal_nbhs : forall {R : numFieldType}, \bar R -&gt; set_system \bar R
+
+ereal_nbhs is not universe polymorphic
+Arguments ereal_nbhs {R} x%_ereal_scope _
+ereal_nbhs is transparent
+Expands to: Constant mathcomp.analysis.ereal.ereal_nbhs
+Declared in library mathcomp.analysis.ereal, line 883, characters 11-21
+</p><hr>Used by
 <ul><li>mathcomp.analysis.topology_theory.initial_topology</li></ul><hr><a href="https://github.com/math-comp/analysis/tree/2f6faf3ba2cb2a138a9958645ee5a3c2516da842/theories/topology_theory/order_topology.v#L211" target="_blank">Source code</a></span></span></span>&nbsp;(<span id="T:73" class="id"><span name="T:73" class="id anchor tooltip">T<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/2f6faf3ba2cb2a138a9958645ee5a3c2516da842/theories/topology_theory/order_topology.v#L211" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="gallina-kwd"> Type</span>)<span class="id"> :</span><span class="gallina-kwd"> Type</span><span class="id"> :=</span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.topology_theory.order_topology.html#T:73">T</a></span>.<br>
 <br>
 <span class="vernacular">Fact</span><span class="id"> </span><span id="order_display" class="id"><span name="order_display" class="id anchor tooltip">order_display<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/2f6faf3ba2cb2a138a9958645ee5a3c2516da842/theories/topology_theory/order_topology.v#L213" target="_blank">Source code</a></span></span></span>&nbsp;(<span id="T:74" class="id"><span name="T:74" class="id anchor tooltip">T<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/2f6faf3ba2cb2a138a9958645ee5a3c2516da842/theories/topology_theory/order_topology.v#L213" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="gallina-kwd"> Type</span>)<span class="id"> :</span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.filter.html#filter_display">filter_display</a></span>.<br>
