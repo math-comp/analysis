@@ -1,8 +1,7 @@
 (* mathcomp analysis (c) 2026 Inria and AIST. License: CeCILL-C.              *)
 From HB Require Import structures.
-From mathcomp Require Import boot order algebra archimedean all_classical.
-From mathcomp Require Import interval_inference topology_structure.
-From mathcomp Require Import uniform_structure.
+From mathcomp Require Import boot order algebra interval_inference.
+From mathcomp Require Import all_classical topology_structure uniform_structure.
 
 (**md**************************************************************************)
 (* # PseudoMetric Spaces                                                      *)
@@ -336,7 +335,7 @@ exists (fun n => sval (cid (hV (PosNum (invn n))))).
   rewrite ball_symE; apply: le_ball xpn.
   rewrite -(@invrK _ r) lef_pV2 ?posrE ?invr_gt0//.
   near: n; exists (Num.truncn r^-1) => // s /= rs.
-  by apply/ltW; rewrite -truncn_le_nat.
+  by apply/ltW; rewrite -truncn_leq.
 - move=> /(_ V Vnb)[N _] /(_ _ (leqnn _)).
   by rewrite /sval/=; case: cid => // x [Ax xpN].
 Unshelve. all: by end_near. Qed.

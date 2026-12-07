@@ -3,7 +3,7 @@ From HB Require Import structures.
 From mathcomp Require Import boot order finmap ssralg ssrnum ssrint.
 From mathcomp Require Import interval_inference interval archimedean rat.
 #[warning="-warn-library-file-internal-analysis"]
-From mathcomp Require Import unstable.
+From mathcomp Require Import mathcomp_compat unstable.
 From mathcomp Require Import boolp classical_sets functions cardinality.
 From mathcomp Require Import set_interval ereal reals topology tvs.
 From mathcomp Require Import num_normedtype pseudometric_normed_Zmodule.
@@ -341,7 +341,7 @@ Lemma ex_vitali_collection_partition i :
 Proof.
 move=> Vi; pose f := Num.truncn (r / (radius (B i))%:num).
 have f_ge0 : (0 <= f)%N.
-  by rewrite truncn_ge_nat// divr_ge0// (le_trans _ (VBr Vi)).
+  by rewrite truncn_geq// divr_ge0// (le_trans _ (VBr Vi)).
 have [m /andP[mf fm]] := leq_ltn_expn f.-1.
 exists m; split => //; apply/andP; split => [{mf}|{fm}].
 - rewrite -(@ler_nat R) in fm.

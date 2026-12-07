@@ -2,7 +2,7 @@
 From mathcomp Require Import boot order finmap ssralg ssrnum ssrint.
 From mathcomp Require Import interval interval_inference archimedean rat.
 #[warning="-warn-library-file-internal-analysis"]
-From mathcomp Require Import unstable.
+From mathcomp Require Import mathcomp_compat unstable.
 From mathcomp Require Import boolp classical_sets functions.
 From mathcomp Require Import cardinality set_interval reals real_interval
   topology.
@@ -549,7 +549,7 @@ Proof.
 split=> [/cvgryPge|/cvgnyPge] Foo.
   by apply/cvgnyPge => A; near do rewrite -(@ler_nat R); apply: Foo.
 apply/cvgryPgey; near=> A; near=> n.
-rewrite pmulrn -ceil_le_int [ceil _]intEsign.
+rewrite pmulrn -ceil_lez [ceil _]intEsign.
 by rewrite le_gtF ?expr0 ?mul1r ?lez_nat ?ceil_ge0//; near: n; apply: Foo.
 Unshelve. all: by end_near. Qed.
 
@@ -638,7 +638,7 @@ move=> dF nyF; rewrite itvNy_bnd_bigcup_BLeft eqEsubset; split.
 - move=> z/= [n _ /=]; rewrite in_itv/= => /andP[Fanz zFa].
   exists (truncn (F a - F (a + n.+1%:R))).+1 => //=.
   rewrite in_itv/= zFa andbT lerBlDr -lerBlDl ltW//.
-  by rewrite -truncn_le_nat le_truncn// lerB// ltW.
+  by rewrite -truncn_leq le_truncn// lerB// ltW.
 Qed.
 
 Lemma decreasing_itvoo_bigcup F a n :
@@ -663,12 +663,12 @@ move=> dF nyF; rewrite itvNy_bnd_bigcup_BLeft eqEsubset; split.
   have [i iFan] : exists i, F (a - i.+1%:R) < F a - n%:R.
     move/cvgrNy_lt : nyF => /(_ (F a - n%:R))[z [zreal zFan]].
     exists (truncn (a - z)).
-    by rewrite zFan// ltrBlDr -ltrBlDl -truncn_le_nat.
+    by rewrite zFan// ltrBlDr -ltrBlDl -truncn_leq.
   by exists i => //=; rewrite in_itv/= yFa andbT (lt_le_trans _ Fany).
 - move=> z/= [n _ /=]; rewrite in_itv/= => /andP[Fanz zFa].
   exists (truncn (F a - F (a - n.+1%:R))).+1 => //=.
   rewrite in_itv/= zFa andbT lerBlDr -lerBlDl ltW//.
-  by rewrite -truncn_le_nat le_truncn// lerB// ltW.
+  by rewrite -truncn_leq le_truncn// lerB// ltW.
 Qed.
 
 Lemma increasing_itvoc_bigcup F a n :
@@ -787,13 +787,13 @@ Lemma nbhs_infty_gtr {R : archiRealFieldType} (r : R) :
   \forall n \near \oo, r < n%:R.
 Proof.
 exists (Num.bound r) => // n /=.
-by rewrite truncn_lt_nat//; apply/le_lt_trans/ler_norm.
+by rewrite truncn_ltn//; apply/le_lt_trans/ler_norm.
 Qed.
 
 Lemma near_infty_natSinv_lt (R : archiRealFieldType) (e : {posnum R}) :
   \forall n \near \oo, n.+1%:R^-1 < e%:num.
 Proof.
-near=> n; rewrite invf_plt ?unfold_in//= -truncn_le_nat.
+near=> n; rewrite invf_plt ?unfold_in//= -truncn_leq.
 by near: n; exists (Num.truncn e%:num^-1).
 Unshelve. all: by end_near. Qed.
 

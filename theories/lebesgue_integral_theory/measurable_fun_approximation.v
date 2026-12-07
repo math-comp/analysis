@@ -2,8 +2,7 @@
 From HB Require Import structures.
 From mathcomp Require Import boot order ssralg ssrnum ssrint interval.
 From mathcomp Require Import interval_inference archimedean finmap.
-#[warning="-warn-library-file-internal-analysis"]
-From mathcomp Require Import unstable.
+From mathcomp Require Import mathcomp_compat.
 From mathcomp Require Import boolp classical_sets functions cardinality fsbigop.
 From mathcomp Require Import reals real_interval topology ereal.
 From mathcomp Require Import normedtype sequences esum measure.
@@ -67,10 +66,10 @@ rewrite predeqE => r; split => [/= /[!in_itv]/= /andP[nr rn1]|]; last first.
   by rewrite -natrX -2!natrM 2!ler_nat.
 have ?: 0 <= r * 2 ^+ n.+1 by rewrite mulr_ge0// (le_trans _ nr).
 rewrite -bigcup_seq /=; exists (truncn (r * 2 ^+ n.+1)).
-  rewrite /= mem_index_iota truncn_ge_nat// truncn_lt_nat//.
+  rewrite /= mem_index_iota truncn_geq// truncn_ltn//.
   by rewrite !natrM natrX ler_pM2r// ltr_pM2r// nr.
 rewrite /= in_itv/= ler_pdivrMr// ltr_pdivlMr//.
-by rewrite -truncn_ge_nat// -truncn_lt_nat// !leqnn.
+by rewrite -truncn_geq// -truncn_ltn// !leqnn.
 Qed.
 
 Lemma dyadic_itv_image n T (f : T -> \bar R) x :
@@ -187,7 +186,7 @@ apply/negP => /andP[/allP An0]; rewrite mulf_eq0 => /orP[|].
 rewrite pnatr_eq0 eqb0 notin_setE /B => /not_andP[] // /negP.
 rewrite -ltNge => fxn.
 have K : (truncn (fine (f x) * 2 ^+ n) < n * 2 ^ n)%N.
-  rewrite truncn_lt_nat; first by rewrite mulr_ge0// ltW.
+  rewrite truncn_ltn; first by rewrite mulr_ge0// ltW.
   by rewrite natrM natrX ltr_pM2r// -lte_fin (fineK fxfin).
 have /[!mem_index_enum]/(_ isT) := An0 (Ordinal K).
 rewrite implyTb indicE mem_set ?mulr1.

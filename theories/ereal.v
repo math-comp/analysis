@@ -7,7 +7,7 @@
 From HB Require Import structures.
 From mathcomp Require Import boot order algebra interval_inference finmap.
 #[warning="-warn-library-file-internal-analysis"]
-From mathcomp Require Import unstable.
+From mathcomp Require Import mathcomp_compat unstable.
 From mathcomp Require Import boolp classical_sets functions fsbigop cardinality
   set_interval.
 From mathcomp Require Import reals.
@@ -1610,12 +1610,12 @@ Proof.
 move=> P; rewrite /ereal_loc_seq.
 case: x => /= [x [_/posnumP[d] dP] |[d [dreal dP]] |[d [dreal dP]]]; last 2 first.
 - exists (Num.truncn (d + 1)) => // n /=.
-  by rewrite truncn_le_nat -natr1 ltrD2r => ltdn; apply: dP; rewrite lte_fin.
+  by rewrite truncn_leq -natr1 ltrD2r => ltdn; apply: dP; rewrite lte_fin.
 - exists (Num.truncn (- d + 1)) => // n /=.
-  rewrite truncn_le_nat -natr1 ltrD2r => ltNdn.
+  rewrite truncn_leq -natr1 ltrD2r => ltNdn.
   by apply: dP; rewrite lte_fin ltrNl.
 exists (Num.truncn d%:num^-1) => // n /=.
-rewrite truncn_le_nat invf_plt ?posrE// => ltnd; apply: dP; last first.
+rewrite truncn_leq invf_plt ?posrE// => ltnd; apply: dP; last first.
   by rewrite addrC -subr_eq0 addrK invr_eq0 lt0r_neq0.
 by rewrite /= opprD addNKr normrN normfV natr1 gtr0_norm.
 Qed.

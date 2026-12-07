@@ -5,9 +5,7 @@
 (* Copyright (c) - 2016--2018 - Polytechnique                           *)
 (* -------------------------------------------------------------------- *)
 From HB Require Import structures.
-From mathcomp Require Import boot order algebra.
-#[warning="-warn-library-file-internal-analysis"]
-From mathcomp Require Import unstable.
+From mathcomp Require Import boot order algebra mathcomp_compat.
 From mathcomp Require Import boolp classical_sets contra set_interval.
 
 (**md**************************************************************************)
@@ -555,10 +553,10 @@ Lemma le_Rfloor : {homo (@Rfloor R) : x y / x <= y}.
 Proof. by move=> x y /Num.Theory.le_floor; rewrite ler_int. Qed.
 
 Lemma Rfloor_ge_int x (i : int) : (i%:~R <= x)= (i%:~R <= Rfloor x).
-Proof. by rewrite ler_int floor_ge_int. Qed.
+Proof. by rewrite ler_int floor_gez. Qed.
 
 Lemma Rfloor_lt_int x (i : int) : (x < i%:~R) = (Rfloor x < i%:~R).
-Proof. by rewrite ltr_int -floor_lt_int. Qed.
+Proof. by rewrite ltr_int -floor_ltz. Qed.
 
 Lemma Rfloor_le0 x : x <= 0 -> Rfloor x <= 0.
 Proof. by move=> ?; rewrite -Rfloor0 le_Rfloor. Qed.
