@@ -243,7 +243,7 @@ Lemma simple_bounded (f : {sfun T >-> R}) : bounded_fun f.
 Proof.
 have /finite_seqP[r fr] := fimfunP f.
 exists (fine (\big[maxe/-oo%E]_(i <- r) `|i|%:E)).
-split; rewrite ?num_real// => x mx z _; apply/ltW/(le_lt_trans _ mx).
+split => // x mx z _; apply/ltW/(le_lt_trans _ mx).
 have ? : f z \in r by have := imageT f z; rewrite fr.
 rewrite -[leLHS]/(fine `|f z|%:E) fine_le//.
   rewrite -(big_map (EFin \o normr) xpredT idfun)/= bigmaxe_fin_num//.

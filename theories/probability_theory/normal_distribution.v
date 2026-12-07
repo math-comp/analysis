@@ -87,7 +87,7 @@ Lemma normal_fun_sym m s x : normal_fun m s x = normal_fun x s m.
 Proof. by rewrite /normal_fun -(sqrrN (x - _)) opprB. Qed.
 
 Lemma normal_fun0abs s x : normal_fun 0 s `|x| = normal_fun 0 s x.
-Proof. by rewrite /normal_fun 2!subr0 real_normK// num_real. Qed.
+Proof. by rewrite /normal_fun 2!subr0 real_normK. Qed.
 
 Lemma normal_fun_shift m s x t :
   normal_fun (shift m t) s (shift x t) = normal_fun m s x.
@@ -903,9 +903,8 @@ rewrite [X in _.-integrable _ X](_ : _ = EFin \o normal_pdf x s).
 rewrite measurable_bounded_integrable//.
 - by rewrite (le_lt_trans (probability_le1 _ _))// ltey.
 - by apply: measurable_funTS; exact: measurable_normal_pdf.
-- exists (normal_peak s); split; first by rewrite num_real.
-  move=> y sy /= t _.
-  by rewrite ger0_norm ?normal_pdf_ge0// (le_trans (normal_pdf_ub _ _ _))// ltW.
+exists (normal_peak s); split => // y sy /= t _.
+by rewrite ger0_norm ?normal_pdf_ge0// (le_trans (normal_pdf_ub _ _ _))// ltW.
 Qed.
 
 (**md Gaussian-Gaussian conjugate prior for a single observation $x$ (cf. first

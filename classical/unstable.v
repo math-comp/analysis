@@ -1045,3 +1045,10 @@ Proof.
 move=> a0 s t => /eqP; rewrite -subr_eq0 -scalerBl scaler_eq0 (negbTE a0) orbF.
 by rewrite subr_eq0 => /eqP.
 Qed.
+
+(* math-comp/math-comp#1689 *)
+#[global] Hint Extern 0 (is_true (_ \is Num.real)) => apply: num_real : core.
+#[global] Hint Extern 0 (is_true (Num.norm _ \is Num.nneg)) =>
+  apply: normr_nneg : core.
+#[global] Hint Extern 0 (is_true (Num.norm _ \is Num.real)) =>
+  apply: normr_real : core.

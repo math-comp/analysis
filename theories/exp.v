@@ -61,10 +61,6 @@ Local Open Scope ring_scope.
 Reserved Notation "x '`^?' ( r +? s )"
  (format "x  '`^?' ( r  +?  s )", r at next level, at level 11) .
 
-(**md NB: The lemma `normr_nneg` is now in MathComp but the hint is still needed *)
-#[global] Hint Extern 0 (is_true (@Num.norm _ _ _ \is Num.nneg)) =>
-  solve [apply: normr_nneg] : core.
-
 Section PseriesDiff.
 Context {R : realType}.
 
@@ -518,7 +514,7 @@ apply/cvgrPdist_le => e e0; near=> x.
 rewrite sub0r normrN ger0_norm; first exact: expR_ge0.
 rewrite expRN -[leRHS]invrK lef_pV2 ?posrE ?expR_gt0 ?invr_gt0//.
 rewrite (le_trans _ (expR_ge1Dx _))// -lerBlDl.
-by near: x; apply: nbhs_pinfty_ge; exact: num_real.
+by near: x; exact: nbhs_pinfty_ge.
 Unshelve. end_near. Qed.
 
 Lemma cvgn_expR : @expR R (- n%:R) @[n --> \oo] --> 0%R.
@@ -608,17 +604,17 @@ Lemma num_spec_expR (i : Itv.t) (x : Itv.def (@Itv.num_sem R) i)
   Itv.spec (@Itv.num_sem R) r (expR x%:num).
 Proof.
 rewrite {}/r; case: i x => [|[l u]] x /=.
-  by apply/and3P; rewrite ?num_real// bnd_simp expR_ge0.
-case: x => [x /=/and3P[xr lx xu]]; apply/and3P; split; [exact: num_real| | ].
-- rewrite Instances.num_itv_bound_max maxEge.
+  by apply/and3P; split; rewrite // bnd_simp expR_ge0.
+case: x => [x /=/and3P[xr lx xu]]; apply/and3P; split => //.
+  rewrite Instances.num_itv_bound_max maxEge.
   case: ifP; rewrite ?bnd_simp ?expR_gt0// => _.
   apply: le_trans (Instances.num_itv_add_boundl lx _) _; first exact: lexx.
   by rewrite bnd_simp addrC expR_ge1Dx.
-- case: u xu => [[] [[|//] | u] |//]; rewrite !bnd_simp.
-  + by rewrite expR_lt1.
-  + by rewrite expR_lt1 => /lt_trans; apply.
-  + by rewrite expR_le1.
-  + by rewrite expR_lt1 => /le_lt_trans; apply.
+case: u xu => [[] [[|//] | u] |//]; rewrite !bnd_simp.
+- by rewrite expR_lt1.
+- by rewrite expR_lt1 => /lt_trans; apply.
+- by rewrite expR_le1.
+by rewrite expR_lt1 => /le_lt_trans; apply.
 Qed.
 
 Canonical expR_inum (i : Itv.t) (x : Itv.def (@Itv.num_sem R) i) :=
@@ -1090,13 +1086,13 @@ Lemma num_spec_powR (i : Itv.t) (x : Itv.def (@Itv.num_sem R) i) p
     (r := powR_itv i) :
   Itv.spec (@Itv.num_sem R) r (powR x%:num p).
 Proof.
-rewrite {}/r; case: i x => [|[l u]] x /=; [by apply/and3P; rewrite ?num_real|].
-case: x => [x /=/and3P[xr lx xu]]; apply/and3P; split; [exact: num_real| |by[]].
+rewrite {}/r; case: i x => [|[l u]] x /=; first by apply/and3P; split.
+case: x => [x /=/and3P[xr lx xu]]; apply/and3P; split => //.
 case: l lx => [[] [[|l] |//] |//]; rewrite !bnd_simp => lx.
 - by rewrite powR_ge0.
 - by apply: powR_gt0;  apply: lt_le_trans lx.
 - by apply: powR_gt0; apply: le_lt_trans lx.
-- by apply: powR_gt0; apply: le_lt_trans lx.
+by apply: powR_gt0; apply: le_lt_trans lx.
 Qed.
 
 Canonical powR_inum (i : Itv.t) (x : Itv.def (@Itv.num_sem R) i) p :=

@@ -67,8 +67,8 @@ move=> cptA ctsfA; apply: measurable_bounded_integrable.
 - exact: compact_measurable.
 - exact: compact_lebesgue_measure_lty.
 - by apply: subspace_continuous_measurable_fun => //; exact: compact_measurable.
-- have /compact_bounded[M [_ mrt]] := continuous_compact ctsfA cptA.
-  by exists M; split; rewrite ?num_real // => ? ? ? ?; exact: mrt.
+have /compact_bounded[M [_ mrt]] := continuous_compact ctsfA cptA.
+by exists M; split => // ? ? ? ?; exact: mrt.
 Qed.
 
 End continuous_compact_integrable.
@@ -137,8 +137,7 @@ move=> h [gh ctsh hbdM]; have mh : measurable_fun E h.
   by apply: subspace_continuous_measurable_fun=> //; exact: continuous_subspaceT.
 have intg : mu.-integrable E (EFin \o h).
   apply: measurable_bounded_integrable => //.
-  exists M; split; rewrite ?num_real // => x Mx y _ /=.
-  by rewrite (le_trans _ (ltW Mx)).
+  by exists M; split => //= x Mx y _; rewrite (le_trans _ (ltW Mx)).
 exists h; split => //; rewrite [eps%:num]splitr; apply: le_lt_trans.
   pose fgh x := `|(f x - g x)%:E| + `|(g x - h x)%:E|.
   apply: (@ge0_le_integral _ _ _ mu _ mE _ fgh) => //.

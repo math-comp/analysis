@@ -1030,10 +1030,7 @@ move: p => -[p| [M [Mreal MA]] | [M [Mreal MA]]] //=.
   apply: MA; rewrite lte_fin.
   rewrite addrC -ltrBrDl in M'x.
   rewrite (lt_le_trans M'x) // lerBlDl addrC -lerBlDl.
-  rewrite (le_trans _ (ltW x1y)) // real_ler_norm // realB //.
-    rewrite ltrBrDr in M'x.
-    by rewrite -comparabler0 (@comparabler_trans _ (M + 1)%R).
-  by rewrite num_real. (* where we really use realFieldType *)
+  by rewrite (le_trans _ (ltW x1y)) // real_ler_norm // realB.
 - exists (M - 1)%R; split; first by rewrite realB.
   move=> -[x| _ |_] //=; last by exists M.
   rewrite lte_fin => M'x /=.
@@ -1041,10 +1038,7 @@ move: p => -[p| [M [Mreal MA]] | [M [Mreal MA]]] //=.
   apply: MA; rewrite lte_fin.
   rewrite ltrBrDl in M'x.
   rewrite (le_lt_trans _ M'x) // addrC -lerBlDl.
-  rewrite (le_trans _ (ltW x1y)) // distrC real_ler_norm // realB //.
-    by rewrite num_real. (* where we really use realFieldType *)
-  rewrite addrC -ltrBrDr in M'x.
-  by rewrite -comparabler0 (@comparabler_trans _ (M - 1)%R).
+  by rewrite (le_trans _ (ltW x1y)) // distrC real_ler_norm // realB.
 Qed.
 
 End ereal_topologicalType.
@@ -1278,8 +1272,7 @@ Qed.
 Lemma nbhs_oo_up_e1 (A : set (\bar R)) (e : {posnum R}) : (e%:num <= 1)%R ->
   ereal_ball +oo e%:num `<=` A -> nbhs +oo A.
 Proof.
-move=> e1 ooeA.
-exists (fine (expand (1 - e%:num)%R)); rewrite num_real; split => //.
+move=> e1 ooeA; exists (fine (expand (1 - e%:num)%R)); split => //.
 case => [r | | //].
 - rewrite fine_expand.
     by rewrite ger0_norm ?ltrBlDl ?ltrDr // subr_ge0.

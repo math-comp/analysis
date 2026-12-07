@@ -3305,7 +3305,7 @@ Lemma bounded_landau {d} {K : realType} {V : normedModType d K}
 Proof.
 rewrite eqOP; split => [|Bf].
 - move=> /(_ 1)[M bm].
-  rewrite !nearE /=; exists M; rewrite num_real; split => // x Mx.
+  rewrite !nearE /=; exists M; split => //x Mx.
   apply/nbhs_normP; exists 1 => //= y /=.
   rewrite sub0r normrN/= normr1 mulr1 => y1.
   by apply/ltW; rewrite (le_lt_trans _ Mx)// bm// ltW.

@@ -156,7 +156,7 @@ Qed.
 
 Lemma bounded_XMonemX a b : [bounded XMonemX a b x | x in `[0, 1]%classic].
 Proof.
-exists 1; split; [by rewrite num_real|move=> x x1 /= y y01].
+exists 1; split => // x x1 /= y y01.
 rewrite ger0_norm//; first by rewrite XMonemX_ge0.
 move: y01; rewrite in_itv/= => /andP[y0 y1].
 rewrite (le_trans _ (ltW x1))// mulr_ile1 ?exprn_ge0//.
@@ -404,8 +404,7 @@ Qed.
 
 Lemma bounded_beta_pdf_01 : [bounded beta_pdf x | x in `[0%R, 1%R]%classic].
 Proof.
-exists (beta_fun a b)^-1; split; first by rewrite num_real.
-move=> // y y1.
+exists (beta_fun a b)^-1; split => // y y1.
 near=> M => /=.
 rewrite (le_trans _ (ltW y1))//.
 near: M => M /=; rewrite in_itv/= => /andP[M0 M1].

@@ -2613,11 +2613,7 @@ Proof.
 rewrite /max_norm; elim: (index_enum _) (mem_index_enum i) => //= j l IHl.
 rewrite inE big_cons [X in _ <= X _ _]/Order.max/= => /predU1P[<-|/IHl {}IHl];
   case: ifP => [/ltW|]// /negbT.
-set b := (X in _ < X).
-have bR : b \is Num.real by apply: bigmax_real => // a _; apply: normr_real.
-have /comparable_leNgt <- :=
-  real_comparable bR (normr_real (coord (vbasis fullv) j x)).
-by move=> /(le_trans IHl).
+by rewrite -leNgt => /(le_trans IHl).
 Qed.
 
 Let max_norm0 (V : vectType R) : @max_norm V 0 = 0.

@@ -550,7 +550,7 @@ Lemma Rfloor0 : Rfloor 0 = 0 :> R. Proof. by rewrite /Rfloor floor0. Qed.
 Lemma Rfloor1 : Rfloor 1 = 1 :> R. Proof. by rewrite /Rfloor floor1. Qed.
 
 Lemma le_Rfloor : {homo (@Rfloor R) : x y / x <= y}.
-Proof. by move=> x y /Num.Theory.le_floor; rewrite ler_int. Qed.
+Proof. by move=> x y /le_floor; rewrite ler_int. Qed.
 
 Lemma Rfloor_ge_int x (i : int) : (i%:~R <= x)= (i%:~R <= Rfloor x).
 Proof. by rewrite ler_int floor_gez. Qed.
@@ -584,7 +584,7 @@ Lemma Rceil0 : Rceil 0 = 0 :> R.
 Proof. by rewrite /Rceil ceil0. Qed.
 
 Lemma Rceil_ge x : x <= Rceil x.
-Proof. by rewrite Num.Theory.ceil_ge ?num_real. Qed.
+Proof. by rewrite ceil_ge. Qed.
 
 Lemma le_Rceil : {homo (@Rceil R) : x y / x <= y}.
 Proof. by move=> x y ?; rewrite /Rceil ler_int le_ceil. Qed.

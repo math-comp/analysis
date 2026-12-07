@@ -1749,7 +1749,7 @@ rewrite (@decreasing_ge0_integration_by_substitutiony (- F)%R).
   apply: cvg_trans; apply: near_eq_cvg; near=> z.
   rewrite derive1E deriveN -?derive1E//.
   apply: dF; rewrite in_itv/= andbT.
-  by near: z; apply: nbhs_pinfty_gt; exact: num_real.
+  by near: z; apply: nbhs_pinfty_gt.
 - split.
   + by move=> x ax; apply: derivableN; exact: dF.
   + exact: cvgN.
@@ -1876,11 +1876,11 @@ rewrite (@increasing_ge0_integration_by_substitutiony (\- (F \o -%R))%R).
     apply: diff_derivable; apply: differentiable_comp; apply/derivable1_diffP.
       exact: derivable_opp.
     apply: dFN; rewrite ltrNl.
-    by near: x; apply: nbhs_pinfty_gt; rewrite num_real.
+    by near: x; apply: nbhs_pinfty_gt.
   rewrite /= [in RHS]derive1_comp.
   - exact: derivable_opp.
   - apply: dFN; rewrite ltrNl.
-    by near: x; apply: nbhs_pinfty_gt; rewrite num_real.
+    by near: x; apply: nbhs_pinfty_gt.
   rewrite derive1N; first exact: derivable_id.
   by rewrite derive1_id mulrN1 opprK.
 - split => /=.
