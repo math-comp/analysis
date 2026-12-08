@@ -194,13 +194,11 @@ split=> [|i il].
 by apply: Fidvdn; rewrite in_cons il orbT.
 Qed.
 
+(* TODO: swap the LHS and RHS, and rename to prodnXl (cf. prodrXl) *)
 Lemma expn_prod (I : eqType) (r : seq I) (P : {pred I}) (F : I -> nat)
     (n : nat) :
   ((\prod_(i <- r | P i) F i) ^ n = \prod_(i <- r | P i) (F i) ^ n)%N.
-Proof.
-elim: r => [|a l]; first by rewrite !big_nil exp1n.
-by rewrite !big_cons; case: ifPn => // Pa <-; rewrite expnMn.
-Qed.
+Proof. by elim/big_rec2: _ => [|i m ? _ <-]; rewrite (exp1n, expnMn). Qed.
 
 Lemma leq_Mprod_prodD (x y n m : nat) : (n <= x)%N -> (m <= y)%N ->
   (\prod_(m <= i < y) i * \prod_(n <= i < x) i <= \prod_(n + m <= i < x + y) i)%N.
@@ -234,14 +232,7 @@ Qed.
 Notation trivial := (ltac:(done)).
 
 Lemma leq_ltn_expn m : exists n, (2 ^ n <= m.+1 < 2 ^ n.+1)%N.
-Proof.
-elim: m => [|m [n /andP[h1 h2]]]; first by exists O.
-have [m2n|nm2] := ltnP m.+2 (2 ^ n.+1)%N.
-  by exists n; rewrite m2n andbT (leq_trans h1).
-exists n.+1; rewrite nm2/= -addn1.
-rewrite -[X in (_ <= X)%N]prednK ?expn_gt0// -[X in (_ <= X)%N]addn1 leq_add2r.
-by rewrite (leq_trans h2)// -subn1 leq_subRL ?expn_gt0// add1n ltn_exp2l.
-Qed.
+Proof. by exists (trunc_log 2 m.+1); rewrite trunc_logP//= trunc_log_ltn. Qed.
 
 Notation "'nondecreasing_fun' f" := ({homo f : n m / (n <= m)%O >-> (n <= m)%O})
   (at level 10).
@@ -490,18 +481,6 @@ Proof. by case=> ? ?. Qed.
 Definition map_pair {S U : Type} (f : S -> U) (x : S * S) : (U * U) :=
   (f x.1, f x.2).
 
-Section order_min.
-Variables (d : Order.disp_t) (T : orderType d).
-
-Lemma lt_min_lt (x y z : T) : (Order.min x z < Order.min y z)%O -> (x < y)%O.
-Proof.
-rewrite /Order.min/=; case: ifPn => xz; case: ifPn => yz; rewrite ?ltxx//.
-- by move=> /lt_le_trans; apply; rewrite leNgt.
-- by rewrite ltNge (ltW yz).
-Qed.
-
-End order_min.
-
 Section bijection_forall.
 
 Lemma bij_forall A B (f : A -> B) (P : B -> Prop) :
@@ -575,42 +554,11 @@ Qed.
 
 End FsetPartitions.
 
-(* PR 1420 to MathComp in progress *)
+(* Available in MC >= 2.5, but the statement is not exactly the same *)
 Lemma prodr_ile1 {R : realDomainType} (s : seq R) :
   (forall x, x \in s -> 0 <= x <= 1)%R -> (\prod_(j <- s) j <= 1)%R.
 Proof.
-elim: s => [_ | y s ih xs01]; rewrite ?big_nil// big_cons.
-have /andP[y0 y1] : (0 <= y <= 1)%R by rewrite xs01// mem_head.
-rewrite mulr_ile1 ?andbT//.
-  rewrite big_seq prodr_ge0// => x xs.
-  by have := xs01 x; rewrite inE xs orbT => /(_ _)/andP[].
-by rewrite ih// => e xs; rewrite xs01// in_cons xs orbT.
-Qed.
-
-(* PR 1420 to MathComp in progress *)
-Lemma size_filter_gt0 T P (r : seq T) : (size (filter P r) > 0)%N = (has P r).
-Proof. by elim: r => //= x r; case: ifP. Qed.
-
-(* PR 1420 to MathComp in progress *)
-Lemma ltr_sum [R : numDomainType] [I : Type] (r : seq I)
-    [P : pred I] [F G : I -> R] :
-  has P r ->
-  (forall i : I, P i -> F i < G i) ->
-  \sum_(i <- r | P i) F i < \sum_(i <- r | P i) G i.
-Proof.
-rewrite -big_filter -[ltRHS]big_filter -size_filter_gt0.
-case: filter (filter_all P r) => //= x {}r /andP[Px Pr] _ ltFG.
-rewrite !big_cons ltr_leD// ?ltFG// -(all_filterP Pr) !big_filter.
-by rewrite ler_sum => // i Pi; rewrite ltW ?ltFG.
-Qed.
-
-(* PR 1420 to MathComp in progress *)
-Lemma ltr_sum_nat [R : numDomainType] [m n : nat] [F G : nat -> R] :
-  (m < n)%N -> (forall i : nat, (m <= i < n)%N -> F i < G i) ->
-  \sum_(m <= i < n) F i < \sum_(m <= i < n) G i.
-Proof.
-move=> lt_mn i; rewrite big_nat [ltRHS]big_nat ltr_sum//.
-by apply/hasP; exists m; rewrite ?mem_index_iota leqnn lt_mn.
+by move=> xs01; rewrite big_seq_cond prodr_ile1 => //i /andP[/xs01].
 Qed.
 
 Lemma eq_exists2l (A : Type) (P P' Q : A -> Prop) :

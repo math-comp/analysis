@@ -2049,8 +2049,8 @@ have : 0 < minr e%:num r by rewrite lt_min// r0 andbT.
 move/cvgrPdist_lt : minr_cvg => /[apply] -[M _ hM].
 near=> n; rewrite sub0r normrN.
 have /hM : (M <= n)%N by near: n; exists M.
-rewrite sub0r normrN (ger0_norm (u0 n)) ger0_norm// => [|/lt_min_lt//].
-by rewrite le_min u0 ltW.
+rewrite sub0r normrN !ger0_norm//; first by rewrite le_min u0 ltW.
+by apply/contra_lt => /le_min2; apply.
 Unshelve. all: by end_near. Qed.
 
 Lemma maxr_cvg_0_cvg_0 u r : r < 0 -> (forall k, u k <= 0) ->
