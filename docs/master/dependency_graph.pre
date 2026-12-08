@@ -199,8 +199,8 @@ subgraph cluster_Reals {
   "classical/boolp" -> "reals/reals";
   "classical/classical_sets" -> "reals/reals";
   "classical/contra" -> "reals/reals";
+  "classical/mathcomp_compat" -> "reals/reals";
   "classical/set_interval" -> "reals/reals";
-  "classical/unstable" -> "reals/reals";
 
 subgraph cluster_Reals {
     "reals/real_interval"[
@@ -342,6 +342,7 @@ subgraph cluster_Analysis {
   "classical/classical_sets" -> "theories/ereal";
   "classical/fsbigop" -> "theories/ereal";
   "classical/functions" -> "theories/ereal";
+  "classical/mathcomp_compat" -> "theories/ereal";
   "classical/set_interval" -> "theories/ereal";
   "classical/unstable" -> "theories/ereal";
   "reals/constructive_ereal" -> "theories/ereal";
@@ -585,6 +586,7 @@ subgraph cluster_Topology {
   "classical/filter" -> "theories/topology_theory/uniform_metrizable";
   "classical/fsbigop" -> "theories/topology_theory/uniform_metrizable";
   "classical/functions" -> "theories/topology_theory/uniform_metrizable";
+  "classical/mathcomp_compat" -> "theories/topology_theory/uniform_metrizable";
   "classical/set_interval" -> "theories/topology_theory/uniform_metrizable";
   "classical/wochoice" -> "theories/topology_theory/uniform_metrizable";
   "reals/reals" -> "theories/topology_theory/uniform_metrizable";
@@ -874,6 +876,7 @@ subgraph cluster_Normedtype {
   "classical/cardinality" -> "theories/normedtype_theory/num_normedtype";
   "classical/classical_sets" -> "theories/normedtype_theory/num_normedtype";
   "classical/functions" -> "theories/normedtype_theory/num_normedtype";
+  "classical/mathcomp_compat" -> "theories/normedtype_theory/num_normedtype";
   "classical/set_interval" -> "theories/normedtype_theory/num_normedtype";
   "classical/unstable" -> "theories/normedtype_theory/num_normedtype";
   "reals/real_interval" -> "theories/normedtype_theory/num_normedtype";
@@ -1021,6 +1024,7 @@ subgraph cluster_Normedtype {
   "classical/cardinality" -> "theories/normedtype_theory/vitali_lemma";
   "classical/classical_sets" -> "theories/normedtype_theory/vitali_lemma";
   "classical/functions" -> "theories/normedtype_theory/vitali_lemma";
+  "classical/mathcomp_compat" -> "theories/normedtype_theory/vitali_lemma";
   "classical/set_interval" -> "theories/normedtype_theory/vitali_lemma";
   "classical/unstable" -> "theories/normedtype_theory/vitali_lemma";
   "reals/reals" -> "theories/normedtype_theory/vitali_lemma";
@@ -1078,6 +1082,7 @@ subgraph cluster_Analysis {
   "classical/classical_sets" -> "theories/sequences";
   "classical/contra" -> "theories/sequences";
   "classical/functions" -> "theories/sequences";
+  "classical/mathcomp_compat" -> "theories/sequences";
   "classical/set_interval" -> "theories/sequences";
   "classical/unstable" -> "theories/sequences";
   "reals/reals" -> "theories/sequences";
@@ -1673,7 +1678,7 @@ subgraph cluster_LebesgueIntegral {
   "classical/classical_sets" -> "theories/lebesgue_integral_theory/measurable_fun_approximation";
   "classical/fsbigop" -> "theories/lebesgue_integral_theory/measurable_fun_approximation";
   "classical/functions" -> "theories/lebesgue_integral_theory/measurable_fun_approximation";
-  "classical/unstable" -> "theories/lebesgue_integral_theory/measurable_fun_approximation";
+  "classical/mathcomp_compat" -> "theories/lebesgue_integral_theory/measurable_fun_approximation";
   "reals/real_interval" -> "theories/lebesgue_integral_theory/measurable_fun_approximation";
   "reals/reals" -> "theories/lebesgue_integral_theory/measurable_fun_approximation";
   "theories/ereal" -> "theories/lebesgue_integral_theory/measurable_fun_approximation";
@@ -1912,6 +1917,7 @@ subgraph cluster_LebesgueIntegral {
   "classical/classical_sets" -> "theories/lebesgue_integral_theory/lebesgue_integral_differentiation";
   "classical/fsbigop" -> "theories/lebesgue_integral_theory/lebesgue_integral_differentiation";
   "classical/functions" -> "theories/lebesgue_integral_theory/lebesgue_integral_differentiation";
+  "classical/mathcomp_compat" -> "theories/lebesgue_integral_theory/lebesgue_integral_differentiation";
   "reals/real_interval" -> "theories/lebesgue_integral_theory/lebesgue_integral_differentiation";
   "reals/reals" -> "theories/lebesgue_integral_theory/lebesgue_integral_differentiation";
   "theories/ereal" -> "theories/lebesgue_integral_theory/lebesgue_integral_differentiation";

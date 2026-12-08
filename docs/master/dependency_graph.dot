@@ -473,6 +473,7 @@ digraph dependencies {
 	"classical/functions" -> "classical/set_interval";
 	"classical/mathcomp_compat" -> "classical/all_classical";
 	"classical/mathcomp_compat" -> "classical/mathcomp_extra";
+	"classical/mathcomp_compat" -> "reals/reals";
 	"classical/set_interval" -> "classical/classical_orders";
 	"classical/set_interval" -> "classical/filter";
 	"classical/set_interval" -> "reals/reals";
