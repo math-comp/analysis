@@ -38,7 +38,7 @@ From mathcomp Require Import pseudometric_structure.
 (*                                                                            *)
 (* `initial_fam_topology f`                                                   *)
 (* : initial topology by a family of functions F : (I -> (S -> T).            *)
-(*   I must be a pointedType, S a choiceType and T a topologicalType.         *)
+(*   I and S are choiceTypes, T is  a topologicalType.                        *)
 (* ```                                                                        *)
 (* `initial_topology` is equipped with the structures of:                     *)
 (* - uniform space                                                            *)
@@ -345,11 +345,11 @@ Proof.
 move=> Pf. apply: big_ind => //. by apply: openT. exact: openI.
 Qed.
 
-Definition initial_fam_topology {S : Type} {T : Type} {I : pointedType}
+Definition initial_fam_topology {S : choiceType} {T : Type} {I : choiceType}
   (F : I -> (S -> T)) : Type := S.
 
 Section initial_fam_topology.
-Context d (S : choiceType) (T : topologicalType d) (I : pointedType)  (F : I -> (S -> T)).
+Context d (S I : choiceType) (T : topologicalType d) (F : I -> (S -> T)).
 Local Notation W := (initial_fam_topology F).
 
 Definition init_fam_subbase := [set O | exists i, exists2 A, (O = (F i) @^-1` A) & open A  ].
