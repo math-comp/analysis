@@ -55,6 +55,7 @@ in {
       coq.override.version = "9.1";
       mathcomp.override.version = "2.6.0";
       mathcomp-finmap.override.version = "2.2.4";
+      mathcomp-real-closed.override.version = "master";
     };
   };
 
@@ -75,34 +76,6 @@ in {
       interval.job = false;  # not yet available for 9.3
       ssprove.job = false;  # not yet available for 9.3
       mathcomp-infotheo.job = false;  # interval not yet available for 9.3
-
-  # bundles."9.1-2.5.0" = {
-  #   rocqPackages = {
-  #     rocq-core.override.version = "9.1";
-  #     mathcomp.override.version = "2.5.0";
-  #   };
-  #   coqPackages = common-bundle // {
-  #     coq.override.version = "9.1";
-  #     ssprove.job = false;  # not yet available for 9.1
-  #   };
-  # };
-
-  bundles."9.1-master" = {
-    rocqPackages = {
-      rocq-core.override.version = "9.1";
-      mathcomp.override.version = "master";
-      mathcomp-bigenough.override.version = "master";
-      mathcomp-finmap.override.version = "master";
-      mathcomp-real-closed.override.version = "master";
-      micromega-plugin.override.version = "master";
-    };
-    coqPackages = common-bundle // {
-      coq.override.version = "9.1";
-      mathcomp.override.version = "master";
-      mathcomp-bigenough.override.version = "master";
-      mathcomp-finmap.override.version = "master";
-      mathcomp-real-closed.override.version = "master";
-      ssprove.job = false;  # not yet available for 9.1
     };
   };
 
@@ -114,10 +87,6 @@ in {
       rocq-elpi.override.version = "master";
       hierarchy-builder.override.version = "master";
       micromega-plugin.job = false;
-      mathcomp.override.version = "master";
-      mathcomp-bigenough.override.version = "master";
-      mathcomp-finmap.override.version = "master";
-      mathcomp-real-closed.override.version = "master";
       micromega-plugin.override.version = "master";
       mathcomp.override.version = "master";
       mathcomp-bigenough.override.version = "master";

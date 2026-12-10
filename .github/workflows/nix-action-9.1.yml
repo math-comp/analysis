@@ -376,6 +376,7 @@ jobs:
     - rocq-core
     - mathcomp-finmap
     - mathcomp-bigenough
+    - mathcomp-bigenough
     - mathcomp-real-closed
     runs-on: ubuntu-latest
     steps:
@@ -832,8 +833,8 @@ jobs:
         --argstr job "interval"
     - if: steps.stepCheck.outputs.status != 'fetched'
       name: Building/fetching current CI target
-      run: NIXPKGS_ALLOW_UNFREE=1 nix-build --no-out-link --argstr bundle 
-        "9.1-master" --argstr job "mathcomp-infotheo"
+      run: NIXPKGS_ALLOW_UNFREE=1 nix-build --no-out-link --argstr bundle "9.1" 
+        --argstr job "mathcomp-infotheo"
   mathcomp-real-closed:
     needs:
     - rocq-core
