@@ -114,6 +114,7 @@ theories/derive/derive.v
 
 theories/esum.v
 theories/numfun.v
+theories/cexp.v
 
 theories/measure_theory/measurable_structure.v
 theories/measure_theory/measure_function.v
