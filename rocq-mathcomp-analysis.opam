@@ -19,6 +19,7 @@ depends: [
   "rocq-mathcomp-solvable"
   "rocq-mathcomp-field"
   "rocq-mathcomp-bigenough" { (>= "1.0.0") }
+  "rocq-mathcomp-real-closed" { (>= "2.0.6") }
   "rocq-navi" { with-doc }
 ]
 
