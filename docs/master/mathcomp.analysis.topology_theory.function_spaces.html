@@ -5,7 +5,7 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <title>Module mathcomp.analysis.topology_theory.function_spaces</title>
-<meta name="description" content="Documentation of Coq module Mathcomp Analysis e748c2d 2026.12.09-03:48">
+<meta name="description" content="Documentation of Coq module Mathcomp Analysis e748c2d 2026.12.10-08:00">
 <link  rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css">
 <script src="https://cdn.jsdelivr.net/npm/markdown-it/dist/markdown-it.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/markdown-it-deflist/dist/markdown-it-deflist.min.js"></script>
@@ -1565,7 +1565,17 @@ Qed.</div></details>
 <span class="id">by</span><span class="id"> apply/</span><span class="id link"><a href="mathcomp.analysis.topology_theory.uniform_structure.html#entourage_sym">entourage_sym</a></span><span class="id">;</span><span class="id"> exact:</span>&nbsp;(<span class="id link"><a href="mathcomp.classical.filter.html#near">near</a></span>&nbsp;(<span class="id link"><a href="mathcomp.analysis.topology_theory.function_spaces.html#pointwise_cvg_entourage">pointwise_cvg_entourage</a></span><span class="id"> _</span><span class="id"> _</span><span class="id"> _</span>)).<br>
 <span class="id">Unshelve</span>. <span class="id">all:</span><span class="id"> by</span><span class="id"> end_near</span>. Qed.</div></details>
 <br>
-<span class="vernacular">Definition</span><span class="id"> </span><span id="small_ent_sub" class="id"><span name="small_ent_sub" class="id anchor tooltip">small_ent_sub<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><hr><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/topology_theory/function_spaces.v#L1357" target="_blank">Source code</a></span></span></span><span class="id"> :=</span><span class="id"> @</span><span class="id link"><a href="mathcomp.classical.filter.html#small_set_sub">small_set_sub</a></span><span class="id"> _</span>&nbsp;(<span class="id">@</span><span class="id link"><a href="mathcomp.analysis.topology_theory.uniform_structure.html#entourage">entourage</a></span><span class="id"> _</span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.topology_theory.function_spaces.html#ArzelaAscoli.Y">Y</a></span>).<br>
+<span class="vernacular">Definition</span><span class="id"> </span><span id="small_ent_sub" class="id"><span name="small_ent_sub" class="id anchor tooltip">small_ent_sub<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>open_nbhs :
+forall [d : filter_display] {T : topologicalType d}, T -&gt; set (set T)
+
+open_nbhs is not universe polymorphic
+Arguments open_nbhs [d]%_fdisp_scope {T} p _
+open_nbhs is transparent
+Expands to: Constant
+            mathcomp.analysis.topology_theory.topology_structure.open_nbhs
+Declared in
+library mathcomp.analysis.topology_theory.topology_structure, line 177, characters 11-20
+</p><hr><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/topology_theory/function_spaces.v#L1357" target="_blank">Source code</a></span></span></span><span class="id"> :=</span><span class="id"> @</span><span class="id link"><a href="mathcomp.classical.filter.html#small_set_sub">small_set_sub</a></span><span class="id"> _</span>&nbsp;(<span class="id">@</span><span class="id link"><a href="mathcomp.analysis.topology_theory.uniform_structure.html#entourage">entourage</a></span><span class="id"> _</span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.topology_theory.function_spaces.html#ArzelaAscoli.Y">Y</a></span>).<br>
 <br>
 <span class="vernacular">Lemma</span><span class="id"> </span><span id="pointwise_compact_cvg" class="id"><span name="pointwise_compact_cvg" class="id anchor tooltip">pointwise_compact_cvg<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/topology_theory/function_spaces.v#L1359" target="_blank">Source code</a></span></span></span>&nbsp;(<span id="F:628" class="id"><span name="F:628" class="id anchor tooltip">F<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/topology_theory/function_spaces.v#L1359" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.classical_sets.html#set_system">set_system</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.topology_theory.function_spaces.html#bfbbfd3ddf74c4844a7bf5f539bbd9a3">{ptws</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.topology_theory.function_spaces.html#ArzelaAscoli.X">X</a></span><span class="id link"><a href="mathcomp.analysis.topology_theory.function_spaces.html#bfbbfd3ddf74c4844a7bf5f539bbd9a3"> -&gt;</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.topology_theory.function_spaces.html#ArzelaAscoli.Y">Y</a></span><span class="id link"><a href="mathcomp.analysis.topology_theory.function_spaces.html#bfbbfd3ddf74c4844a7bf5f539bbd9a3">}</a></span>)&nbsp;(<span id="f:629" class="id"><span name="f:629" class="id anchor tooltip">f<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/topology_theory/function_spaces.v#L1359" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.topology_theory.function_spaces.html#bfbbfd3ddf74c4844a7bf5f539bbd9a3">{ptws</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.topology_theory.function_spaces.html#ArzelaAscoli.X">X</a></span><span class="id link"><a href="mathcomp.analysis.topology_theory.function_spaces.html#bfbbfd3ddf74c4844a7bf5f539bbd9a3"> -&gt;</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.topology_theory.function_spaces.html#ArzelaAscoli.Y">Y</a></span><span class="id link"><a href="mathcomp.analysis.topology_theory.function_spaces.html#bfbbfd3ddf74c4844a7bf5f539bbd9a3">}</a></span>)<span class="id"> :</span><br>
 &nbsp;&nbsp;<span class="id link"><a href="mathcomp.classical.filter.html#ProperFilter">ProperFilter</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.topology_theory.function_spaces.html#F:628">F</a></span><span class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"> -&gt;</a></span><br>
@@ -1928,7 +1938,96 @@ Qed.</div></details>
 <span class="id"> by</span><span class="id"> move=&gt;</span><span class="id"> ?</span><span class="id"> ?;</span><span class="id"> exact:</span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.topology_theory.function_spaces.html#continuous_big">continuous_big</a></span>. Qed.</div></details>
 <br>
 <span class="vernacular">End big_continuous.</span></div><br>
-<span class="vernacular">Definition</span><span class="id"> </span><span id="eval" class="id"><span name="eval" class="id anchor tooltip">eval<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><hr><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/topology_theory/function_spaces.v#L1685" target="_blank">Source code</a></span></span></span><span class="id"> {</span><span id="d:738" class="id"><span name="d:738" class="id anchor tooltip">d<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/topology_theory/function_spaces.v#L1685" target="_blank">Source code</a></span></span></span><span class="id">}</span><span class="id"> {</span><span id="X:739" class="id"><span name="X:739" class="id anchor tooltip">X<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/topology_theory/function_spaces.v#L1685" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.topology_theory.topology_structure.html#Topological.Exports.topologicalType">topologicalType</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.topology_theory.function_spaces.html#d:738">d</a></span><span class="id">}</span><span class="id"> {</span><span id="d':740" class="id"><span name="d':740" class="id anchor tooltip">d'<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/topology_theory/function_spaces.v#L1685" target="_blank">Source code</a></span></span></span><span class="id">}</span><span class="id"> {</span><span id="Y:741" class="id"><span name="Y:741" class="id anchor tooltip">Y<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/topology_theory/function_spaces.v#L1685" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.topology_theory.topology_structure.html#Topological.Exports.topologicalType">topologicalType</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.topology_theory.function_spaces.html#d':740">d'</a></span><span class="id">}</span><span class="id"> :</span><br>
+<span class="vernacular">Definition</span><span class="id"> </span><span id="eval" class="id"><span name="eval" class="id anchor tooltip">eval<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>nbhs_filter_on :
+forall [d : filter_display] {T : topologicalType d}, T -&gt; filter_on T
+
+nbhs_filter_on is not universe polymorphic
+Arguments nbhs_filter_on [d]%_fdisp_scope {T} x
+nbhs_filter_on is transparent
+Expands to: Constant
+            mathcomp.analysis.topology_theory.topology_structure.nbhs_filter_on
+Declared in
+library mathcomp.analysis.topology_theory.topology_structure, line 186, characters 10-24
+interior :
+forall [d : filter_display] {T : topologicalType d}, set T -&gt; T -&gt; Prop
+
+interior is not universe polymorphic
+Arguments interior [d]%_fdisp_scope {T} A%_classical_set_scope x
+interior is transparent
+Expands to: Constant
+            mathcomp.analysis.topology_theory.topology_structure.interior
+Declared in
+library mathcomp.analysis.topology_theory.topology_structure, line 197, characters 11-19
+locally_of :
+forall {d : filter_display} {T : topologicalType d} 
+  [A : set T] [P : set_system T -&gt; Prop],
+phantom Prop (P (globally A)) -&gt; Prop
+
+locally_of is not universe polymorphic
+Arguments locally_of {d}%_fdisp_scope {T} [A]%_classical_set_scope
+  [P]%_function_scope _
+locally_of is transparent
+Expands to: Constant
+            mathcomp.analysis.topology_theory.topology_structure.locally_of
+Declared in
+library mathcomp.analysis.topology_theory.topology_structure, line 460, characters 11-21
+Builders_12.open_of_nbhs :
+forall [d : filter_display] [T : Type],
+hasChoice.axioms_ T -&gt;
+Equality.mixin_of T -&gt; isFiltered.axioms_ d T T -&gt; set (set T)
+
+Builders_12.open_of_nbhs is not universe polymorphic
+Arguments Builders_12.open_of_nbhs [d]%_fdisp_scope 
+  [T]%_type_scope local_mixin_choice_hasChoice local_mixin_eqtype_hasDecEq
+  local_mixin_filter_isFiltered _
+Builders_12.open_of_nbhs is transparent
+Expands to: Constant
+            mathcomp.analysis.topology_theory.topology_structure.Builders_12.open_of_nbhs
+Declared in
+library mathcomp.analysis.topology_theory.topology_structure, line 516, characters 11-23
+nbhs_of_open : forall [T : Type], set_system T -&gt; T -&gt; set T -&gt; Prop
+
+nbhs_of_open is not universe polymorphic
+Arguments nbhs_of_open [T]%_type_scope op p A%_classical_set_scope
+nbhs_of_open is transparent
+Expands to: Constant
+            mathcomp.analysis.topology_theory.topology_structure.nbhs_of_open
+Declared in
+library mathcomp.analysis.topology_theory.topology_structure, line 538, characters 11-23
+openU_from : forall [T I : Type], set I -&gt; (I -&gt; set T) -&gt; set (set T)
+
+openU_from is not universe polymorphic
+Arguments openU_from [T I]%_type_scope D%_classical_set_scope
+  b%_function_scope _
+openU_from is transparent
+Expands to: Constant
+            mathcomp.analysis.topology_theory.topology_structure.openU_from
+Declared in
+library mathcomp.analysis.topology_theory.topology_structure, line 586, characters 11-21
+dnbhs :
+forall {d : filter_display} {T : topologicalType d}, T -&gt; set_system T
+
+dnbhs is not universe polymorphic
+Arguments dnbhs {d}%_fdisp_scope {T} x _
+dnbhs is transparent
+Expands to: Constant
+            mathcomp.analysis.topology_theory.topology_structure.dnbhs
+Declared in
+library mathcomp.analysis.topology_theory.topology_structure, line 690, characters 11-16
+dnbhs_filter_on :
+forall {d : filter_display} [T : topologicalType d], T -&gt; filter_on T
+
+dnbhs_filter_on is not universe polymorphic
+Arguments dnbhs_filter_on {d}%_fdisp_scope [T] x
+dnbhs_filter_on is transparent
+Expands to: Constant
+            mathcomp.analysis.topology_theory.topology_structure.dnbhs_filter_on
+Declared in
+library mathcomp.analysis.topology_theory.topology_structure, line 717, characters 10-25
+Abbreviation closure e a := (closure_mem e (mem a))
+Expands to: Abbreviation mathcomp.boot.fingraph.closure
+Declared in library mathcomp.boot.fingraph, line 230, characters 0-48
+</p><hr><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/topology_theory/function_spaces.v#L1685" target="_blank">Source code</a></span></span></span><span class="id"> {</span><span id="d:738" class="id"><span name="d:738" class="id anchor tooltip">d<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/topology_theory/function_spaces.v#L1685" target="_blank">Source code</a></span></span></span><span class="id">}</span><span class="id"> {</span><span id="X:739" class="id"><span name="X:739" class="id anchor tooltip">X<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/topology_theory/function_spaces.v#L1685" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.topology_theory.topology_structure.html#Topological.Exports.topologicalType">topologicalType</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.topology_theory.function_spaces.html#d:738">d</a></span><span class="id">}</span><span class="id"> {</span><span id="d':740" class="id"><span name="d':740" class="id anchor tooltip">d'<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/topology_theory/function_spaces.v#L1685" target="_blank">Source code</a></span></span></span><span class="id">}</span><span class="id"> {</span><span id="Y:741" class="id"><span name="Y:741" class="id anchor tooltip">Y<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/topology_theory/function_spaces.v#L1685" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.topology_theory.topology_structure.html#Topological.Exports.topologicalType">topologicalType</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.topology_theory.function_spaces.html#d':740">d'</a></span><span class="id">}</span><span class="id"> :</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;<span class="id link"><a href="mathcomp.analysis.topology_theory.topology_structure.html#Continuous.Exports.continuousType">continuousType</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.topology_theory.function_spaces.html#X:739">X</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.topology_theory.function_spaces.html#Y:741">Y</a></span><span class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Datatypes.html#11c698c8685bb8ab1cf725545c085ac4"> *</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.topology_theory.function_spaces.html#X:739">X</a></span><span class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"> -&gt;</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.topology_theory.function_spaces.html#Y:741">Y</a></span><span class="id"> :=</span><br>
 &nbsp;&nbsp;<span class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Datatypes.html#uncurry">uncurry</a></span>&nbsp;(<span class="id link"><a href="https://rocq-prover.org/corelib/Corelib.ssr.ssrfun.html#id">id</a></span><span class="id"> :</span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.topology_theory.topology_structure.html#Continuous.Exports.continuousType">continuousType</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.topology_theory.function_spaces.html#X:739">X</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.topology_theory.function_spaces.html#Y:741">Y</a></span><span class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"> -&gt;</a></span>&nbsp;(<span class="id link"><a href="mathcomp.analysis.topology_theory.function_spaces.html#X:739">X</a></span><span class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"> -&gt;</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.topology_theory.function_spaces.html#Y:741">Y</a></span>)).<br>
 <br>

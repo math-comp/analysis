@@ -5,7 +5,7 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <title>Module mathcomp.analysis.lebesgue_integral_theory.lebesgue_integral_differentiation</title>
-<meta name="description" content="Documentation of Coq module Mathcomp Analysis e748c2d 2026.12.09-03:48">
+<meta name="description" content="Documentation of Coq module Mathcomp Analysis e748c2d 2026.12.10-08:00">
 <link  rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css">
 <script src="https://cdn.jsdelivr.net/npm/markdown-it/dist/markdown-it.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/markdown-it-deflist/dist/markdown-it-deflist.min.js"></script>
@@ -962,21 +962,7 @@ Qed.</div></details>
 <span class="id">Unshelve</span>. <span class="id">all:</span><span class="id"> by</span><span class="id"> end_near</span>. Qed.</div></details>
 <br>
 <span class="vernacular">End lim_sup_davg.</span></div><br>
-<span class="vernacular">Definition</span><span class="id"> </span><span id="lebesgue_pt" class="id"><span name="lebesgue_pt" class="id anchor tooltip">lebesgue_pt<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>charge_of_density :
-forall [d : measure_display] [T : measurableType d] 
-  {R : realType} [mu : {measure set T -&gt; \bar R}%R] 
-  [f : T -&gt; \bar R],
-mu.-integrable [set: T] f -&gt; set T -&gt; GRing.BaseAddMagma.sort \bar R
-
-charge_of_density is not universe polymorphic
-Arguments charge_of_density [d]%_measure_display_scope 
-  [T] {R} [mu] [f]%_function_scope intf A%_classical_set_scope
-charge_of_density is transparent
-Expands to: Constant
-            mathcomp.analysis.lebesgue_integral_theory.radon_nikodym.charge_of_density
-Declared in
-library mathcomp.analysis.lebesgue_integral_theory.radon_nikodym, line 51, characters 11-28
-</p><hr>Used by
+<span class="vernacular">Definition</span><span class="id"> </span><span id="lebesgue_pt" class="id"><span name="lebesgue_pt" class="id anchor tooltip">lebesgue_pt<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><hr>Used by
 <ul><li>mathcomp.analysis.ftc</li></ul><hr><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/lebesgue_integral_theory/lebesgue_integral_differentiation.v#L847" target="_blank">Source code</a></span></span></span><span class="id"> {</span><span id="R:215" class="id"><span name="R:215" class="id anchor tooltip">R<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/lebesgue_integral_theory/lebesgue_integral_differentiation.v#L847" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span class="id link"><a href="mathcomp.reals.reals.html#Real.Exports.realType">realType</a></span><span class="id">}</span>&nbsp;(<span id="f:216" class="id"><span name="f:216" class="id anchor tooltip">f<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/lebesgue_integral_theory/lebesgue_integral_differentiation.v#L847" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.lebesgue_integral_theory.lebesgue_integral_differentiation.html#R:215">R</a></span><span class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"> -&gt;</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.lebesgue_integral_theory.lebesgue_integral_differentiation.html#R:215">R</a></span>)&nbsp;(<span id="x:217" class="id"><span name="x:217" class="id anchor tooltip">x<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/lebesgue_integral_theory/lebesgue_integral_differentiation.v#L847" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.lebesgue_integral_theory.lebesgue_integral_differentiation.html#R:215">R</a></span>)<span class="id"> :=</span><br>
 &nbsp;&nbsp;<span class="id link"><a href="mathcomp.analysis.lebesgue_integral_theory.lebesgue_integral_differentiation.html#davg">davg</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.lebesgue_integral_theory.lebesgue_integral_differentiation.html#f:216">f</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.lebesgue_integral_theory.lebesgue_integral_differentiation.html#x:217">x</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.lebesgue_integral_theory.lebesgue_integral_differentiation.html#r:218">r</a></span><span class="id link"><a href="mathcomp.classical.filter.html#9ae20bc67dba0e37ea0806b2f353bb2f"> @[</a></span><span id="r:218" class="id"><span name="r:218" class="id anchor tooltip">r<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/lebesgue_integral_theory/lebesgue_integral_differentiation.v#L848" target="_blank">Source code</a></span></span></span><span class="id link"><a href="mathcomp.classical.filter.html#9ae20bc67dba0e37ea0806b2f353bb2f"> --&gt;</a></span>&nbsp;(<span class="id">0%R:</span><span class="id link"><a href="mathcomp.analysis.lebesgue_integral_theory.lebesgue_integral_differentiation.html#R:215">R</a></span>)<span class="id link"><a href="mathcomp.analysis.topology_theory.num_topology.html#02fa8d8231c69eb0b6a7453874088890">^'+</a></span><span class="id link"><a href="mathcomp.classical.filter.html#9ae20bc67dba0e37ea0806b2f353bb2f">]</a></span><span class="id link"><a href="mathcomp.classical.filter.html#::classical_set_scope:x_'--&gt;'_x"> --&gt;</a></span><span class="id"> </span><span class="id">0%E</span>.<br>
 <br>
@@ -1339,44 +1325,20 @@ Qed.</div></details>
 <span class="vernacular">Implicit</span><span class="id"> Types</span>&nbsp;(<span class="id">x</span><span class="id"> :</span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.lebesgue_integral_theory.lebesgue_integral_differentiation.html#nicely_shrinking.R">R</a></span>)&nbsp;(<span class="id">E</span><span class="id"> :</span>&nbsp;(<span class="id link"><a href="mathcomp.classical.classical_sets.html#set">set</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.lebesgue_integral_theory.lebesgue_integral_differentiation.html#nicely_shrinking.R">R</a></span>)<span class="id link"><a href="mathcomp.analysis.sequences.html#0bbe80633d78a4f277dbfba268ab7c04">^nat</a></span>).<br>
 <span class="vernacular">Local</span><span class="vernacular"> Notation</span><span class="id"> </span><span id="mu" class="id"><span name="mu" class="id anchor tooltip">mu<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/lebesgue_integral_theory/lebesgue_integral_differentiation.v#L1191" target="_blank">Source code</a></span></span></span><span class="id"> :=</span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.real_measure.lebesgue_measure.html#lebesgue_measure">lebesgue_measure</a></span>.<br>
 <br>
-<span class="vernacular">Definition</span><span class="id"> </span><span id="nicely_shrinking" class="id"><span name="nicely_shrinking" class="id anchor tooltip">nicely_shrinking<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>approxRN.int_approxRN :
-forall [d : measure_display] [T : measurableType d] [R : realType],
-{measure set T -&gt; \bar R}%R -&gt;
-{measure set T -&gt; \bar R}%R -&gt; set (GRing.BaseAddMagma.sort \bar R)
+<span class="vernacular">Definition</span><span class="id"> </span><span id="nicely_shrinking" class="id"><span name="nicely_shrinking" class="id anchor tooltip">nicely_shrinking<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>charge_of_density :
+forall [d : measure_display] [T : measurableType d] 
+  {R : realType} [mu : {measure set T -&gt; \bar R}%R] 
+  [f : T -&gt; \bar R],
+mu.-integrable [set: T] f -&gt; set T -&gt; GRing.BaseAddMagma.sort \bar R
 
-approxRN.int_approxRN is not universe polymorphic
-Arguments approxRN.int_approxRN [d]%_measure_display_scope [T R] mu nu _
-approxRN.int_approxRN is transparent
+charge_of_density is not universe polymorphic
+Arguments charge_of_density [d]%_measure_display_scope 
+  [T] {R} [mu] [f]%_function_scope intf A%_classical_set_scope
+charge_of_density is transparent
 Expands to: Constant
-            mathcomp.analysis.lebesgue_integral_theory.radon_nikodym.approxRN.int_approxRN
+            mathcomp.analysis.lebesgue_integral_theory.radon_nikodym.charge_of_density
 Declared in
-library mathcomp.analysis.lebesgue_integral_theory.radon_nikodym, line 178, characters 11-23
-approxRN.sup_int_approxRN :
-forall [d : measure_display] [T : measurableType d] [R : realType],
-{measure set T -&gt; \bar R}%R -&gt;
-{measure set T -&gt; \bar R}%R -&gt;
-constructive_ereal_extended__canonical__Order_POrder
-
-approxRN.sup_int_approxRN is not universe polymorphic
-Arguments approxRN.sup_int_approxRN [d]%_measure_display_scope [T R] mu nu
-approxRN.sup_int_approxRN is transparent
-Expands to: Constant
-            mathcomp.analysis.lebesgue_integral_theory.radon_nikodym.approxRN.sup_int_approxRN
-Declared in
-library mathcomp.analysis.lebesgue_integral_theory.radon_nikodym, line 180, characters 11-27
-approxRN_seq.approxRN_seq :
-forall {d : measure_display} {T : measurableType d} {R : realType},
-{measure set T -&gt; \bar R}%R -&gt;
-{finite_measure set T -&gt; \bar R}%R -&gt; (T -&gt; \bar R) ^nat
-
-approxRN_seq.approxRN_seq is not universe polymorphic
-Arguments approxRN_seq.approxRN_seq {d}%_measure_display_scope 
-  {T R} mu nu _ _
-approxRN_seq.approxRN_seq is transparent
-Expands to: Constant
-            mathcomp.analysis.lebesgue_integral_theory.radon_nikodym.approxRN_seq.approxRN_seq
-Declared in
-library mathcomp.analysis.lebesgue_integral_theory.radon_nikodym, line 235, characters 11-23
+library mathcomp.analysis.lebesgue_integral_theory.radon_nikodym, line 51, characters 11-28
 </p><hr>Used by
 <ul><li>mathcomp.analysis.ftc</li></ul><hr><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/lebesgue_integral_theory/lebesgue_integral_differentiation.v#L1193" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="x:333" class="id"><span name="x:333" class="id anchor tooltip">x<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/lebesgue_integral_theory/lebesgue_integral_differentiation.v#L1193" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="E:334" class="id"><span name="E:334" class="id anchor tooltip">E<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/lebesgue_integral_theory/lebesgue_integral_differentiation.v#L1193" target="_blank">Source code</a></span></span></span><span class="id"> :=</span><br>
 &nbsp;&nbsp;(<span class="gallina-kwd">forall</span><span class="id"> </span><span id="n:335" class="id"><span name="n:335" class="id anchor tooltip">n<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/lebesgue_integral_theory/lebesgue_integral_differentiation.v#L1194" target="_blank">Source code</a></span></span></span><span class="id">,</span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.measure_theory.measurable_structure.html#measurable">measurable</a></span>&nbsp;(<span class="id link"><a href="mathcomp.analysis.lebesgue_integral_theory.lebesgue_integral_differentiation.html#E:334">E</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.lebesgue_integral_theory.lebesgue_integral_differentiation.html#n:335">n</a></span>))<span class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Logic.html#ba2b0e492d2b4675a0acf3ea92aabadd"> /\</a></span><br>

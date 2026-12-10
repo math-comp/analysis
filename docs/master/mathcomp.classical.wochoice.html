@@ -5,7 +5,7 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <title>Module mathcomp.classical.wochoice</title>
-<meta name="description" content="Documentation of Coq module Mathcomp Analysis e748c2d 2026.12.09-03:48">
+<meta name="description" content="Documentation of Coq module Mathcomp Analysis e748c2d 2026.12.10-08:00">
 <link  rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css">
 <script src="https://cdn.jsdelivr.net/npm/markdown-it/dist/markdown-it.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/markdown-it-deflist/dist/markdown-it-deflist.min.js"></script>
@@ -152,7 +152,15 @@ Declared in library mathcomp.analysis.kernel, line 1696, characters 11-25
 <br>
 <span class="vernacular">Definition</span><span class="id"> </span><span id="chain" class="id"><span name="chain" class="id anchor tooltip">chain<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><hr><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/classical/wochoice.v#L92" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="C:39" class="id"><span name="C:39" class="id anchor tooltip">C<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/classical/wochoice.v#L92" target="_blank">Source code</a></span></span></span><span class="id"> :=</span><span class="id"> </span><span class="id link"><a href="https://rocq-prover.org/corelib/Corelib.ssr.ssrbool.html#b4f176550f5b849a7fbba2ee164934d3">{in</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#C:39">C</a></span><span class="id link"><a href="https://rocq-prover.org/corelib/Corelib.ssr.ssrbool.html#b4f176550f5b849a7fbba2ee164934d3"> &amp;,</a></span><span class="id"> </span><span class="id link"><a href="https://rocq-prover.org/corelib/Corelib.ssr.ssrbool.html#total">total</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#RelDefs.R">R</a></span><span class="id link"><a href="https://rocq-prover.org/corelib/Corelib.ssr.ssrbool.html#b4f176550f5b849a7fbba2ee164934d3">}</a></span>.<br>
 <br>
-<span class="vernacular">Definition</span><span class="id"> </span><span id="wo_chain" class="id"><span name="wo_chain" class="id anchor tooltip">wo_chain<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><hr>Used by
+<span class="vernacular">Definition</span><span class="id"> </span><span id="wo_chain" class="id"><span name="wo_chain" class="id anchor tooltip">wo_chain<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>itv_partition :
+forall {d : Order.disp_t} {T : porderType d}, T -&gt; T -&gt; seq T -&gt; Prop
+
+itv_partition is not universe polymorphic
+Arguments itv_partition {d T} a b s%_seq_scope
+itv_partition is transparent
+Expands to: Constant mathcomp.analysis.numfun.itv_partition
+Declared in library mathcomp.analysis.numfun, line 78, characters 11-24
+</p><hr>Used by
 <ul><li>mathcomp.classical.classical_sets</li></ul><hr><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/classical/wochoice.v#L94" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="C:40" class="id"><span name="C:40" class="id anchor tooltip">C<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/classical/wochoice.v#L94" target="_blank">Source code</a></span></span></span><span class="id"> :=</span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#fe8092b4ca6d9c5e269c207de1270eed">{in</a></span><span class="id link"><a href="mathcomp.classical.wochoice.html#fe8092b4ca6d9c5e269c207de1270eed"> &lt;=</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#C:40">C</a></span><span class="id link"><a href="mathcomp.classical.wochoice.html#fe8092b4ca6d9c5e269c207de1270eed">,</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.wochoice.html#well_order">well_order</a></span><span class="id link"><a href="mathcomp.classical.wochoice.html#fe8092b4ca6d9c5e269c207de1270eed">}</a></span>.<br>
 <br>
 <span class="vernacular">Lemma</span><span class="id"> </span><span id="antisymmetric_wo_chain" class="id"><span name="antisymmetric_wo_chain" class="id anchor tooltip">antisymmetric_wo_chain<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/classical/wochoice.v#L96" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="C:41" class="id"><span name="C:41" class="id anchor tooltip">C<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/classical/wochoice.v#L96" target="_blank">Source code</a></span></span></span><span class="id"> :</span><br>

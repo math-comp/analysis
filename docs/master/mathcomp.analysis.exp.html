@@ -5,7 +5,7 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <title>Module mathcomp.analysis.exp</title>
-<meta name="description" content="Documentation of Coq module Mathcomp Analysis e748c2d 2026.12.09-03:48">
+<meta name="description" content="Documentation of Coq module Mathcomp Analysis e748c2d 2026.12.10-08:00">
 <link  rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css">
 <script src="https://cdn.jsdelivr.net/npm/markdown-it/dist/markdown-it.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/markdown-it-deflist/dist/markdown-it-deflist.min.js"></script>
@@ -104,18 +104,19 @@ temporary: it should be subsumed by a proper theory of power series.
 <span class="vernacular">Section PseriesDiff.</span><br>
 <span class="vernacular">Context</span><span class="id"> {</span><span id="PseriesDiff.R" class="id"><span name="PseriesDiff.R" class="id anchor tooltip">R<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/exp.v#L65" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span class="id link"><a href="mathcomp.reals.reals.html#Real.Exports.realType">realType</a></span><span class="id">}</span>.<br>
 <br>
-<span class="vernacular">Definition</span><span class="id"> </span><span id="pseries" class="id"><span name="pseries" class="id anchor tooltip">pseries<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>wedge :
+<span class="vernacular">Definition</span><span class="id"> </span><span id="pseries" class="id"><span name="pseries" class="id anchor tooltip">pseries<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>wedge_lift :
 forall {I : choiceType} {d : I -&gt; filter_display}
-  [X : forall i : I, topologicalType (d i)],
-(forall i : I, X i) -&gt; Type
+  [X : forall i : I, topologicalType (d i)] (p0 : forall i : I, X i) 
+  [i : I],
+X i -&gt; wedge (X:=X) p0
 
-wedge is not universe polymorphic
-Arguments wedge {I} {d}%_function_scope [X]%_function_scope
-  p0%_function_scope
-wedge is opaque but may be made transparent
-Expands to: Constant mathcomp.analysis.homotopy_theory.wedge_sigT.wedge
+wedge_lift is not universe polymorphic
+Arguments wedge_lift {I} {d}%_function_scope [X]%_function_scope
+  p0%_function_scope [i] _
+wedge_lift is transparent
+Expands to: Constant mathcomp.analysis.homotopy_theory.wedge_sigT.wedge_lift
 Declared in
-library mathcomp.analysis.homotopy_theory.wedge_sigT, line 85, characters 11-16
+library mathcomp.analysis.homotopy_theory.wedge_sigT, line 86, characters 11-21
 </p><hr>Used by
 <ul><li>mathcomp.analysis.probability_theory.poisson_distribution</li><li>mathcomp.analysis.elementary_functions.trigonometry_functions</li></ul><hr><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/exp.v#L67" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="f:2" class="id"><span name="f:2" class="id anchor tooltip">f<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/exp.v#L67" target="_blank">Source code</a></span></span></span>&nbsp;(<span id="x:3" class="id"><span name="x:3" class="id anchor tooltip">x<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/exp.v#L67" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.exp.html#PseriesDiff.R">R</a></span>)<span class="id"> :=</span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.sequences.html#bc57632c901d6913382d86a67ab7e110">[series</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.exp.html#f:2">f</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.exp.html#i:4">i</a></span><span class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.algebra.algebraic_hierarchy.rings_modules_and_algebras.html#2d0cfb150261028f4ebd2ba355623dcc"> *</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.exp.html#x:3">x</a></span><span class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.algebra.algebraic_hierarchy.rings_modules_and_algebras.html#663140372ac3b275aae871b74b140513"> ^+</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.exp.html#i:4">i</a></span><span class="id link"><a href="mathcomp.analysis.sequences.html#bc57632c901d6913382d86a67ab7e110">]_</a></span><span id="i:4" class="id"><span name="i:4" class="id anchor tooltip">i<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/exp.v#L67" target="_blank">Source code</a></span></span></span>.<br>
 <br>
@@ -153,19 +154,19 @@ Qed.</div></details>
 <span class="id">by</span><span class="id"> apply:</span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.exp.html#is_cvg_pseries_inside_norm">is_cvg_pseries_inside_norm</a></span><span class="id"> Cx</span><span class="id"> _;</span><span class="id"> rewrite</span><span class="id"> </span><span class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.algebra.numeric_hierarchy.numdomain.html#Num.Theory.normr_id">normr_id</a></span>.<br>
 Qed.</div></details>
 <br>
-<span class="vernacular">Definition</span><span class="id"> </span><span id="pseries_diffs" class="id"><span name="pseries_diffs" class="id anchor tooltip">pseries_diffs<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>wedge_lift :
+<span class="vernacular">Definition</span><span class="id"> </span><span id="pseries_diffs" class="id"><span name="pseries_diffs" class="id anchor tooltip">pseries_diffs<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>wedge_fun :
 forall {I : choiceType} {d : I -&gt; filter_display}
-  [X : forall i : I, topologicalType (d i)] (p0 : forall i : I, X i) 
-  [i : I],
-X i -&gt; wedge (X:=X) p0
+  [X : forall i : I, topologicalType (d i)] [p0 : forall i : I, X i]
+  {Z : Type},
+(forall i : I, X i -&gt; Z) -&gt; wedge (X:=X) p0 -&gt; Z
 
-wedge_lift is not universe polymorphic
-Arguments wedge_lift {I} {d}%_function_scope [X]%_function_scope
-  p0%_function_scope [i] _
-wedge_lift is transparent
-Expands to: Constant mathcomp.analysis.homotopy_theory.wedge_sigT.wedge_lift
+wedge_fun is not universe polymorphic
+Arguments wedge_fun {I} {d}%_function_scope [X p0]%_function_scope
+  {Z}%_type_scope f%_function_scope _
+wedge_fun is transparent
+Expands to: Constant mathcomp.analysis.homotopy_theory.wedge_sigT.wedge_fun
 Declared in
-library mathcomp.analysis.homotopy_theory.wedge_sigT, line 86, characters 11-21
+library mathcomp.analysis.homotopy_theory.wedge_sigT, line 206, characters 11-20
 </p><hr>Used by
 <ul><li>mathcomp.analysis.elementary_functions.trigonometry_functions</li></ul><hr><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/exp.v#L99" target="_blank">Source code</a></span></span></span>&nbsp;(<span id="f:17" class="id"><span name="f:17" class="id anchor tooltip">f<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/exp.v#L99" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Datatypes.html#nat">nat</a></span><span class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"> -&gt;</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.exp.html#PseriesDiff.R">R</a></span>)<span class="id"> </span><span id="i:18" class="id"><span name="i:18" class="id anchor tooltip">i<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/exp.v#L99" target="_blank">Source code</a></span></span></span><span class="id"> :=</span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.exp.html#i:18">i</a></span>.<span class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.boot.ssrnat.html#bda89d73ec4a8f23ae92b565ffb5aaa6">+1</a></span><span class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.algebra.algebraic_hierarchy.rings_modules_and_algebras.html#6411ed08724033ae48d2865f0380d533">%:R</a></span><span class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.algebra.algebraic_hierarchy.rings_modules_and_algebras.html#2d0cfb150261028f4ebd2ba355623dcc"> *</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.exp.html#f:17">f</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.exp.html#i:18">i</a></span>.<span class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.boot.ssrnat.html#bda89d73ec4a8f23ae92b565ffb5aaa6">+1</a></span>.<br>
 <br>
@@ -769,21 +770,7 @@ Qed.</div></details>
 Qed.</div></details>
 <span class="vernacular">Local</span><span class="vernacular"> Close</span><span class="vernacular"> Scope</span><span class="id"> convex_scope</span>.<br>
 <br>
-<span class="vernacular">Definition</span><span class="id"> </span><span id="expR_itv_boundl" class="id"><span name="expR_itv_boundl" class="id anchor tooltip">expR_itv_boundl<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>wedge_prod :
-forall {I : choiceType} {d : I -&gt; filter_display}
-  [X : forall i : I, topologicalType (d i)] [p0 : forall i : I, X i],
-wedge (X:=X) p0 -&gt; prod_topology (fun i : I =&gt; X i)
-
-wedge_prod is not universe polymorphic
-Arguments wedge_prod {I} {d}%_function_scope [X p0]%_function_scope _ i
-wedge_prod is transparent
-Expands to: Constant mathcomp.analysis.homotopy_theory.wedge_sigT.wedge_prod
-Declared in
-library mathcomp.analysis.homotopy_theory.wedge_sigT, line 238, characters 11-21
-</p><hr><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/exp.v#L585" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="b:188" class="id"><span name="b:188" class="id anchor tooltip">b<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/exp.v#L585" target="_blank">Source code</a></span></span></span><span class="id"> :=</span><br>
-&nbsp;&nbsp;<span class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.order.preorder.html#Order.max">Order</a></span>.<span class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.order.preorder.html#Order.max">max</a></span>&nbsp;(<span class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.order.interval.html#BRight">BRight</a></span><span class="id"> 0%Z</span>)&nbsp;(<span class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.algebra.interval_inference.html#IntItv.add_boundl">IntItv</a></span>.<span class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.algebra.interval_inference.html#IntItv.add_boundl">add_boundl</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.exp.html#b:188">b</a></span>&nbsp;(<span class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.order.interval.html#BLeft">BLeft</a></span><span class="id"> 1</span>)).<br>
-<br>
-<span class="vernacular">Definition</span><span class="id"> </span><span id="expR_itv_boundr" class="id"><span name="expR_itv_boundr" class="id anchor tooltip">expR_itv_boundr<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>pwedge :
+<span class="vernacular">Definition</span><span class="id"> </span><span id="expR_itv_boundl" class="id"><span name="expR_itv_boundl" class="id anchor tooltip">expR_itv_boundl<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>pwedge :
 forall {I : pointedType} {d : I -&gt; filter_display},
 (forall i : I, ptopologicalType (d i)) -&gt; Type
 
@@ -793,14 +780,10 @@ pwedge is transparent
 Expands to: Constant mathcomp.analysis.homotopy_theory.wedge_sigT.pwedge
 Declared in
 library mathcomp.analysis.homotopy_theory.wedge_sigT, line 383, characters 11-17
-</p><hr><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/exp.v#L588" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="b:189" class="id"><span name="b:189" class="id anchor tooltip">b<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/exp.v#L588" target="_blank">Source code</a></span></span></span><span class="id"> :=</span><br>
-&nbsp;&nbsp;<span class="gallina-kwd">match</span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.exp.html#b:189">b</a></span><span class="gallina-kwd"> with</span><br>
-&nbsp;&nbsp;<span class="id">|</span><span class="id"> </span><span class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.order.interval.html#BSide">BSide</a></span><span class="id"> _</span>&nbsp;(<span class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.algebra.ssrint.html#Negz">Negz</a></span><span class="id"> _</span>)<span class="id"> =&gt;</span><span class="id"> </span><span class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.order.interval.html#BLeft">BLeft</a></span><span class="id"> 1%Z</span><br>
-&nbsp;&nbsp;<span class="id">|</span><span class="id"> </span><span class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.order.interval.html#BSide">BSide</a></span><span class="id"> b</span><span class="id"> 0%Z</span><span class="id"> =&gt;</span><span class="id"> </span><span class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.order.interval.html#BSide">BSide</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.exp.html#b:189">b</a></span><span class="id"> 1%Z</span><br>
-&nbsp;&nbsp;<span class="id">|</span><span class="id"> _</span><span class="id"> =&gt;</span><span class="id"> </span><span class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.order.interval.html#eb71d3676c6a8a76db4e9bd0a59bada9">+oo</a></span><span class="id">%O</span><br>
-&nbsp;&nbsp;<span class="gallina-kwd">end</span>.<br>
+</p><hr><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/exp.v#L585" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="b:188" class="id"><span name="b:188" class="id anchor tooltip">b<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/exp.v#L585" target="_blank">Source code</a></span></span></span><span class="id"> :=</span><br>
+&nbsp;&nbsp;<span class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.order.preorder.html#Order.max">Order</a></span>.<span class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.order.preorder.html#Order.max">max</a></span>&nbsp;(<span class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.order.interval.html#BRight">BRight</a></span><span class="id"> 0%Z</span>)&nbsp;(<span class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.algebra.interval_inference.html#IntItv.add_boundl">IntItv</a></span>.<span class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.algebra.interval_inference.html#IntItv.add_boundl">add_boundl</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.exp.html#b:188">b</a></span>&nbsp;(<span class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.order.interval.html#BLeft">BLeft</a></span><span class="id"> 1</span>)).<br>
 <br>
-<span class="vernacular">Definition</span><span class="id"> </span><span id="expR_itv" class="id"><span name="expR_itv" class="id anchor tooltip">expR_itv<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>bpwedge_shared_pt :
+<span class="vernacular">Definition</span><span class="id"> </span><span id="expR_itv_boundr" class="id"><span name="expR_itv_boundr" class="id anchor tooltip">expR_itv_boundr<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>bpwedge_shared_pt :
 forall [d : filter_display] (X Y : bpTopologicalType d) (b : bool),
 if b then X else Y
 
@@ -811,7 +794,14 @@ Expands to: Constant
             mathcomp.analysis.homotopy_theory.wedge_sigT.bpwedge_shared_pt
 Declared in
 library mathcomp.analysis.homotopy_theory.wedge_sigT, line 396, characters 11-28
-</p><hr><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/exp.v#L595" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="i:191" class="id"><span name="i:191" class="id anchor tooltip">i<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/exp.v#L595" target="_blank">Source code</a></span></span></span><span class="id"> :=</span><br>
+</p><hr><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/exp.v#L588" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="b:189" class="id"><span name="b:189" class="id anchor tooltip">b<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/exp.v#L588" target="_blank">Source code</a></span></span></span><span class="id"> :=</span><br>
+&nbsp;&nbsp;<span class="gallina-kwd">match</span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.exp.html#b:189">b</a></span><span class="gallina-kwd"> with</span><br>
+&nbsp;&nbsp;<span class="id">|</span><span class="id"> </span><span class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.order.interval.html#BSide">BSide</a></span><span class="id"> _</span>&nbsp;(<span class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.algebra.ssrint.html#Negz">Negz</a></span><span class="id"> _</span>)<span class="id"> =&gt;</span><span class="id"> </span><span class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.order.interval.html#BLeft">BLeft</a></span><span class="id"> 1%Z</span><br>
+&nbsp;&nbsp;<span class="id">|</span><span class="id"> </span><span class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.order.interval.html#BSide">BSide</a></span><span class="id"> b</span><span class="id"> 0%Z</span><span class="id"> =&gt;</span><span class="id"> </span><span class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.order.interval.html#BSide">BSide</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.exp.html#b:189">b</a></span><span class="id"> 1%Z</span><br>
+&nbsp;&nbsp;<span class="id">|</span><span class="id"> _</span><span class="id"> =&gt;</span><span class="id"> </span><span class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.order.interval.html#eb71d3676c6a8a76db4e9bd0a59bada9">+oo</a></span><span class="id">%O</span><br>
+&nbsp;&nbsp;<span class="gallina-kwd">end</span>.<br>
+<br>
+<span class="vernacular">Definition</span><span class="id"> </span><span id="expR_itv" class="id"><span name="expR_itv" class="id anchor tooltip">expR_itv<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><hr><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/exp.v#L595" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="i:191" class="id"><span name="i:191" class="id anchor tooltip">i<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/exp.v#L595" target="_blank">Source code</a></span></span></span><span class="id"> :=</span><br>
 &nbsp;&nbsp;<span class="gallina-kwd">match</span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.exp.html#i:191">i</a></span><span class="gallina-kwd"> with</span><br>
 &nbsp;&nbsp;<span class="id">|</span><span class="id"> </span><span class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.algebra.interval_inference.html#Itv.Top">Itv</a></span>.<span class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.algebra.interval_inference.html#Itv.Top">Top</a></span><span class="id"> =&gt;</span><span class="id"> </span><span class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.algebra.interval_inference.html#Itv.Real">Itv</a></span>.<span class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.algebra.interval_inference.html#Itv.Real">Real</a></span><span class="id"> </span><span class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.order.interval.html#c5d1424554ae4f6d783beb7e2b68e8c1">`[</a></span><span class="id">0%Z</span><span class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.order.interval.html#c5d1424554ae4f6d783beb7e2b68e8c1">,</a></span><span class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.order.interval.html#c5d1424554ae4f6d783beb7e2b68e8c1"> +oo[</a></span><br>
 &nbsp;&nbsp;<span class="id">|</span><span class="id"> </span><span class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.algebra.interval_inference.html#Itv.Real">Itv</a></span>.<span class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.algebra.interval_inference.html#Itv.Real">Real</a></span>&nbsp;(<span class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.order.interval.html#Interval">Interval</a></span><span class="id"> l</span><span class="id"> u</span>)<span class="id"> =&gt;</span><br>

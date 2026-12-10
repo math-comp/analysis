@@ -5,7 +5,7 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <title>Module mathcomp.analysis.normedtype_theory.num_normedtype</title>
-<meta name="description" content="Documentation of Coq module Mathcomp Analysis e748c2d 2026.12.09-03:48">
+<meta name="description" content="Documentation of Coq module Mathcomp Analysis e748c2d 2026.12.10-08:00">
 <link  rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css">
 <script src="https://cdn.jsdelivr.net/npm/markdown-it/dist/markdown-it.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/markdown-it-deflist/dist/markdown-it-deflist.min.js"></script>
@@ -1172,6 +1172,24 @@ Expands to: Constant
             mathcomp.analysis.measure_theory.measurable_structure.trivIset_closed
 Declared in
 library mathcomp.analysis.measure_theory.measurable_structure, line 192, characters 11-26
+fin_trivIset_closed : forall {T : Type}, set_system T -&gt; Prop
+
+fin_trivIset_closed is not universe polymorphic
+Arguments fin_trivIset_closed {T}%_type_scope G
+fin_trivIset_closed is transparent
+Expands to: Constant
+            mathcomp.analysis.measure_theory.measurable_structure.fin_trivIset_closed
+Declared in
+library mathcomp.analysis.measure_theory.measurable_structure, line 196, characters 11-30
+setring : forall {T : Type}, set_system T -&gt; Prop
+
+setring is not universe polymorphic
+Arguments setring {T}%_type_scope G
+setring is transparent
+Expands to: Constant
+            mathcomp.analysis.measure_theory.measurable_structure.setring
+Declared in
+library mathcomp.analysis.measure_theory.measurable_structure, line 200, characters 11-18
 </p><hr>Used by
 <ul><li>mathcomp.analysis.real_measure.measurable_realfun</li><li>mathcomp.analysis.normedtype_theory.normed_module</li></ul><hr><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/normedtype_theory/num_normedtype.v#L812" target="_blank">Source code</a></span></span></span>&nbsp;(<span id="E:375" class="id"><span name="E:375" class="id anchor tooltip">E<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/normedtype_theory/num_normedtype.v#L812" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.classical_sets.html#set">set</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.normedtype_theory.num_normedtype.html#interval.R">R</a></span>)<span class="id"> :=</span><br>
 &nbsp;&nbsp;<span class="gallina-kwd">forall</span><span class="id"> </span><span id="x:376" class="id"><span name="x:376" class="id anchor tooltip">x<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/normedtype_theory/num_normedtype.v#L813" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="y:377" class="id"><span name="y:377" class="id anchor tooltip">y<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/normedtype_theory/num_normedtype.v#L813" target="_blank">Source code</a></span></span></span><span class="id">,</span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.normedtype_theory.num_normedtype.html#E:375">E</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.normedtype_theory.num_normedtype.html#x:376">x</a></span><span class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"> -&gt;</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.normedtype_theory.num_normedtype.html#E:375">E</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.normedtype_theory.num_normedtype.html#y:377">y</a></span><span class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"> -&gt;</a></span><span class="gallina-kwd"> </span><span class="gallina-kwd">forall</span><span class="id"> </span><span id="z:378" class="id"><span name="z:378" class="id anchor tooltip">z<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/normedtype_theory/num_normedtype.v#L813" target="_blank">Source code</a></span></span></span><span class="id">,</span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.normedtype_theory.num_normedtype.html#x:376">x</a></span><span class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.order.orderedzmod.html#5285549f1bd0c3f181a17cc59d549bc0"> &lt;=</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.normedtype_theory.num_normedtype.html#z:378">z</a></span><span class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.order.orderedzmod.html#5285549f1bd0c3f181a17cc59d549bc0"> &lt;=</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.normedtype_theory.num_normedtype.html#y:377">y</a></span><span class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"> -&gt;</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.normedtype_theory.num_normedtype.html#E:375">E</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.normedtype_theory.num_normedtype.html#z:378">z</a></span>.<br>
@@ -1215,15 +1233,15 @@ Qed.</div></details>
 <span class="vernacular">Section real_itvoo_basis.</span><br>
 <span class="vernacular">Context</span><span class="id"> {</span><span id="real_itvoo_basis.R" class="id"><span name="real_itvoo_basis.R" class="id anchor tooltip">R<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/normedtype_theory/num_normedtype.v#L844" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.algebra.numeric_hierarchy.numfield.html#Num.RealField.Exports.realFieldType">realFieldType</a></span><span class="id">}</span>.<br>
 <br>
-<span class="vernacular">Definition</span><span class="id"> </span><span id="itvoo_basis" class="id"><span name="itvoo_basis" class="id anchor tooltip">itvoo_basis<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>fin_trivIset_closed : forall {T : Type}, set_system T -&gt; Prop
+<span class="vernacular">Definition</span><span class="id"> </span><span id="itvoo_basis" class="id"><span name="itvoo_basis" class="id anchor tooltip">itvoo_basis<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>sigma_ring : forall {T : Type}, set_system T -&gt; Prop
 
-fin_trivIset_closed is not universe polymorphic
-Arguments fin_trivIset_closed {T}%_type_scope G
-fin_trivIset_closed is transparent
+sigma_ring is not universe polymorphic
+Arguments sigma_ring {T}%_type_scope G
+sigma_ring is transparent
 Expands to: Constant
-            mathcomp.analysis.measure_theory.measurable_structure.fin_trivIset_closed
+            mathcomp.analysis.measure_theory.measurable_structure.sigma_ring
 Declared in
-library mathcomp.analysis.measure_theory.measurable_structure, line 196, characters 11-30
+library mathcomp.analysis.measure_theory.measurable_structure, line 202, characters 11-21
 </p><hr><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/normedtype_theory/num_normedtype.v#L846" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.classical_sets.html#set_system">set_system</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.normedtype_theory.num_normedtype.html#real_itvoo_basis.R">R</a></span><span class="id"> :=</span><br>
 &nbsp;&nbsp;<span class="id link"><a href="mathcomp.classical.classical_sets.html#6163cf1e40717c42afb9c2a42ba754ab">[set</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.classical_sets.html#d9e9ffb4ad57ed1d8357ed0c1824cf0c">`]</a></span><span class="id link"><a href="mathcomp.analysis.normedtype_theory.num_normedtype.html#x:387">x</a></span><span class="id link"><a href="mathcomp.classical.classical_sets.html#d9e9ffb4ad57ed1d8357ed0c1824cf0c">,</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.normedtype_theory.num_normedtype.html#y:388">y</a></span><span class="id link"><a href="mathcomp.classical.classical_sets.html#d9e9ffb4ad57ed1d8357ed0c1824cf0c">[</a></span><span class="id">%classic</span><span class="id link"><a href="mathcomp.classical.classical_sets.html#6163cf1e40717c42afb9c2a42ba754ab"> |</a></span><span class="id"> </span><span id="x:387" class="id"><span name="x:387" class="id anchor tooltip">x<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/normedtype_theory/num_normedtype.v#L847" target="_blank">Source code</a></span></span></span><span class="gallina-kwd link"><a href="mathcomp.classical.classical_sets.html#6163cf1e40717c42afb9c2a42ba754ab"> in</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.classical_sets.html#36b9f1631384d2c3b944cb9d5855cd98">[set:</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.normedtype_theory.num_normedtype.html#real_itvoo_basis.R">R</a></span><span class="id link"><a href="mathcomp.classical.classical_sets.html#36b9f1631384d2c3b944cb9d5855cd98">]</a></span><span class="id link"><a href="mathcomp.classical.classical_sets.html#6163cf1e40717c42afb9c2a42ba754ab"> &amp;</a></span><span class="id"> </span><span id="y:388" class="id"><span name="y:388" class="id anchor tooltip">y<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/normedtype_theory/num_normedtype.v#L847" target="_blank">Source code</a></span></span></span><span class="gallina-kwd link"><a href="mathcomp.classical.classical_sets.html#6163cf1e40717c42afb9c2a42ba754ab"> in</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.classical_sets.html#36b9f1631384d2c3b944cb9d5855cd98">[set:</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.normedtype_theory.num_normedtype.html#real_itvoo_basis.R">R</a></span><span class="id link"><a href="mathcomp.classical.classical_sets.html#36b9f1631384d2c3b944cb9d5855cd98">]</a></span><span class="id link"><a href="mathcomp.classical.classical_sets.html#6163cf1e40717c42afb9c2a42ba754ab">]</a></span>.<br>
 <br>
@@ -1252,15 +1270,15 @@ Qed.</div></details>
 <div class="proofscript">
 <span class="id"> by</span><span class="id"> apply/</span><span class="id link"><a href="mathcomp.classical.classical_sets.html#seteqP">seteqP</a></span><span class="id">;</span><span class="id"> split</span><span class="id"> =&gt;</span><span class="id"> //</span><span class="id"> A</span><span class="id"> [[_</span><span class="id"> _]];</span><span class="id"> rewrite</span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.classical_sets.html#subset0">subset0</a></span><span class="id"> =&gt;</span><span class="id"> -&gt;</span>. Qed.</div></details>
 <br>
-<span class="vernacular">Definition</span><span class="id"> </span><span id="bigcup_ointsub" class="id"><span name="bigcup_ointsub" class="id anchor tooltip">bigcup_ointsub<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>setring : forall {T : Type}, set_system T -&gt; Prop
+<span class="vernacular">Definition</span><span class="id"> </span><span id="bigcup_ointsub" class="id"><span name="bigcup_ointsub" class="id anchor tooltip">bigcup_ointsub<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>sigma_algebra : forall {T : Type}, set T -&gt; set_system T -&gt; Prop
 
-setring is not universe polymorphic
-Arguments setring {T}%_type_scope G
-setring is transparent
+sigma_algebra is not universe polymorphic
+Arguments sigma_algebra {T}%_type_scope D%_classical_set_scope G
+sigma_algebra is transparent
 Expands to: Constant
-            mathcomp.analysis.measure_theory.measurable_structure.setring
+            mathcomp.analysis.measure_theory.measurable_structure.sigma_algebra
 Declared in
-library mathcomp.analysis.measure_theory.measurable_structure, line 200, characters 11-18
+library mathcomp.analysis.measure_theory.measurable_structure, line 205, characters 11-24
 </p><hr>Used by
 <ul><li>mathcomp.analysis.normedtype_theory.normed_module</li></ul><hr><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/normedtype_theory/num_normedtype.v#L871" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="U:396" class="id"><span name="U:396" class="id anchor tooltip">U<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/normedtype_theory/num_normedtype.v#L871" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="q:397" class="id"><span name="q:397" class="id anchor tooltip">q<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/normedtype_theory/num_normedtype.v#L871" target="_blank">Source code</a></span></span></span><span class="id"> :=</span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.classical_sets.html#6c1866a3b78974b64276da9cd4d63a55">\bigcup_</a></span>(<span id="A:398" class="id"><span name="A:398" class="id anchor tooltip">A<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/normedtype_theory/num_normedtype.v#L871" target="_blank">Source code</a></span></span></span><span class="gallina-kwd link"><a href="mathcomp.classical.classical_sets.html#6c1866a3b78974b64276da9cd4d63a55"> in</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.normedtype_theory.num_normedtype.html#open_union_rat.ointsub_rat">ointsub_rat</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.normedtype_theory.num_normedtype.html#U:396">U</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.normedtype_theory.num_normedtype.html#q:397">q</a></span>)<span class="id"> </span><span class="id link"><a href="mathcomp.analysis.normedtype_theory.num_normedtype.html#A:398">A</a></span>.<br>
 <br>
@@ -1468,15 +1486,15 @@ Qed.</div></details>
 <div class="proofscript">
 <span class="id"> by</span><span class="id"> rewrite</span><span class="id"> </span><span class="id link"><a href="mathcomp.classical.set_interval.html#set_itvNyy">set_itvNyy</a></span><span class="id">;</span><span class="id"> exact:</span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.topology_theory.topology_structure.html#interiorT">interiorT</a></span>. Qed.</div></details>
 <br>
-<span class="vernacular">Definition</span><span class="id"> </span><span id="interior_itv" class="id"><span name="interior_itv" class="id anchor tooltip">interior_itv<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>sigma_ring : forall {T : Type}, set_system T -&gt; Prop
+<span class="vernacular">Definition</span><span class="id"> </span><span id="interior_itv" class="id"><span name="interior_itv" class="id anchor tooltip">interior_itv<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>dynkin : forall {T : Type}, set_system T -&gt; Prop
 
-sigma_ring is not universe polymorphic
-Arguments sigma_ring {T}%_type_scope G
-sigma_ring is transparent
+dynkin is not universe polymorphic
+Arguments dynkin {T}%_type_scope G
+dynkin is transparent
 Expands to: Constant
-            mathcomp.analysis.measure_theory.measurable_structure.sigma_ring
+            mathcomp.analysis.measure_theory.measurable_structure.dynkin
 Declared in
-library mathcomp.analysis.measure_theory.measurable_structure, line 202, characters 11-21
+library mathcomp.analysis.measure_theory.measurable_structure, line 209, characters 11-17
 </p><hr>Used by
 <ul><li>mathcomp.analysis.ftc</li><li>mathcomp.analysis.derive.derivative_lemmas</li></ul><hr><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/normedtype_theory/num_normedtype.v#L1029" target="_blank">Source code</a></span></span></span><span class="id"> :=</span><br>
 &nbsp;&nbsp;(<span class="id link"><a href="mathcomp.analysis.normedtype_theory.num_normedtype.html#interior_itv_bnd">interior_itv_bnd</a></span><span class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Datatypes.html#e6756e10c36f149b18b4a8741ed83079">,</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.normedtype_theory.num_normedtype.html#interior_itv_bndy">interior_itv_bndy</a></span><span class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Datatypes.html#e6756e10c36f149b18b4a8741ed83079">,</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.normedtype_theory.num_normedtype.html#interior_itv_Nybnd">interior_itv_Nybnd</a></span><span class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Datatypes.html#e6756e10c36f149b18b4a8741ed83079">,</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.normedtype_theory.num_normedtype.html#interior_itv_Nyy">interior_itv_Nyy</a></span>).<br>
