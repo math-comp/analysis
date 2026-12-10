@@ -150,8 +150,7 @@ From mathcomp Require Import boolp wochoice.
 (*                   is_fun f <-> for each a, f a contains only 1 element     *)
 (*                 is_total f <-> for each a, f a is non empty                *)
 (*              is_totalfun f <-> conjunction of is_fun and is_total          *)
-(*                   xget x0 P == point x in P if it exists, x0 otherwise;    *)
-(*                                P must be a set on a choiceType             *)
+(*                   xget x0 P == point x in P if it exists, x0 otherwise     *)
 (*             fun_of_rel f0 f == function that maps x to an element of f x   *)
 (*                                if there is one, to f0 x otherwise          *)
 (*                    F `#` G <-> intersections beween elements of F an G are *)
@@ -2557,53 +2556,54 @@ Definition is_total {T1 T2} (f : T1 -> T2 -> Prop) := Logic.all (nonempty \o f).
 Definition is_totalfun {T1 T2} (f : T1 -> T2 -> Prop) :=
   forall x, (f x !=set0) /\ is_subset1 (f x).
 
-Definition xget {T : choiceType} x0 (P : set T) : T :=
+Definition xget {T} x0 (P : set T) : T :=
   if pselect (exists x : T, `[<P x>]) isn't left exP then x0
-  else projT1 (sigW exP).
+  else projT1 (cid exP).
 
-CoInductive xget_spec {T : choiceType} x0 (P : set T) : T -> Prop -> Type :=
+CoInductive xget_spec {T} x0 (P : set T) : T -> Prop -> Type :=
 | XGetSome x of x = xget x0 P & P x : xget_spec x0 P x True
 | XGetNone of (forall x, ~ P x) : xget_spec x0 P x0 False.
 
-Lemma xgetP {T : choiceType} x0 (P : set T) :
+Lemma xgetP {T} x0 (P : set T) :
   xget_spec x0 P (xget x0 P) (P (xget x0 P)).
 Proof.
 move: (erefl (xget x0 P)); set y := {2}(xget x0 P).
 rewrite /xget; case: pselect => /= [?|neqP _].
-  by case: sigW => x /= /asboolP Px; rewrite [P x]propT //; constructor.
+  by case: cid => x /= /asboolP Px; rewrite [P x]propT //; constructor.
 suff NP x : ~ P x by rewrite [P x0]propF //; constructor.
 by apply: contra_not neqP => Px; exists x; apply/asboolP.
 Qed.
 
-Lemma xgetPex {T : choiceType} x0 (P : set T) : (exists x, P x) -> P (xget x0 P).
+Lemma xgetPex {T} x0 (P : set T) : (exists x, P x) -> P (xget x0 P).
 Proof. by case: xgetP=> // NP [x /NP]. Qed.
 
-Lemma xgetI {T : choiceType} x0 (P : set T) (x : T): P x -> P (xget x0 P).
+Lemma xgetI {T} x0 (P : set T) (x : T): P x -> P (xget x0 P).
 Proof. by move=> Px; apply: xgetPex; exists x. Qed.
 
-Lemma xget_subset1 {T : choiceType} x0 (P : set T) (x : T) :
+Lemma xget_subset1 {T} x0 (P : set T) (x : T) :
   P x -> is_subset1 P -> xget x0 P = x.
 Proof. by move=> Px /(_ _ _ (xgetI x0 Px) Px). Qed.
 
-Lemma xget_unique  {T : choiceType} x0 (P : set T) (x : T) :
+Lemma xget_unique {T} x0 (P : set T) (x : T) :
   P x -> (forall y, P y -> y = x) -> xget x0 P = x.
-Proof. by move=> /xget_subset1 gPx eqx; apply: gPx=> y z /eqx-> /eqx. Qed.
+Proof. by move=> /(xget_subset1 x0) gPx eqx; apply: gPx => y z /eqx-> /eqx. Qed.
 
-Lemma xgetPN {T : choiceType} x0 (P : set T) :
+Lemma xgetPN {T} x0 (P : set T) :
   (forall x, ~ P x) -> xget x0 P = x0.
 Proof. by case: xgetP => // x _ Px /(_ x). Qed.
 
-Definition fun_of_rel {aT} {rT : choiceType} (f0 : aT -> rT)
+Definition fun_of_rel {aT rT} (f0 : aT -> rT)
   (f : aT -> rT -> Prop) := fun x => xget (f0 x) (f x).
 
-Lemma fun_of_relP {aT} {rT : choiceType} (f : aT -> rT -> Prop) (f0 : aT -> rT) a :
+Lemma fun_of_relP {aT rT} (f : aT -> rT -> Prop) (f0 : aT -> rT) a :
   f a !=set0 -> f a (fun_of_rel f0 f a).
 Proof. by move=> [b fab]; rewrite /fun_of_rel; apply: xgetI fab. Qed.
 
-Lemma fun_of_rel_uniq {aT} {rT : choiceType}
-    (f : aT -> rT -> Prop) (f0 : aT -> rT) a :
-  is_subset1 (f a) -> forall b, f a b ->  fun_of_rel f0 f a = b.
-Proof. by move=> fa1 b /xget_subset1 xgeteq; rewrite /fun_of_rel xgeteq. Qed.
+Lemma fun_of_rel_uniq {aT rT} (f : aT -> rT -> Prop) (f0 : aT -> rT) a :
+  is_subset1 (f a) -> forall b, f a b -> fun_of_rel f0 f a = b.
+Proof.
+by move=> fa1 b /(xget_subset1 (f0 a)) xgeteq; rewrite /fun_of_rel xgeteq.
+Qed.
 
 Lemma forall_sig T (A : set T) (P : {x | x \in A} -> Prop) :
   (forall u : {x | x \in A}, P u) =
@@ -2908,7 +2908,7 @@ Lemma trivIset_preimage1 {aT rT} D (f : aT -> rT) :
   trivIset D (fun x => f @^-1` [set x]).
 Proof. by move=> y z _ _ [x [<- <-]]. Qed.
 
-Lemma trivIset_preimage1_in {aT} {rT : choiceType} (D : set rT) (A : set aT)
+Lemma trivIset_preimage1_in {aT rT} (D : set rT) (A : set aT)
   (f : aT -> rT) : trivIset D (fun x => A `&` f @^-1` [set x]).
 Proof. by move=> y z _ _ [x [[_ <-] [_ <-]]]. Qed.
 
