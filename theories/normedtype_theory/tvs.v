@@ -367,6 +367,35 @@ HB.instance Definition _ :=
 
 HB.end.
 
+Section UniformZmoduleTheory.
+Context {d} (M : UniformZmodule.type d).
+
+Lemma entourage_nbhsE : @entourage d M = filter_from (nbhs 0) (fun X => [set x | x.2 - x.1 \in X]).
+Proof.
+have map_uniform (T U : uniformType d) (S : set (U * U)%type) (f : T * T -> U) : 
+  unif_continuous f -> entourage S -> exists ST : set (T * T)%type, 
+  entourage ST /\ {in ST, forall x, forall y, (f (x.1, y), f (x.2, y)) \in S}.
+  move=> fu /fu [[]]/= ST1 ST2 [] ? ? /subsetP STf.
+  exists ST1; split=> // x xST1 y.
+  have /STf: (x, (y, y)) \in ST1 `*` ST2.
+    rewrite in_setX xST1/= unfold_in/=.
+    apply/asboolT.
+    exact: entourage_refl.
+  rewrite in_setE/= => -[] [] [] a1 a2 [] b1 b2 /= abS [] <- {2}<- <-/=.
+  exact: asboolT.
+rewrite eqEsubset; split; apply/subsetP => U; rewrite !inE /filter_from/=.
+  move=> /(map_uniform _ _ _ _ sub_unif_continuous)/= [] V [] Ve VU.
+  exists (xsection V 0); first exact: nbhs_entourage.
+  apply/subsetP => [] [] x y; rewrite inE/= mem_xsection => /VU/(_ (-x))/=.
+  by rewrite opprK -addrA addNr add0r addr0.
+move=> [] V /nbhsP[] U' /(map_uniform _ _ _ _ add_unif_continuous)/=.
+move=>  [] W [] We WU' /subsetP U'V /subsetP VU.
+apply/(filterS _ We)/subsetP => -[] a b /WU'/=/(_ (-a)); rewrite subrr => abU'.
+by apply/VU; rewrite inE/=; apply: U'V; rewrite mem_xsection.
+Qed.
+
+End UniformZmoduleTheory.
+
 HB.mixin Record Uniform_isConvexTvs d (R : numDomainType) E
     & Uniform d E & GRing.Lmodule R E := {
   locally_convex : exists2 B : set_system E,
