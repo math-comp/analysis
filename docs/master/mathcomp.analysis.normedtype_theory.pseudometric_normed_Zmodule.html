@@ -5,7 +5,7 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <title>Module mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule</title>
-<meta name="description" content="Documentation of Coq module Mathcomp Analysis e748c2d 2026.12.10-08:00">
+<meta name="description" content="Documentation of Coq module Mathcomp Analysis e748c2d 2026.12.11-09:17">
 <link  rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css">
 <script src="https://cdn.jsdelivr.net/npm/markdown-it/dist/markdown-it.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/markdown-it-deflist/dist/markdown-it-deflist.min.js"></script>
@@ -131,19 +131,7 @@ To be used in `normed_module.v`.
 <span class="vernacular">Section Shift.</span><br>
 <span class="vernacular">Context</span><span class="id"> {</span><span id="Shift.R" class="id"><span name="Shift.R" class="id anchor tooltip">R<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/normedtype_theory/pseudometric_normed_Zmodule.v#L92" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.boot.nmodule.html#Algebra.Zmodule.Exports.zmodType">zmodType</a></span><span class="id">}</span><span class="id"> {</span><span id="Shift.T" class="id"><span name="Shift.T" class="id anchor tooltip">T<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/normedtype_theory/pseudometric_normed_Zmodule.v#L92" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> Type}</span>.<br>
 <br>
-<span class="vernacular">Definition</span><span class="id"> </span><span id="shift" class="id"><span name="shift" class="id anchor tooltip">shift<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>mfun_key :
-forall {d d' : measure_display} {aT : sigmaRingType d}
-  {rT : sigmaRingType d'},
-pred_key (T:=aT -&gt; rT) mfun
-
-mfun_key is not universe polymorphic
-Arguments mfun_key {d d'}%_measure_display_scope {aT rT}
-mfun_key is opaque
-Expands to: Constant
-            mathcomp.analysis.measure_theory.measurable_function.mfun_key
-Declared in
-library mathcomp.analysis.measure_theory.measurable_function, line 69, characters 11-19
-</p><hr>Used by
+<span class="vernacular">Definition</span><span class="id"> </span><span id="shift" class="id"><span name="shift" class="id anchor tooltip">shift<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><hr>Used by
 <ul><li>mathcomp.analysis.ftc</li><li>mathcomp.analysis.probability_theory.normal_distribution</li><li>mathcomp.analysis.derive.derivative</li><li>mathcomp.analysis.derive.derivative_lemmas</li><li>mathcomp.analysis.derive.differential</li><li>mathcomp.analysis.derive.derive_matrix</li><li>mathcomp.analysis.realfun</li><li>mathcomp.analysis.normedtype_theory.normed_module</li><li>mathcomp.analysis.normedtype_theory.tvs</li></ul><hr><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/normedtype_theory/pseudometric_normed_Zmodule.v#L94" target="_blank">Source code</a></span></span></span>&nbsp;(<span id="x:3" class="id"><span name="x:3" class="id anchor tooltip">x<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/normedtype_theory/pseudometric_normed_Zmodule.v#L94" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="y:4" class="id"><span name="y:4" class="id anchor tooltip">y<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/normedtype_theory/pseudometric_normed_Zmodule.v#L94" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#Shift.R">R</a></span>)<span class="id"> :=</span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#y:4">y</a></span><span class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.algebra.algebraic_hierarchy.rings_modules_and_algebras.html#c7f78cf1f6a5e4f664654f7d671ca752"> +</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#x:3">x</a></span>.<br>
 <span class="vernacular">Notation</span><span class="id"> </span><span id="center" class="id"><span name="center" class="id anchor tooltip">center<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content -->Used by
 <ul><li>mathcomp.analysis.lebesgue_integral_theory.lebesgue_integral_differentiation</li><li>mathcomp.analysis.probability_theory.normal_distribution</li><li>mathcomp.analysis.derive.differential</li></ul><hr><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/normedtype_theory/pseudometric_normed_Zmodule.v#L95" target="_blank">Source code</a></span></span></span><span class="id"> c</span><span class="id"> :=</span>&nbsp;(<span class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#shift">shift</a></span>&nbsp;(<span class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.algebra.algebraic_hierarchy.rings_modules_and_algebras.html#::ring_scope:'-'_x">-</a></span><span class="id"> </span><span class="id">c</span>)).<br>
@@ -2001,45 +1989,7 @@ Qed.</div></details>
 <span class="vernacular">End realFieldType.</span></div><br>
 <div class="block module">
 <span class="vernacular">Module Export </span><span id="NbhsNorm" class="id"><span name="NbhsNorm" class="id anchor tooltip">NbhsNorm<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/normedtype_theory/pseudometric_normed_Zmodule.v#L1480" target="_blank">Source code</a></span></span></span><span class="id">.</span><br>
-<span class="vernacular">Definition</span><span class="id"> </span><span id="NbhsNorm.nbhs_simpl" class="id"><span name="NbhsNorm.nbhs_simpl" class="id anchor tooltip">nbhs_simpl<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>mfun_keyed :
-forall {d d' : measure_display} {aT : sigmaRingType d}
-  {rT : sigmaRingType d'},
-keyed_pred mfun_key
-
-mfun_keyed is not universe polymorphic
-Arguments mfun_keyed {d d'}%_measure_display_scope {aT rT}
-mfun_keyed is transparent
-Expands to: Constant
-            mathcomp.analysis.measure_theory.measurable_function.mfun_keyed
-Declared in
-library mathcomp.analysis.measure_theory.measurable_function, line 70, characters 10-20
-mfun_Sub_subproof :
-forall {d d' : measure_display} {aT : sigmaRingType d}
-  {rT : sigmaRingType d'} [f : aT -&gt; rT],
-f \in mfun -&gt; isMeasurableFun.axioms_ d d' aT rT f
-
-mfun_Sub_subproof is not universe polymorphic
-Arguments mfun_Sub_subproof {d d'}%_measure_display_scope 
-  {aT rT} [f]%_function_scope fP
-mfun_Sub_subproof is transparent
-Expands to: Constant
-            mathcomp.analysis.measure_theory.measurable_function.mfun_Sub_subproof
-Declared in
-library mathcomp.analysis.measure_theory.measurable_function, line 182, characters 11-28
-mfun_Sub :
-forall {d d' : measure_display} {aT : sigmaRingType d}
-  {rT : sigmaRingType d'} [f : aT -&gt; rT],
-f \in mfun -&gt; {mfun aT &gt;-&gt; rT}
-
-mfun_Sub is not universe polymorphic
-Arguments mfun_Sub {d d'}%_measure_display_scope {aT rT} 
-  [f]%_function_scope fP
-mfun_Sub is transparent
-Expands to: Constant
-            mathcomp.analysis.measure_theory.measurable_function.mfun_Sub
-Declared in
-library mathcomp.analysis.measure_theory.measurable_function, line 184, characters 11-19
-</p><hr>Used by
+<span class="vernacular">Definition</span><span class="id"> </span><span id="NbhsNorm.nbhs_simpl" class="id"><span name="NbhsNorm.nbhs_simpl" class="id anchor tooltip">nbhs_simpl<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><hr>Used by
 <ul><li>mathcomp.analysis.derive.derivative</li><li>mathcomp.analysis.derive.differential</li><li>mathcomp.analysis.sequences</li></ul><hr><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/normedtype_theory/pseudometric_normed_Zmodule.v#L1481" target="_blank">Source code</a></span></span></span><span class="id"> :=</span>&nbsp;(<span class="id link"><a href="mathcomp.analysis.topology_theory.uniform_structure.html#NbhsEntourage.nbhs_simpl">nbhs_simpl</a></span><span class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Datatypes.html#e6756e10c36f149b18b4a8741ed83079">,</a></span><span class="id">@</span><span class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#nbhs_nbhs_norm">nbhs_nbhs_norm</a></span><span class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Datatypes.html#e6756e10c36f149b18b4a8741ed83079">,</a></span><span class="id">@</span><span class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#filter_from_norm_nbhs">filter_from_norm_nbhs</a></span>).<br>
 <span class="vernacular">End </span><span class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#NbhsNorm">NbhsNorm</a></span><span class="id">.</span></div><br>
 <div class="block module">

@@ -5,7 +5,7 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <title>Module mathcomp.analysis.realfun</title>
-<meta name="description" content="Documentation of Coq module Mathcomp Analysis e748c2d 2026.12.10-08:00">
+<meta name="description" content="Documentation of Coq module Mathcomp Analysis e748c2d 2026.12.11-09:17">
 <link  rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css">
 <script src="https://cdn.jsdelivr.net/npm/markdown-it/dist/markdown-it.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/markdown-it-deflist/dist/markdown-it-deflist.min.js"></script>
@@ -851,7 +851,31 @@ Qed.</div></details>
 <span class="vernacular">Local</span><span class="vernacular"> Open</span><span class="vernacular"> Scope</span><span class="id"> ereal_scope</span>.<br>
 <span class="vernacular">Implicit</span><span class="id"> Types</span>&nbsp;(<span class="id">f</span><span class="id"> g</span><span class="id"> :</span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.realfun.html#lime_sup_inf.R">R</a></span><span class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"> -&gt;</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.reals.constructive_ereal.html#4c9ddfb63ff52527d9adecfde4a667c3">\bar</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.realfun.html#lime_sup_inf.R">R</a></span>)&nbsp;(<span class="id">a</span><span class="id"> r</span><span class="id"> s</span><span class="id"> l</span><span class="id"> :</span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.realfun.html#lime_sup_inf.R">R</a></span>).<br>
 <br>
-<span class="vernacular">Definition</span><span class="id"> </span><span id="lime_sup" class="id"><span name="lime_sup" class="id anchor tooltip">lime_sup<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><hr>Used by
+<span class="vernacular">Definition</span><span class="id"> </span><span id="lime_sup" class="id"><span name="lime_sup" class="id anchor tooltip">lime_sup<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>null_dominates :
+forall [d : measure_display] [T : semiRingOfSetsType d] [R : realType],
+(set T -&gt; \bar R) -&gt; (set T -&gt; \bar R) -&gt; Prop
+
+null_dominates is not universe polymorphic
+Arguments null_dominates [d]%_measure_display_scope 
+  [T R] (m2 m1)%_function_scope
+null_dominates is transparent
+Expands to: Constant
+            mathcomp.analysis.measure_theory.measure_negligible.null_dominates
+Declared in
+library mathcomp.analysis.measure_theory.measure_negligible, line 392, characters 11-25
+content_dominates :
+forall {d : measure_display} {T : measurableType d} {R : realType},
+{content set T -&gt; \bar R}%R -&gt; (set T -&gt; \bar R) -&gt; Prop
+
+content_dominates is not universe polymorphic
+Arguments content_dominates {d}%_measure_display_scope 
+  {T R} mu nu%_function_scope
+content_dominates is transparent
+Expands to: Constant
+            mathcomp.analysis.measure_theory.measure_negligible.content_dominates
+Declared in
+library mathcomp.analysis.measure_theory.measure_negligible, line 406, characters 11-28
+</p><hr>Used by
 <ul><li>mathcomp.analysis.lebesgue_integral_theory.lebesgue_integral_differentiation</li></ul><hr><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/realfun.v#L735" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="f:246" class="id"><span name="f:246" class="id anchor tooltip">f<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/realfun.v#L735" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="a:247" class="id"><span name="a:247" class="id anchor tooltip">a<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/e748c2de53e2bceb02c1ece21f4354186b2dd981/theories/realfun.v#L735" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span class="id link"><a href="mathcomp.reals.constructive_ereal.html#4c9ddfb63ff52527d9adecfde4a667c3">\bar</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.realfun.html#lime_sup_inf.R">R</a></span><span class="id"> :=</span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.normedtype_theory.ereal_normedtype.html#limf_esup">limf_esup</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.realfun.html#f:246">f</a></span><span class="id"> </span><span class="id link"><a href="mathcomp.analysis.realfun.html#a:247">a</a></span><span class="id link"><a href="mathcomp.analysis.topology_theory.topology_structure.html#f8c5a58f3e97f5207acd97345df460ee">^'</a></span>.<br>
 <br>
 <span class="vernacular">Definition</span><span class="id"> </span><span id="lime_inf" class="id"><span name="lime_inf" class="id anchor tooltip">lime_inf<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><hr>Used by
