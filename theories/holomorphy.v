@@ -89,10 +89,10 @@ Admitted.
 
 HB.instance Definition _ := @Num.SemiNormedZmodule_isPositiveDefinite.Build R (Rcomplex R) normrc0_eq0.*)
 
-HB.instance Definition _ := Uniform_isPseudoMetric.Build R (Rcomplex R)
+HB.instance Definition _ := Uniform_isPseudoMetric.Build default_fdisp R (Rcomplex R)
   ball_norm_center ball_norm_symmetric ball_norm_triangle entourage_RcomplexE.
 HB.instance Definition _ :=
-  NormedZmod_PseudoMetric_eq.Build R (Rcomplex R) erefl.
+  NormedZmod_PseudoMetric_eq.Build  default_fdisp R (Rcomplex R) erefl.
 
 Lemma normcZ (l : R) (x : Rcomplex R) : `|l *: x| = `|l| * `|x|.
 Proof.
@@ -100,7 +100,7 @@ by case: x => ??; rewrite /normr/= !exprMn -mulrDr sqrtrM ?sqr_ge0// sqrtr_sqr.
 Qed.
 
 #[export] HB.instance Definition _ :=
-  PseudoMetricNormedZmod_Lmodule_isNormedModule.Build R (Rcomplex R) normcZ.
+  PseudoMetricNormedZmod_Lmodule_isNormedModule.Build default_fdisp R (Rcomplex R) normcZ.
 
 
 Lemma Rcomplex_findim : Vector.axiom 2 (Rcomplex R).
