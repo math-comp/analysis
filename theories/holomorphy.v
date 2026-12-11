@@ -99,9 +99,10 @@ Proof.
 by case: x => ??; rewrite /normr/= !exprMn -mulrDr sqrtrM ?sqr_ge0// sqrtr_sqr.
 Qed.
 
+#[export] HB.instance Definition _ := isPseudoMetricNormedZmodule.Build _ _ (Rcomplex R).
+
 #[export] HB.instance Definition _ :=
   PseudoMetricNormedZmod_Lmodule_isNormedModule.Build default_fdisp R (Rcomplex R) normcZ.
-
 
 Lemma Rcomplex_findim : Vector.axiom 2 (Rcomplex R).
 Proof.
@@ -134,16 +135,16 @@ Variable R : realType.
 Local Notation sqrtr := Num.sqrt.
 Local Notation C := R[i].
 Local Notation Rc := (Rcomplex R).
-Check (Rcomplex R : normedModType R).
+Check (Rcomplex R : normedModType _ R).
 Check (Rcomplex R : vectType R).
-Check (Rcomplex R : normedVectType R).
+Check (Rcomplex R : normedVectType _ R).
 
 
 From mathcomp Require Import ssrAC.
 
 Lemma normRcomplex (x : R[i]) : `|x : Rc|%:C = `|x|.
 Proof.
-by []. 
+by [].
 Qed.
 
 (* TODO : put the h at the left *)
@@ -244,7 +245,7 @@ move => /= A.
   near=> t.
   apply: H => /=.
   rewrite deriveE => //.
-  rewrite [f _](@diff_locallyx R Rc Rc) => //=.
+  rewrite [f _](@diff_locallyx _ R Rc _ Rc) => //=.
   rewrite (ACl (1*4*2*3)) /= subrr add0r.
   have -> : 'd (f%:Rfun) (c%:RC) (t : Rc) = t * 'd (f%:Rfun) (c%:RC) (1: Rc).
     rewrite (complexE t).
@@ -281,11 +282,10 @@ Proof.
 by move=> /is_derive_holo /[apply] ?; exact/holomorphicP.
 Qed.
 
-
-Lemma eqaddoPx {K : numDomainType} {T : Type} {V W : normedModType K}
+Lemma eqaddoPx {K : numDomainType} {T : Type} {d} {V W : normedModType d K}
   (F : filter_on T) (f g : T -> V) (e : T -> W) :
 (forall x, f x = g x +o_(x \near F) e x)  <->
- forall eps :  K,  0 < eps -> \near F, `|(f - g) F| <= eps * `|e F|.
+ forall eps :  K,  0 < eps -> \forall x \near F, `|(f - g) x| <= eps * `|e x|.
 Proof.
 rewrite -eqaddoP; split=> [fE|->]; last exact/eqaddoEx.
 by apply/funext=> x; rewrite fctE.
