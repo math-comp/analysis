@@ -442,6 +442,13 @@ Section completely_regular_uniformity.
 Context {d} {R : realType} {X : topologicalType d}.
 Hypothesis crs : completely_regular_space X.
 
+Check ( X -> R : choiceType).
+Fail Check ({f : X -> R | continuous f} : choiceType).
+(* THe following fails. Try to get rid of the I : choiceType in the definition of initial_fam_topology, or enforce the choice type above *)
+(*
+Let X' : uniformType _ := @initial_fam_topology X R {f : X -> R | continuous f} (fun g : {f : X -> R | continuous f} => (g : X ->R)).  *)
+*)
+
 Let X' : uniformType _ := @sup_topology {f : X -> R | continuous f} _ X
   (fun f => Uniform.class (initial_topology (projT1 f))).
 
