@@ -677,6 +677,10 @@ Qed.
 
 Import MeasurableR.
 
+Lemma negligible_set1 (a : R) :
+  lebesgue_measure.-negligible [set a].
+Proof. by apply/negligibleP; last exact: lebesgue_measure_set1. Qed.
+
 Lemma countable_lebesgue_measure0 (A : set R) :
   countable A -> lebesgue_measure A = 0.
 Proof.
