@@ -10,7 +10,14 @@ From mathcomp Require Import lebesgue_measure numfun realfun measurable_realfun.
 From mathcomp Require Import interval_inference real_interval lebesgue_integral.
 From mathcomp Require Import derive ftc exp.
 
-Unset SsrOldRewriteGoalsOrder.  (* remove the line when requiring MathComp >= 2.6 *)
+(**md**************************************************************************)
+(* # Oriented Integral                                                        *)
+(*                                                                            *)
+(* This file contains a formalization of the oriented Lebesgue integral on    *)
+(* reals. It also provides a proof of the fundamental theorem of calculus     *)
+(* on the oriented integral.                                                  *)
+(******************************************************************************)
+
 Set Implicit Arguments.
 Unset Strict Implicit.
 Unset Printing Implicit Defensive.
