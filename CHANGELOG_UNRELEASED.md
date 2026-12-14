@@ -3,7 +3,7 @@
 ## [Unreleased]
 
 ### Added
-- lemmas ae_conj, ae_proj1, ae_proj2, ae_in_conj, ae_in_proj1, ae_in_proj2, ae_inW, ae_in_if_negligible, ae_in_negligibleP in measure_negligible.v
+- lemmas ae_in_if_negligible, ae_in_negligibleP in measure_negligible.v
 - lemma negligible_set1 in lebesgue_measure.v
 - theory oriented_integral.v in lebesgue_integral_theory
 - definitions oriented_integral, oriented_Rintegral in oriented_integral.v
