@@ -1,9 +1,11 @@
-(* mathcomp analysis (c) 2017 Inria and AIST. License: CeCILL-C.              *)
+(* mathcomp analysis (c) 2026 Inria and AIST. License: CeCILL-C.              *)
 From HB Require Import structures.
 From mathcomp Require Import boot order algebra complex.
 From mathcomp Require Import unstable_analysis boolp reals ereal derive.
 From mathcomp Require Import classical_sets functions interval_inference.
 From mathcomp Require Import topology normedtype landau.
+
+Attributes warn(note="This file is experimental.", cats="internal-analysis").
 
 (**md**************************************************************************)
 (* # Holomorphic functions                                                    *)
@@ -18,8 +20,6 @@ From mathcomp Require Import topology normedtype landau.
 (*    CauchyRiemannEq f c == The Cauchy-Riemman equation for f at point c     *)
 (*                                                                            *)
 (******************************************************************************)
-
-Unset SsrOldRewriteGoalsOrder.  (* remove the line when requiring MathComp >= 2.6 *)
 
 Import Order.TTheory GRing.Theory Num.Theory ComplexField Num.Def complex.
 Local Open Scope ring_scope.
@@ -239,21 +239,6 @@ apply: funext => h /=.
 by rewrite -fmorphV scalerc [X in f X]addrC scalerc.
 Qed.
 
-Lemma mulOo [K : rcfType] [pT : pointedType] (F : filter_on pT)
-    (h1 h2 f g : pT -> K^o) : [O_F h1 of f] * [o_F h2 of g] =o_F 
-  h1 * h2.
-Proof. Admitted.
-
-
-Lemma mulro [K : rcfType] [pT : pointedType] (F : filter_on pT)
-    (h2 f g : pT -> K^o) : f * [o_F h2 of g] =o_F f * h2.
-Proof. Admitted.
-
-Lemma mulrox [K : rcfType] [pT : pointedType] (F : filter_on pT)
-    (h2 f g : pT -> K^o) (x : pT) : f x * [o_F h2 of g] x =o_(x \near F) f x * h2 x.
-Proof. Admitted.
-
-
 (*
 Lemma scaleC1 (h : R) : h *: (1 : C^o) = h%:C.
 Proof.
@@ -263,7 +248,6 @@ Admitted.
 
 Definition CauchyRiemannEq (f : C -> C) c :=
   'i * 'D_1 f%:Rfun c%:RC = 'D_('i) f%:Rfun c%:RC.
-
 
 Lemma is_derive_holo (f : C -> C) (c : C) :
     Rdifferentiable f c -> CauchyRiemannEq f c ->
@@ -382,7 +366,7 @@ move => /= [l H].
 have -> :  quotR @ (realC @ 0^') =  (quotR \o realC) @ 0^' by [].
 have realC'0:  realC @ 0^' --> 0^'.
   rewrite -[0 in X in _ --> X]/(realC 0).
-  apply: within_continuous_withinNx; first by apply: continuous_realC.
+  apply: continuous_injective_withinNx; first by apply: continuous_realC.
   by move => /= x /complexI.
 have HR0:(quotC \o (realC) @ 0^')  --> l.
  by apply: cvg_comp; last by exact: H.
@@ -390,7 +374,7 @@ have lem : quotC \o  *%R^~ 'i%R @ (realC @ (0 : R)^') --> l.
   apply: cvg_comp; last by exact: H.
   apply: (@cvg_comp _ _ _ realC ( *%R^~ 'i)); first by exact: realC'0.
   rewrite -[0 in X in _ `=>` X](mul0r 'i%C).
-  apply: within_continuous_withinNx; first exact: scalel_continuous.
+  apply: continuous_injective_withinNx; first exact: scalel_continuous.
   move=> x /eqP; rewrite mul0r mulIr_eq0; first by apply/rregP; apply: neq0Ci.
   exact: eqP.
 have HRcomp: cvg (quotC \o *%R^~ 'i%R @ (realC @ ((0 : R)^'))).

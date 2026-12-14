@@ -294,8 +294,8 @@ rewrite !near_simpl near_withinE near_simpl => Pf; near=> y.
 by have [->|] := eqVneq y x; [by apply: nbhs_singleton|near: y].
 Unshelve. all: by end_near. Qed.
 
-Lemma continuous_injective_withinNx d (T : topologicalType d)
-    d' (U : topologicalType d') (f : T -> U) (x : T) :
+Lemma continuous_injective_withinNx {d} {T : topologicalType d}
+    {d'} {U : topologicalType d'} (f : T -> U) (x : T) :
   {for x, continuous f} ->
   (forall y, f y = f x -> y = x) -> f @ x^' --> (f x)^'.
 Proof.
@@ -304,26 +304,6 @@ exists (f @^-1` V); first exact: cf Vfx.
 by apply/seteqP; split=> y/=;
   move/predeqP : AV => /(_ (f y))/= AV [AVfy yx];
   have /contra_neq /(_ yx) := fI y; tauto.
-Qed.
-
-Lemma within_continuous_withinNx
-  {d} (T : topologicalType d) {d'} (U : topologicalType d') (f : T -> U) (x : T) :
-  {for x, continuous f} ->
-  (forall y, f y = f x -> y = x) -> f @ x^' --> (f x)^'.
-Proof.
-move=> cf fI A.
-rewrite /nbhs /= /dnbhs !withinE/= => -[] V Vfx AV.
-move: (cf _ Vfx); rewrite /nbhs/= -/(nbhs _ _) => Vx.
-exists (f @^-1` V) => //.
-apply/seteqP; split=> y/= [] fyAV yx; split=> //.
-  suff: f y \in A `&` (fun y : U => y != f x).
-    by rewrite AV inE => -[].
-  rewrite inE/=; split=> //.
-  by move: yx; apply: contra => /eqP /fI /eqP.
-suff: f y \in V `&` (fun y : U => y != f x).
-  by rewrite -AV inE => -[].
-rewrite inE/=; split=> //.
-by move: yx; apply: contra => /eqP /fI /eqP.
 Qed.
 
 (** This property is primarily useful for metrizability on uniform spaces. *)

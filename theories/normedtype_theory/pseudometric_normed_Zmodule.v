@@ -567,6 +567,32 @@ exists (U1, ((fun xy : M * M => (- xy.1, - xy.2)) @^-1` U2)); first by split.
 by move=> /= [] [] a1 a2 [] b1 b2/= [] aU bU; exists (a1, b1, (a2, b2)).
 Qed.
 
+(* TODO: move to uniform_structure.v? *)
+Let prod_uniform (T U : uniformType d) (S : set (U * U)) (f : T * T -> U) :
+  unif_continuous f -> entourage S -> exists2 E : set (T * T),
+  entourage E & {in E, forall x y, (f (x.1, y), f (x.2, y)) \in S}.
+Proof.
+move=> fu /fu []/= [E1 E2] [entE1 entE2] /subsetP Ef.
+exists E1 => // x xE1 y.
+have /Ef : (x, (y, y)) \in E1 `*` E2.
+  by rewrite in_setX xE1/= inE; exact: entourage_refl.
+by move/set_mem => /= -[[[a1 a2] [b1 b2]]]/= abS []<- {2}<- <-/=; exact/mem_set.
+Qed.
+
+Lemma entourage_nbhsE :
+  @entourage d M = filter_from (nbhs 0) (fun X => [set x | x.2 - x.1 \in X]).
+Proof.
+rewrite eqEsubset; split; apply/subsetP => U; rewrite !inE /filter_from/=.
+  move=> /(prod_uniform sub_unif_continuous)/= [V entV VU].
+  exists (xsection V 0); first exact: nbhs_entourage.
+  apply/subsetP=> [] [x y]; rewrite inE/= mem_xsection => /VU /(_ (- x))/=.
+  by rewrite opprK add0r subrK.
+move=> [A /nbhsP[] V] /(prod_uniform add_unif_continuous)/=.
+move=> [W entW WV] /subsetP VA /subsetP AU.
+apply/(filterS _ entW)/subsetP => -[] a b /WV /(_ (- a)); rewrite subrr => abV.
+by apply/AU/mem_set/VA; rewrite mem_xsection.
+Qed.
+
 End UniformZmoduleTheory.
 
 HB.mixin Record NormedZmod_PseudoMetric_eq d (R : numDomainType) T

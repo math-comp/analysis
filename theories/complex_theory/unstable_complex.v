@@ -1,8 +1,10 @@
-(* mathcomp analysis (c) 2026 Inria and AIST. License: CeCILL-C.              *) 
+(* mathcomp analysis (c) 2026 Inria and AIST. License: CeCILL-C.              *)
 From HB Require Import structures.
 From mathcomp Require Import boot order finmap ssralg ssrnum ssrint.
 From mathcomp Require Import vector archimedean interval complex.
-From mathcomp.classical Require Export unstable.
+From mathcomp Require Export unstable.
+
+Attributes warn(note="This file is experimental.", cats="internal-analysis").
 
 (**md**************************************************************************)
 (* # MathComp extra                                                           *)
@@ -15,10 +17,6 @@ From mathcomp.classical Require Export unstable.
 (* and mention it in the changelog.                                           *)
 (******************************************************************************)
 
-Attributes warn(note="The unstable_analysis.v file should only be used inside analysis.",
-  cats="internal-analysis").
-
-Unset SsrOldRewriteGoalsOrder.  (* remove the line when requiring MathComp >= 2.6 *)
 Set Implicit Arguments.
 Unset Strict Implicit.
 Unset Printing Implicit Defensive.
@@ -36,7 +34,7 @@ Notation  "v %:RC" :=   (v : (Rcomplex _))
 (* TODO: backport to real-closed *)
 Section complex_extras.
 Variable R : rcfType.
-Local Notation sqrtr := Num.sqrt. 
+Local Notation sqrtr := Num.sqrt.
 Local Notation C := (Rcomplex R).
 
 Import Normc.
