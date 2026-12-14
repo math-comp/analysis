@@ -226,46 +226,6 @@ move=> aP; have -> : P = setT by rewrite predeqE => t; split.
 by apply/negligibleP; [rewrite setCT|rewrite setCT measure0].
 Qed.
 
-Lemma ae_conj d {T : algebraOfSetsType d} {R : realType}
-  (mu : {measure set T -> \bar R}) P Q :
-  (\forall x \ae mu, P x) -> (\forall x \ae mu, Q x) ->
-  \forall x \ae mu, P x /\ Q x.
-Proof. by move/negligibleU/[apply]; apply: negligibleS => x /not_andP. Qed.
-
-Lemma ae_proj1 d {T : algebraOfSetsType d} {R : realType}
-  (mu : {measure set T -> \bar R}) P Q :
-  (\forall x \ae mu, P x /\ Q x) -> \forall x \ae mu, P x.
-Proof. by apply: negligibleS => x/=; apply: contra_not; case. Qed.
-
-Lemma ae_proj2 d {T : algebraOfSetsType d} {R : realType}
-  (mu : {measure set T -> \bar R}) P Q :
-  (\forall x \ae mu, P x /\ Q x) -> \forall x \ae mu, Q x.
-Proof. by apply: negligibleS => x/=; apply: contra_not; case. Qed.
-
-Lemma ae_in_conj d {T : algebraOfSetsType d} {R : realType}
-  (mu : {measure set T -> \bar R}) D P Q :
-  (\forall x \ae mu, D x -> P x) -> (\forall x \ae mu, D x -> Q x) ->
-  \forall x \ae mu, D x -> P x /\ Q x.
-Proof.
-move/ae_conj/[apply]; apply: negligibleS => x.
-by apply: contra_not => + Dx; case=> /(_ Dx)/[swap]/(_ Dx).
-Qed.
-
-Lemma ae_in_proj1 d {T : algebraOfSetsType d} {R : realType}
-  (mu : {measure set T -> \bar R}) D P Q :
-  (\forall x \ae mu, D x -> P x /\ Q x) -> \forall x \ae mu, D x -> P x.
-Proof. by apply: negligibleS => x/=; apply: contra_not => /[apply]; case. Qed.
-
-Lemma ae_in_proj2 d {T : algebraOfSetsType d} {R : realType}
-  (mu : {measure set T -> \bar R}) D P Q :
-  (\forall x \ae mu, D x -> P x /\ Q x) -> \forall x \ae mu, D x -> Q x.
-Proof. by apply: negligibleS => x/=; apply: contra_not => /[apply]; case. Qed.
-
-Lemma ae_inW d {T : algebraOfSetsType d} {R : realType}
-  (mu : {measure set T -> \bar R}) D P :
-  (\forall x \ae mu, P x) -> \forall x \ae mu, D x -> P x.
-Proof. by apply: negligibleS => x/=; apply: contra_not. Qed.
-
 Lemma ae_in_if_negligible d {T : algebraOfSetsType d} {R : realType}
   (mu : {measure set T -> \bar R}) D P N :
   mu.-negligible N -> (D `\` N) `<=` P -> (\forall x \ae mu, D x -> P x).

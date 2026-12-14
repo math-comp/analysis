@@ -24,9 +24,9 @@ Unset Printing Implicit Defensive.
 Import Order.TTheory GRing.Theory Num.Theory.
 Import numFieldNormedType.Exports.
 
-Reserved Notation "\oint [ mu ]_ ( x 'is' a 'to' b ) F"
+Reserved Notation "\oint [ mu ]_ ( x 'from' a 'to' b ) F"
   (at level 36, F at level 36, x, a, b at level 60,
-  format "'[' \oint [ mu ]_ ( x  'is'  a  'to'  b ) '/  ' F ']'").
+  format "'[' \oint [ mu ]_ ( x  'from'  a  'to'  b ) '/  ' F ']'").
 
 Local Open Scope classical_set_scope.
 Local Open Scope ring_scope.
@@ -37,14 +37,14 @@ Definition oriented_integral {R : realType} mu (a b : R) (f : R -> \bar R) :=
   if a <= b then (\int[mu]_(x in `[a, b]) f x)%E
   else (- \int[mu]_(x in `[b, a]) f x)%E.
 
-Notation "\oint [ mu ]_ ( x 'is' a 'to' b ) f" :=
+Notation "\oint [ mu ]_ ( x 'from' a 'to' b ) f" :=
   (oriented_integral mu a b (fun x => f)) : ereal_scope.
 
 Definition oriented_Rintegral {R : realType} mu (a b : R) (f : R -> R) :=
   if a <= b then \int[mu]_(x in `[a, b]) f x
   else - \int[mu]_(x in `[b, a]) f x.
 
-Notation "\oint [ mu ]_ ( x 'is' a 'to' b ) f" :=
+Notation "\oint [ mu ]_ ( x 'from' a 'to' b ) f" :=
   (oriented_Rintegral mu a b (fun x => f)) : ring_scope.
 
 Section oriented_integral.
@@ -52,15 +52,15 @@ Local Open Scope ereal_scope.
 Context {R : realType}.
 
 Lemma oriented_integral_pos mu a b (f : R -> \bar R) : (a <= b)%R ->
-  \oint[mu]_(x is a to b) f x = \int[mu]_(x in `[a, b]) f x.
+  \oint[mu]_(x from a to b) f x = \int[mu]_(x in `[a, b]) f x.
 Proof. by move=> ?; rewrite /oriented_integral ifT. Qed.
 
 Lemma oriented_integral_neg mu a b (f : R -> \bar R) : (b < a)%R ->
-  \oint[mu]_(x is a to b) f x = - \int[mu]_(x in `[b, a]) f x.
+  \oint[mu]_(x from a to b) f x = - \int[mu]_(x in `[b, a]) f x.
 Proof. by move=> ?; rewrite /oriented_integral ifF ?lt_geF. Qed.
 
 Lemma oriented_integral_set1 a (f : R -> \bar R) :
-  \oint[lebesgue_measure]_(x is a to a) f x = 0.
+  \oint[lebesgue_measure]_(x from a to a) f x = 0.
 Proof. by rewrite oriented_integral_pos// set_itv1; exact: integral_set1. Qed.
 
 End oriented_integral.
@@ -72,15 +72,15 @@ Local Open Scope ring_scope.
 Context {R : realType}.
 
 Lemma oriented_Rintegral_pos mu a b (f : R -> R) : (a <= b)%R ->
-  \oint[mu]_(x is a to b) f x = \int[mu]_(x in `[a, b]) f x.
+  \oint[mu]_(x from a to b) f x = \int[mu]_(x in `[a, b]) f x.
 Proof. by move=> ?; rewrite /oriented_Rintegral ifT. Qed.
 
 Lemma oriented_Rintegral_neg mu a b (f : R -> R) : (b < a)%R ->
-  \oint[mu]_(x is a to b) f x = - \int[mu]_(x in `[b, a]) f x.
+  \oint[mu]_(x from a to b) f x = - \int[mu]_(x in `[b, a]) f x.
 Proof. by move=> ?; rewrite /oriented_Rintegral ifF ?lt_geF. Qed.
 
 Lemma oriented_Rintegral_set1 a (f : R -> R) :
-  \oint[lebesgue_measure]_(x is a to a) f x = 0.
+  \oint[lebesgue_measure]_(x from a to a) f x = 0.
 Proof. by rewrite oriented_Rintegral_pos// set_itv1; exact: Rintegral_set1. Qed.
 
 End oriented_Rintegral.
@@ -94,7 +94,7 @@ Variable R : realType.
 Lemma FTC1_oint (f : R -> R) (a : R) :
   let mu := lebesgue_measure in
   locally_integrable [set: R] f ->
-  let F x := (\oint[mu]_(t is a to x) (f t))%R in
+  let F x := (\oint[mu]_(t from a to x) (f t))%R in
   {ae mu, forall x, derivable F x 1 /\ F^`() x = f x}.
 Proof.
 move=> mu lLf F.
