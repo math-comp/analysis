@@ -785,6 +785,15 @@ Notation "fx == gx '+o_(' x \near F ')' hx" :=
 Notation "fx '==o_(' x \near F ')' hx" :=
   (fx == (mklittleo the_tag F (fun x => fx) (fun x => hx) x)).
 
+Lemma eqaddoPx {K : numDomainType} {T : Type} {d} {V W : normedModType d K}
+  (F : filter_on T) (f g : T -> V) (e : T -> W) :
+(forall x, f x = g x +o_(x \near F) e x)  <->
+ forall eps :  K,  0 < eps -> \forall x \near F, `|(f - g) x| <= eps * `|e x|.
+Proof.
+rewrite -eqaddoP; split=> [fE|->]; last exact/eqaddoEx.
+by apply/funext=> x; rewrite fctE.
+Qed.
+
 Notation "f = g '+O_' F h" :=
   (f%function = g%function + mkbigO the_tag F (f \- g) h).
 Notation "f '=O_' F h" := (f%function = mkbigO the_tag F f h).

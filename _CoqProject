@@ -115,10 +115,6 @@ theories/derive/derive.v
 theories/esum.v
 theories/numfun.v
 
-theories/complex_theory/unstable_complex.v
-theories/complex_theory/holomorphy.v
-theories/complex_theory/complex_analysis.v
-
 theories/measure_theory/measurable_structure.v
 theories/measure_theory/measure_function.v
 theories/measure_theory/counting_measure.v
@@ -177,6 +173,11 @@ theories/kernel.v
 theories/gauss_integral.v
 
 theories/all_analysis.v
+
+theories/complex_theory/unstable_complex.v
+theories/complex_theory/complex_analysis.v
+theories/complex_theory/holomorphy.v
+theories/complex_theory/complex_theory.v
 
 theories/showcase/summability.v
 
