@@ -75,6 +75,9 @@ derive/derivative_lemmas.v
 derive/derive_matrix.v
 derive/derive.v
 
+complex_theory/complex_structure.v
+complex_theory/cexp.v
+
 esum.v
 numfun.v
 

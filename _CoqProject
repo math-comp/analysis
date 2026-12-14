@@ -112,9 +112,11 @@ theories/derive/derivative_lemmas.v
 theories/derive/derive_matrix.v
 theories/derive/derive.v
 
+theories/complex_theory/complex_structure.v
+theories/complex_theory/cexp.v
+
 theories/esum.v
 theories/numfun.v
-theories/cexp.v
 
 theories/measure_theory/measurable_structure.v
 theories/measure_theory/measure_function.v
