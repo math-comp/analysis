@@ -51,6 +51,13 @@ Proof.
 by elim: k => // k ih; apply/eqP; rewrite !mulrS eq_complex !ih !eqxx.
 Qed.
 
+Lemma natrc (k : nat) : k%:R%:C = k%:R :> Rcomplex R.
+Proof. by rewrite mulrnc mul0rn. Qed.
+
+Lemma sumc_morph I (s : seq I) (f : I -> R) :
+  (\sum_(k <- s) (f k))%:C = \sum_(k <- s) (f k)%:C.
+Proof. by apply: big_morph => // ; exact: rmorphD. Qed.
+
 Lemma realC_alg (a : R) : a *: (1%:RC) = a%:C.
 Proof. by rewrite /GRing.scale/= mulr1 mulr0. Qed.
 
@@ -115,7 +122,7 @@ Qed.
 Lemma complexA (h : Rc^o) : h%:A = h.
 Proof. by rewrite scalecE mulr1. Qed.
 
-Lemma normcr (x : R) : normc (x%:C) = normr x.
+Lemma normcr (x : R) : normc (x%:C) = `| x |.
 Proof. by rewrite /normc/= expr0n //= addr0 sqrtr_sqr. Qed.
 
 Lemma normc_natmul (k : nat) : normc k%:R = k%:R :> R.
@@ -155,3 +162,56 @@ Lemma normRcomplex (x : R[i]) : `|x : Rc|%:C = `|x|.
 Proof. by []. Qed.
 
 End complex_extras.
+
+Module RcomplexNormc.
+Section Normc.
+Import Normc.
+Context {R : rcfType}.
+
+Lemma normc0 : `|0 : Rcomplex R| = 0.
+Proof. exact: normc0. Qed.
+
+Lemma normc1 : `|1 : Rcomplex R| = 1.
+Proof. exact: normc1. Qed.
+
+Lemma eq0_normc (x : Rcomplex R) : `|x| = 0 -> x = 0.
+Proof. exact: eq0_normc. Qed.
+
+Lemma le_normcD (x y : Rcomplex R) : `|x + y| <= `|x| + `|y|.
+Proof. exact: le_normcD. Qed.
+
+Lemma normcN (x : Rcomplex R) : `|- x| = `|x|.
+Proof. exact: normcN. Qed.
+
+Lemma normcM (x y : Rcomplex R) : `|x * y : Rcomplex R| = `|x| * `|y|.
+Proof. exact: normcM. Qed.
+
+Lemma normcV (x : Rcomplex R) : `|x^-1| = `|x|^-1.
+Proof. exact: normcV. Qed.
+
+End Normc.
+End RcomplexNormc.
+
+Section Normc.
+Context {R : rcfType}.
+Import RcomplexNormc.
+
+Lemma normc_pown (x : Rcomplex R) n : `|x ^+ n : Rcomplex R| = `|x| ^+ n.
+Proof.
+by elim: n => [|n ih] ; [rewrite 2!expr0 normc1 | rewrite 2!exprSr normcM ih].
+Qed.
+
+Lemma mulc_real (l : R) (x : Rcomplex R) : l%:C * x = l *: x.
+Proof. by case: x => x y /= ; rewrite /GRing.mul/= 2!mul0r subr0 addr0. Qed.
+
+Lemma normc_real (x : R) : `|x%:C : Rcomplex R| = `|x|.
+Proof. by rewrite /Num.norm/= expr0n addr0 sqrtr_sqr. Qed.
+
+Lemma normc_nat (k : nat) : `|k %:R : Rcomplex R| = k%:R.
+Proof. by rewrite -natrc normc_real normr_nat. Qed.
+
+Lemma normc_def (z : Rcomplex R) :
+  `|z| = Num.Def.sqrtr (complex.Re z ^+ 2 + complex.Im z ^+ 2).
+Proof. by case: z. Qed.
+
+End Normc.

@@ -112,9 +112,6 @@ theories/derive/derivative_lemmas.v
 theories/derive/derive_matrix.v
 theories/derive/derive.v
 
-theories/complex_theory/complex_structure.v
-theories/complex_theory/cexp.v
-
 theories/esum.v
 theories/numfun.v
 
@@ -180,6 +177,7 @@ theories/all_analysis.v
 theories/complex_theory/unstable_complex.v
 theories/complex_theory/complex_analysis.v
 theories/complex_theory/holomorphy.v
+theories/complex_theory/cexp.v
 theories/complex_theory/complex_theory.v
 
 theories/showcase/summability.v

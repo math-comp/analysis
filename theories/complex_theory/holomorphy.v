@@ -44,7 +44,8 @@ Local Notation sqrtr := Num.sqrt.
 Local Notation C := R[i].
 Local Notation Rc := (Rcomplex R).
 
-(* TODO : put the h at the left? *)
+Import HBcomplex.
+
 Definition holomorphic (f : C -> C) (c : C) :=
   cvg ((fun h : C => h^-1 * (f (c + h) - f c)) @ 0^').
 
