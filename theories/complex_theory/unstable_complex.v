@@ -13,7 +13,10 @@ Attributes warn(note="This file is experimental.", cats="internal-analysis").
 (* `real-closed`.                                                             *)
 (*                                                                            *)
 (* `f %:Rfun`                                                                 *)
-(* : TODO                                                                     *)
+(* : `f : Rcomplex _ -> Rcomplex _`                                           *)
+(*                                                                            *)
+(* `v %:RC`                                                                   *)
+(* : `v : Rcomplex _`                                                         *)
 (*                                                                            *)
 (******************************************************************************)
 
@@ -28,7 +31,7 @@ Local Open Scope ring_scope.
 Notation  "f %:Rfun" := (f : Rcomplex _ -> Rcomplex _)
   (at level 5, format "f %:Rfun") : complex_scope.
 
-Notation  "v %:RC" := (v : (Rcomplex _))
+Notation  "v %:RC" := (v : Rcomplex _)
   (at level 5, format "v %:RC") : complex_scope.
 
 Section complex_extras.
@@ -137,7 +140,7 @@ rewrite sqr_sqrtr ?addr_ge0 ?sqr_ge0 ?real_normK //=.
 by rewrite lerDl ?sqr_ge0.
 Qed.
 
-Lemma im_normc_ler (x : Rc) : `|Im x| <= normc x.
+Lemma Im_normc_ler (x : Rc) : `|Im x| <= normc x.
 Proof.
 case: x => x y /=.
 rewrite -ler_sqr ?nnegrE ?normr_ge0 ?sqrtr_ge0 //.

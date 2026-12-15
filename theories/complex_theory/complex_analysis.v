@@ -10,9 +10,8 @@ Attributes warn(note="This file is experimental.", cats="internal-analysis").
 (**md**************************************************************************)
 (* # Complex analysis                                                         *)
 (*                                                                            *)
-(* Basis of complex analysis.                                                 *)
-(*                                                                            *)
-(* TODO                                                                       *)
+(* This file instruments the types `R[i]` and `Rcomplex R` to do analysis     *)
+(* using complex numbers.                                                     *)
 (*                                                                            *)
 (******************************************************************************)
 
@@ -75,7 +74,7 @@ Qed.
 #[export] HB.instance Definition _ :=
   PseudoMetricNormedZmod_Lmodule_isNormedModule.Build _ R (Rcomplex R) normcZ.
 
-Lemma Rcomplex_findim : Vector.axiom 2 (Rcomplex R).
+Let Rcomplex_findim : Vector.axiom 2 (Rcomplex R).
 Proof.
 exists (fun x => \row_(i < 2) [:: Re x; Im x]`_i).
   move=> r x y; apply/rowP; move=> i /=; rewrite !mxE.
