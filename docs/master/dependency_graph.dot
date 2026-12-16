@@ -479,6 +479,7 @@ digraph dependencies {
 	"classical/set_interval" -> "reals/reals";
 	"classical/internal_Eqdep_dec" -> "classical/boolp";
 	"classical/unstable" -> "classical/boolp";
+	"classical/unstable" -> "theories/complex_theory/unstable_complex";
 	"classical/wochoice" -> "classical/classical_sets";
 	"reals/constructive_ereal" -> "reals/real_interval";
 	"reals/constructive_ereal" -> "experimental_reals/realseq";
@@ -576,6 +577,7 @@ digraph dependencies {
 	"theories/realfun" -> "theories/real_measure/lebesgue_stieltjes_measure";
 	"theories/derive/derive" -> "theories/realfun";
 	"theories/derive/derive" -> "theories/measure_theory/signed_measure";
+	"theories/derive/derive" -> "theories/complex_theory/complex_analysis";
 	"theories/exp" -> "theories/elementary_functions/trigonometry_functions";
 	"theories/exp" -> "theories/real_measure/measurable_realfun";
 	"theories/elementary_functions/trigonometry_functions" -> "theories/elementary_functions/trigonometry_integral";
@@ -648,5 +650,8 @@ digraph dependencies {
 	"theories/probability_theory/beta_distribution" -> "theories/probability_theory/probability";
 	"theories/probability_theory/probability" -> "theories/all_analysis";
 	"theories/probability_theory/independence" -> "theories/probability_theory/probability";
+	"theories/complex_theory/unstable_complex" -> "theories/complex_theory/complex_analysis";
+	"theories/complex_theory/complex_analysis" -> "theories/complex_theory/holomorphy";
+	"theories/complex_theory/holomorphy" -> "theories/complex_theory/complex_theory";
 	"analysis_stdlib/Rstruct_topology" -> "analysis_stdlib/showcase/uniform_bigO";
 }

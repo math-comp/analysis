@@ -2525,6 +2525,30 @@ subgraph cluster_Analysis {
   "theories/realfun" -> "theories/all_analysis";
   "theories/sequences" -> "theories/all_analysis";
   "theories/topology_theory/topology" -> "theories/all_analysis";
+  "classical/unstable" -> "theories/complex_theory/unstable_complex";
+  "classical/boolp" -> "theories/complex_theory/complex_analysis";
+  "classical/classical_sets" -> "theories/complex_theory/complex_analysis";
+  "classical/functions" -> "theories/complex_theory/complex_analysis";
+  "reals/reals" -> "theories/complex_theory/complex_analysis";
+  "theories/complex_theory/unstable_complex" -> "theories/complex_theory/complex_analysis";
+  "theories/derive/derive" -> "theories/complex_theory/complex_analysis";
+  "theories/ereal" -> "theories/complex_theory/complex_analysis";
+  "theories/normedtype_theory/normedtype" -> "theories/complex_theory/complex_analysis";
+  "theories/topology_theory/topology" -> "theories/complex_theory/complex_analysis";
+  "classical/boolp" -> "theories/complex_theory/holomorphy";
+  "classical/classical_sets" -> "theories/complex_theory/holomorphy";
+  "classical/functions" -> "theories/complex_theory/holomorphy";
+  "reals/reals" -> "theories/complex_theory/holomorphy";
+  "theories/complex_theory/complex_analysis" -> "theories/complex_theory/holomorphy";
+  "theories/complex_theory/unstable_complex" -> "theories/complex_theory/holomorphy";
+  "theories/derive/derive" -> "theories/complex_theory/holomorphy";
+  "theories/ereal" -> "theories/complex_theory/holomorphy";
+  "theories/landau" -> "theories/complex_theory/holomorphy";
+  "theories/normedtype_theory/normedtype" -> "theories/complex_theory/holomorphy";
+  "theories/topology_theory/topology" -> "theories/complex_theory/holomorphy";
+  "theories/complex_theory/complex_analysis" -> "theories/complex_theory/complex_theory";
+  "theories/complex_theory/holomorphy" -> "theories/complex_theory/complex_theory";
+  "theories/complex_theory/unstable_complex" -> "theories/complex_theory/complex_theory";
 
 subgraph cluster_Analysis {
     "theories/showcase/summability"[
