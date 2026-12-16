@@ -294,8 +294,8 @@ rewrite !near_simpl near_withinE near_simpl => Pf; near=> y.
 by have [->|] := eqVneq y x; [by apply: nbhs_singleton|near: y].
 Unshelve. all: by end_near. Qed.
 
-Lemma continuous_injective_withinNx d (T : topologicalType d)
-    d' (U : topologicalType d') (f : T -> U) (x : T) :
+Lemma continuous_injective_withinNx {d} {T : topologicalType d}
+    {d'} {U : topologicalType d'} (f : T -> U) (x : T) :
   {for x, continuous f} ->
   (forall y, f y = f x -> y = x) -> f @ x^' --> (f x)^'.
 Proof.

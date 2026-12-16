@@ -155,6 +155,19 @@ rewrite insubF //; apply/asboolP => fe; apply: Nfe => _/posnumP[eps].
 by rewrite [\forall x \near _, _ <= _](near_shift 0) subr0; apply: fe.
 Unshelve. all: by end_near. Qed.
 
+Lemma shift_addo (f l : V -> W) x :
+ (forall t, f t = f x + l (t - x) +o_(t \near x) (t - x)) <->
+ (forall h, f (h + x) = f x + l h +o_(h \near 0) h).
+Proof.
+split=> [fE t|fE t].
+  rewrite fE addrK; congr (_ + _).
+  rewrite littleo_center0/= addrK.
+  by congr the_littleo; apply/funext => ?/=; rewrite addrK.
+rewrite -[in LHS](@subrK _ x t) fE; congr (_ + _).
+rewrite [in RHS]littleo_center0/=.
+by congr the_littleo; apply/funext => ?/=; rewrite addrK.
+Qed.
+
 End Differential.
 
 Section Differential_numFieldType.
@@ -426,6 +439,16 @@ rewrite -addrA -[LHS]addr0; congr (_ + _).
 apply/eqP; rewrite eq_sym addrC addr_eq0 oppox; apply/eqP.
 rewrite [in LHS]littleo_center0 (comp_centerK x id).
 by rewrite -[- _ in RHS](comp_centerK x).
+Qed.
+
+Lemma linear_continuous_diff `(V : normedModType d R) `(W : normedModType d' R) (f : V -> W) x :
+  (exists2 l : {linear V -> W},
+    continuous l & (forall t, f t = f x + l (t - x) +o_(t \near x) (t - x))) ->
+  differentiable f x.
+Proof.
+move=> [l cl hl].
+have fxl : 'd f x = l :> (V -> W) by exact/(diff_unique cl)/funext/shift_addo.
+by apply/diffP => //=; split; rewrite fxl => // t; rewrite norm_lim_id.
 Qed.
 
 Lemma diff_cst `(V : normedModType d R) `(W : normedModType d' R) a x :

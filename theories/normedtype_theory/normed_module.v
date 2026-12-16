@@ -2586,7 +2586,7 @@ Qed.
 End real_basis.
 
 Section EquivalenceNorms.
-Context {R : realType}.
+Context {R : realType}. (* TODO : generalize to a numFieldType *)
 
 (* FIXME: Specialize to vector space with basis and expose this definition
    (see https://github.com/math-comp/analysis/issues/1911).
