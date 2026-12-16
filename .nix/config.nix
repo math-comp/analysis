@@ -55,7 +55,6 @@ in {
       coq.override.version = "9.1";
       mathcomp.override.version = "2.6.0";
       mathcomp-finmap.override.version = "2.2.4";
-      mathcomp-real-closed.override.version = "master";
     };
   };
 
@@ -106,7 +105,7 @@ in {
 
   ## If you have write access to one of these caches you can
   ## provide the auth token or signing key through a secret
-  ## variable on GitHub. Then, you should give the variable
+  ## variable on GitHub. Then, you should give the variable
   ## name here. For instance, coq-community projects can use
   ## the following line instead of the one above:
   # cachix.coq-community.authToken = "CACHIX_AUTH_TOKEN";
