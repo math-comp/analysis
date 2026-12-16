@@ -1,4 +1,4 @@
-(* mathcomp analysis (c) 2026 Inria and AIST. License: CeCILL-C.              *)
+ (* mathcomp analysis (c) 2026 Inria and AIST. License: CeCILL-C.              *)
 From HB Require Import structures.
 From mathcomp Require Import boot order ssralg ssrint ssrnum matrix.
 From mathcomp Require Import interval rat interval_inference archimedean.
@@ -63,6 +63,7 @@ Reserved Notation "x '`^?' ( r +? s )"
  (format "x  '`^?' ( r  +?  s )", r at next level, at level 11) .
 Reserved Notation "*d%R".
 Reserved Notation "u *d w" (at level 40).
+Reserved Notation "`| A |_F" (at level 0).
 
 Section PseriesDiff.
 Context {R : realType}.
@@ -840,15 +841,10 @@ Local Notation M n m := 'M[R]_(n,m).
 Local Notation rV n := 'rV[R]_n.
 Local Notation cV n := 'cV[R]_n.
 
-(* frobnorm (A B)^2 = sum (i, j < n) (row a i . col b j)^2 <= sum (i, j < n) ||row a i ||^2 ||row b j || ^2
-
-frobnorm (A) ^2 * frobnorm B ^2 = (sum (i < n) ||row a i|| ^2) * (sum (j < n) ||row b j||^2)
-*)
+Local Notation "`| A |_F" := (frobenius_norm A).
 
 Definition frobenius_norm {n m} (A : M n m) : R :=
   Num.sqrt (\tr (A *m A^T)).
-
-Local Notation "`| A |_F" := (frobenius_norm A) (at level 0).
 
 Let norm_ge0 {n m} (A : M n m) : 0 <= `|A|_F.
 Proof. exact: sqrtr_ge0. Qed.
@@ -1012,9 +1008,8 @@ Lemma mx_exp_commute n (A : 'M[R]_n.+1) : GRing.comm A (mx_exp A).
 Proof.
 rewrite/GRing.comm/mx_exp.
 Qed.
-
-Fail Definition fail := ltac:(fail "END OF WORK LINE").
-
+End mxexp.
+Local Notation "`| A |_F" := (frobenius_norm A).
 
 Section expeR.
 Context {R : realType}.
