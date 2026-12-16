@@ -1,4 +1,5 @@
 (* mathcomp analysis (c) 2026 Inria and AIST. License: CeCILL-C.              *)
+From HB Require Import structures.
 From mathcomp Require Import boot order ssralg ssrint ssrnum matrix.
 From mathcomp Require Import interval rat interval_inference archimedean.
 #[warning="-warn-library-file-internal-analysis"]
@@ -60,6 +61,8 @@ Local Open Scope ring_scope.
 
 Reserved Notation "x '`^?' ( r +? s )"
  (format "x  '`^?' ( r  +?  s )", r at next level, at level 11) .
+Reserved Notation "*d%R".
+Reserved Notation "u *d w" (at level 40).
 
 Section PseriesDiff.
 Context {R : realType}.
@@ -621,6 +624,397 @@ Canonical expR_inum (i : Itv.t) (x : Itv.def (@Itv.num_sem R) i) :=
   Itv.mk (num_spec_expR x).
 
 End expR.
+
+Import vector.
+Section dot_product0.
+
+Variables (R : ringType) (n : nat).
+Implicit Types u v w : 'rV[R]_n.
+
+Definition dotmul u v : R := (u *m v^T) 0 0.
+Local Notation "*d%R" := (@dotmul _).
+Local Notation "u *d w" := (dotmul u w).
+
+Lemma dotmulP u v : u *m v^T = (u *d v)%:M.
+Proof. by rewrite /dotmul -mx11_scalar. Qed.
+
+Lemma dotmulE u v : u *d v = \sum_k u 0 k * v 0 k.
+Proof. by rewrite [LHS]mxE; apply: eq_bigr=> i; rewrite mxE. Qed.
+
+Lemma dotmul0v v : 0 *d v = 0.
+Proof. by rewrite [LHS]mxE big1 // => i; rewrite mxE mul0r. Qed.
+
+Lemma dotmulv0 v : v *d 0 = 0.
+Proof. by rewrite /dotmul trmx0 mulmx0 mxE. Qed.
+
+Lemma dotmulDr u b c : u *d (b + c) = u *d b + u *d c.
+Proof. by rewrite {1}/dotmul linearD /= mulmxDr mxE. Qed.
+
+Lemma dotmulDl u b c : (b + c) *d u = b *d u + c *d u.
+Proof. by rewrite {1}/dotmul mulmxDl mxE. Qed.
+
+Lemma dotmulvN u v : u *d -v = - (u *d v).
+Proof. by rewrite /dotmul linearN /= mulmxN mxE. Qed.
+
+Lemma dotmulNv u v : - u *d v = - (u *d v).
+Proof. by rewrite /dotmul mulNmx mxE. Qed.
+
+Lemma dotmulBr u b c : u *d (b - c) = u *d b - u *d c.
+Proof. by rewrite dotmulDr dotmulvN. Qed.
+
+Lemma dotmulBl u b c : (b - c) *d u = b *d u - c *d u.
+Proof. by rewrite dotmulDl dotmulNv. Qed.
+
+Lemma dotmulZv u k v : (k *: u) *d v = k * (u *d v).
+Proof. by rewrite /dotmul -scalemxAl mxE. Qed.
+
+(* Lemma dotmul_delta_mx u i : u *d 'e_i = u``_i.
+Proof.
+rewrite /dotmul trmx_delta mxE (bigD1 i) //= mxE !eqxx mulr1.
+by rewrite big1 ?addr0 // => j jnei; rewrite mxE (negbTE jnei) /= mulr0.
+Qed.
+
+Lemma dote2 i j : ('e_i : 'rV[R]_n) *d 'e_j = (i == j)%:R.
+Proof. by rewrite dotmul_delta_mx mxE eqxx eq_sym. Qed. *)
+
+(* Lemma dotmul_eq u v : (forall x, u *d x = v *d x) -> u = v. *)
+(* Proof. by move=> uv; apply/rowP => i; rewrite -!dotmul_delta_mx uv. Qed. *)
+
+Lemma mxE_dotmul_row_col m p (M : 'M[R]_(m, n)) (N : 'M[R]_(n, p)) i j :
+  (M *m N) i j = (row i M) *d (col j N)^T.
+Proof. rewrite !mxE dotmulE; apply/eq_bigr => /= k _; by rewrite !mxE. Qed.
+
+(* Lemma coorE (p : 'rV[R]_n) i : p 0 i = p *d 'e_i.
+Proof. by rewrite dotmul_delta_mx. Qed. *)
+
+(* Lemma colE (v : 'rV[R]_n) j : col j v = 'e_j *m v^T.
+Proof.
+apply/colP => i; rewrite {i}(ord1 i) !mxE coorE /dotmul mxE.
+apply: eq_bigr => /= i _; rewrite !mxE eqxx /=.
+case/boolP : (i == j) => /=; by rewrite ?(mulr1,mul1r,mul0r,mulr0).
+Qed. *)
+
+(* Lemma mxE_dotmul (M : 'M[R]_n) i j : M i j = 'e_j *d row i M.
+Proof. by rewrite mxE_col_row /dotmul colE. Qed. *)
+
+End dot_product0.
+Notation "*d%R" := (@dotmul _ _) : ring_scope.
+Notation "u *d w" := (dotmul u w) : ring_scope.
+
+
+
+Section com_dot_product.
+
+Variables (R : comRingType) (n : nat).
+
+Implicit Types u v : 'rV[R]_n.
+
+Lemma dotmulC u v : u *d v = v *d u.
+Proof. by rewrite /dotmul -[_ *m _]trmxK trmx_mul !trmxK mxE. Qed.
+
+Lemma dotmulD u v : (u + v) *d (u + v) = u *d u + (u *d v) *+ 2 + v *d v.
+Proof. by rewrite dotmulDr 2!dotmulDl mulr2n !addrA ![v *d _]dotmulC. Qed.
+
+Lemma dotmulvZ u k v : u *d (k *: v) = k * (u *d v).
+Proof. by rewrite /dotmul linearZ /= -scalemxAr mxE. Qed.
+
+End com_dot_product.
+
+Section dot_product.
+
+Variables (T : realDomainType) (n : nat).
+
+Implicit Types u v w : 'rV[T]_n.
+
+Lemma le0dotmul u : 0 <= u *d u.
+Proof. rewrite dotmulE sumr_ge0 // => i _; by rewrite -expr2 sqr_ge0. Qed.
+
+Lemma dotmulvv0 u : (u *d u == 0) = (u == 0).
+Proof.
+apply/idP/idP; last by move/eqP ->; rewrite dotmul0v.
+rewrite dotmulE psumr_eq0; first by move=> i _; rewrite -expr2 sqr_ge0.
+move/allP => H; apply/eqP/rowP => i.
+apply/eqP; by rewrite mxE -sqrf_eq0 expr2 -(implyTb ( _ == _)) H.
+Qed.
+
+End dot_product.
+
+Section euclidean_norm.
+Context {T : rcfType} {n : nat}.
+Implicit Types u v : 'rV[T]_n.
+
+Local Notation "''[' u , v ]" := (dotmul u v) : ring_scope.
+Local Notation "''[' u ]" := '[u, u]%R : ring_scope.
+
+Definition enorm u : T := Num.sqrt '[u].
+
+Local Notation "`| x |_e" := (enorm x).
+
+Lemma dotmulvv u : u *d u = `| u |_e ^+ 2.
+Proof.
+rewrite /enorm [_ ^+ _]sqr_sqrtr // dotmulE sumr_ge0 //.
+by move=> i _; rewrite sqr_ge0.
+Qed.
+
+Lemma enorm0 : `| 0 |_e = 0.
+Proof. by rewrite /enorm dotmul0v sqrtr0. Qed.
+
+Lemma enorm_ge0 u : `| u |_e >= 0.
+Proof. exact: sqrtr_ge0. Qed.
+Hint Resolve enorm_ge0 : core.
+
+Lemma enormZ (k : T) u : `| k *: u |_e = `| k | * `| u |_e.
+Proof.
+by rewrite /enorm dotmulvZ dotmulZv mulrA sqrtrM -expr2 ?sqrtr_sqr // sqr_ge0.
+Qed.
+
+Lemma enorm_eq0 u : (`| u |_e == 0) = (u == 0).
+Proof. by rewrite -sqrtr0 eqr_sqrt // ?dotmulvv0 // le0dotmul. Qed.
+
+Lemma enorm_gt0 u : (0 < `| u |_e ) = (u != 0).
+Proof. by rewrite lt_neqAle enorm_ge0 andbT eq_sym enorm_eq0. Qed.
+End euclidean_norm.
+
+Notation "`| x |_e" := (enorm x).
+
+Lemma CauchySchwarz_rV {R : rcfType} {n : nat} (a b : 'rV[R]_n) :
+  (a *d b) ^+ 2 <= (a *d a) * (b *d b).
+Proof.
+suffices: 0 <= (b *d b) * (a *d a) - (a *d b) ^+ 2.
+  rewrite subr_ge0.
+  by rewrite mulrC.
+rewrite subr_ge0 expr2 mulrC !dotmulvv /= -expr2.
+have [->|hb] := eqVneq b 0.
+  rewrite dotmulv0 expr0n.
+  rewrite enorm0.
+  by rewrite expr0n mul0r.
+pose t := (a *d b) / (`|b|_e ^+ 2).
+have h : 0 <= `|a - t *: b|_e ^+ 2.
+  by rewrite exprn_ge0// enorm_ge0.
+rewrite -(dotmulvv (a - t *: b)) in h.
+rewrite dotmulBl dotmulBr dotmulvv in h.
+rewrite dotmulvZ in h.
+rewrite -dotmulvv in h.
+rewrite /t in h.
+have h1 : 0 <= a *d a - (a *d b) ^+ 2 / `|b|_e ^+ 2.
+  move: h.
+  rewrite dotmulBr dotmulvZ.
+  rewrite (dotmulC ((a *d b / `|b|_e ^+ 2) *: b) a).
+  rewrite dotmulvZ dotmulC dotmulvv /t expr2 -!expr2 dotmulZv dotmulvv.
+  rewrite divfK /=.
+    by rewrite sqrf_eq0 enorm_eq0.
+  by rewrite subrr subr0 !expr2 mulrAC.
+have h2 : 0 <= `|b|_e ^+ 2 * (a *d a) - (a *d b) ^+ 2.
+  have pos: 0 < `|b|_e ^+ 2.
+    by rewrite exprn_gt0// enorm_gt0.
+  suff: `|b|_e ^+ 2 * (a *d a - (a *d b) ^+ 2 / `|b|_e ^+ 2) =
+      `|b|_e ^+ 2 * (a *d a) - (a *d b) ^+ 2.
+    move=> eq_step.
+    rewrite -eq_step.
+    by apply: mulr_ge0; [rewrite ltW | exact h1].
+  rewrite mulrBr.
+  congr (_ - _)%R.
+  by rewrite mulrCA divff ?mulr1// sqrf_eq0 enorm_eq0.
+rewrite -subr_ge0 mulrC.
+by rewrite dotmulvv mulrC in h2.
+Qed.
+
+Lemma le_enormD {R : rcfType} n (x y : 'rV[R]_n) :
+  `|x + y|_e <= `|x|_e + `|y|_e.
+Proof.
+rewrite -ler_sqr ?nnegrE ?addr_ge0 ?enorm_ge0 //.
+rewrite -dotmulvv dotmulDl 2!dotmulDr 2!dotmulvv.
+rewrite sqrrD -!addrA lerD2l !addrA lerD2r.
+rewrite (dotmulC y x) -2!mulr2n lerMn2r /=.
+have nxye_gt0 : 0 <= `|x|_e * `|y|_e by rewrite mulr_ge0 ?enorm_ge0.
+have [xy0|xy0] := leP 0 (x *d y) ; last first.
+  by apply: le_trans ; first exact/ltW/xy0.
+rewrite -ler_sqr ?nnegrE ?enorm_ge0 // exprMn -2!dotmulvv.
+exact: CauchySchwarz_rV.
+Qed.
+
+Section mxexp.
+Context {R : realType}.
+HB.instance Definition _ n m := isPointed.Build 'M[R]_(n,m) 0.
+Local Notation M n m := 'M[R]_(n,m).
+Local Notation rV n := 'rV[R]_n.
+Local Notation cV n := 'cV[R]_n.
+
+(* frobnorm (A B)^2 = sum (i, j < n) (row a i . col b j)^2 <= sum (i, j < n) ||row a i ||^2 ||row b j || ^2
+
+frobnorm (A) ^2 * frobnorm B ^2 = (sum (i < n) ||row a i|| ^2) * (sum (j < n) ||row b j||^2)
+*)
+
+Definition frobenius_norm {n m} (A : M n m) : R :=
+  Num.sqrt (\tr (A *m A^T)).
+
+Local Notation "`| A |_F" := (frobenius_norm A) (at level 0).
+
+Let norm_ge0 {n m} (A : M n m) : 0 <= `|A|_F.
+Proof. exact: sqrtr_ge0. Qed.
+Hint Resolve norm_ge0 : core.
+
+Lemma sqr_frobenius_norm n m (A : M n m) : `|A|_F ^+2 = \tr (A *m A^T).
+Proof.
+rewrite [LHS]sqr_sqrtr // sumr_ge0 => [i _ | //].
+by rewrite mxE sumr_ge0 => [j _ |//] ; rewrite mxE -expr2 sqr_ge0.
+Qed.
+
+Lemma sqr_frobenius_normE n m (A : M n m) :
+  `|A|_F ^+2 = \sum_ij A ij.1 ij.2 ^+2.
+Proof.
+rewrite sqr_frobenius_norm.
+rewrite -(pair_bigA _ (fun i j => A i j ^+2))/= ; apply: eq_bigr.
+by move=> i _ ; rewrite mxE ; apply: eq_bigr=> j _ ; rewrite mxE expr2.
+Qed.
+
+Lemma sqr_frobenius_norm_cols n m (A : M n m) :
+  `|A|_F ^+2 = \sum_j `|(col j A)^T|_e ^+2.
+Proof.
+rewrite sqr_frobenius_norm /mxtrace. under eq_bigr do rewrite mxE.
+rewrite exchange_big /= ; apply: eq_bigr => j _.
+rewrite -dotmulvv [RHS]mxE ; apply: eq_bigr => i _.
+by rewrite !mxE.
+Qed.
+
+Lemma frobenius_norm_col n (x : cV n) : `|x|_F = `|x^T|_e.
+Proof.
+apply: sqr_inj ; rewrite ?nnegrE ?enorm_ge0 // sqr_frobenius_norm_cols.
+by rewrite big_ord1 ; congr (`|_^T|_e^+2) ; apply/colP=> j ; rewrite mxE.
+Qed.
+
+Lemma sqr_frobenius_norm_rows n m (A : M n m) :
+  `|A|_F ^+2 = \sum_i `|row i A|_e ^+2.
+Proof.
+rewrite sqr_frobenius_norm /mxtrace. under eq_bigr do rewrite mxE.
+apply: eq_bigr => i _.
+rewrite -dotmulvv [RHS]mxE ; apply: eq_bigr => j _.
+by rewrite !mxE.
+Qed.
+
+Lemma frobenius_norm_row n (x : rV n) : `|x|_F = `|x|_e.
+Proof.
+apply: sqr_inj ; rewrite ?nnegrE ?enorm_ge0 // sqr_frobenius_norm_rows.
+by rewrite big_ord1 ; congr (`|_|_e^+2) ; apply/rowP=> i ; rewrite mxE.
+Qed.
+
+Lemma frobenius_norm_mulmx n m k (A : M n m) (B : M m k) :
+  `|A *m B|_F <= `|A|_F * `|B|_F.
+Proof.
+rewrite -ler_sqr ?nnegrE ?mulr_ge0 // sqr_frobenius_normE exprMn.
+under eq_bigr do rewrite mxE_dotmul_row_col.
+rewrite -(pair_bigA _ (fun i j => (row i A *d (col j B)^T) ^+2))/=.
+rewrite sqr_frobenius_norm_rows sqr_frobenius_norm_cols.
+rewrite big_distrl/=. apply: ler_sum => i _.
+rewrite big_distrr/=. apply: ler_sum=> j _.
+rewrite -2!dotmulvv ; exact: CauchySchwarz_rV.
+Qed.
+
+Let norm0 {n m} : `|0 : M n m|_F = 0.
+Proof.
+by rewrite/frobenius_norm mul0mx mxtrace0 sqrtr0.
+Qed.
+
+Lemma frobenius_norm_tr n m (A : M n m) : `|A^T|_F = `|A|_F.
+Proof.
+by rewrite/frobenius_norm trmxK mxtrace_mulC.
+Qed.
+
+Lemma frobenius_norm_mxvec n m (A : M n m) : `|A|_F = `|mxvec A|_e.
+Proof.
+congr Num.sqrt. rewrite/*d%R ; rewrite [RHS]mxE.
+under [LHS]eq_bigr do rewrite mxE. rewrite pair_bigA/=.
+transitivity (\sum_(ij : 'I_n * 'I_m) (mxvec A 0 (mxvec_index ij.1 ij.2) * (mxvec A)^T (mxvec_index ij.1 ij.2) 0)).
+  by apply: eq_bigr=> -[i j] /= _ ; rewrite 2!mxE mxvecE.
+by rewrite (reindex _ (curry_mxvec_bij _ _))/= ; apply: eq_bigr => -[].
+Qed.
+
+Let ler_normD {n m} (A B : M n m) : `|A + B|_F <= `|A|_F + `|B|_F.
+Proof. by rewrite 3!frobenius_norm_mxvec linearD/= le_enormD. Qed.
+
+Let normZ {n m} r (A : M n m) : `|r *: A|_F = `|r| * `|A|_F.
+Proof. by rewrite 2!frobenius_norm_mxvec linearZ enormZ. Qed.
+
+HB.instance Definition _ n m :=
+  Norm.isSemiNorm.Build R (M n m) frobenius_norm norm0 norm_ge0 ler_normD normZ.
+
+Let norm0_eq0 {n m} (A : M n m) : `|A|_F = 0 -> A = 0.
+Proof.
+by move/eqP ; rewrite frobenius_norm_mxvec enorm_eq0 mxvec_eq0 => /eqP.
+Qed.
+
+HB.instance Definition _ n m :=
+  Norm.SemiNorm_isNorm.Build R (M n m) frobenius_norm norm0_eq0.
+
+Definition mx_exp_coeff n (x : 'M[R]_n.+1):=
+  [sequence x ^+ k / k`!%:R]_k.
+
+Definition mx_exp n (x : 'M[R]_n.+1) := limn (series (mx_exp_coeff x)).
+
+Lemma frobenius_norm1 n  : `|1 : 'M[R]_n.+1|_F = Num.sqrt n.+1%:R.
+Proof. by rewrite/frobenius_norm mul1mx trmx1 mxtrace1. Qed.
+
+Lemma frobenius_norm_pown n k (x : 'M[R]_n.+1) :
+  (0 < k)%nat -> `|x ^+ k|_F <= `|x|_F ^+ k.
+Proof.
+case:k => [//|+ _] ; elim ; first by rewrite 2!expr1.
+move=> k ih ; rewrite exprS [leRHS]exprS.
+by rewrite (le_trans (frobenius_norm_mulmx _ _)) // ler_wpM2l.
+Qed.
+
+Lemma natmul_scaler n k : k%:R = k%:R *: 1 :> 'M[R]_n.+1.
+Proof.
+elim: k ; first by rewrite scale0r.
+by move=> k ih ; rewrite 2!mulrS scalerDl ih scale1r.
+Qed.
+
+Lemma seriesMl (T : ringType) (x : T) (u : T^nat) :
+  [series x * u n]_n = ( *%R x) \o [series u n]_n.
+Proof. by apply/funext=> n /= ; rewrite mulr_sumr. Qed.
+
+Lemma cvg_mulmxl n m k (A : M n m) (F : set_system (M m k)) (L : M m k) :
+  F --> L -> A *m x@[x --> F] --> A *m L.
+Proof.
+by move=> FF ? ; apply: cvg_fmap ; first exact: linear_findim_continuous.
+Qed.
+
+Lemma lim_mulmxm n m k (A : M n m) (F : set_system (M m k)) :
+  ProperFilter F -> cvg F -> lim (A *m x@[x --> F]) = A *m lim F.
+Proof. move=> FF cvgF ; apply/cvg_lim => // ; exact: cvg_mulmxl. Qed.
+
+Lemma is_cvg_series_mx_exp_coeff n (A : 'M[R]_n.+1) :
+  cvgn (series (mx_exp_coeff A)).
+Proof.
+case: (equivalence_norms (@frobenius_norm n.+1 n.+1) Num.norm).
+move=> /= M M_gt0 Mbound0 ; have M_ge0 : 0 <= M by exact: ltW.
+have MnormF (A' : 'M[R]_n.+1) : `|A'| <= M * `|A'|_F by case:(Mbound0 A').
+have MFnorm (A' : 'M[R]_n.+1) : `|A'|_F <= M * `|A'| by case:(Mbound0 A').
+apply: normed_cvg.
+(* TODO: simplify near_series_squeeze_is_cvgn? *)
+apply: (@near_series_squeeze_is_cvgn _ _
+       [sequence M * Num.sqrt n.+1%:R * exp_coeff `|A|_F k]_k) ; first 3 last.
+- rewrite seriesMl ; apply/cvg_ex; exists (M * Num.sqrt n.+1%:R * expR `|A|_F).
+  rewrite/comp/=. apply (@cvg_mulmxl n.+1 n.+1 n.+1 \oo). ; apply: cvg_mulmxl. ; apply: cvg_mulmxl. ; apply/cvgP ; apply: cvg_comp.
+    exact: is_cvg_series_exp_coeff.
+  under eq_cvg. under eq_cvg do rewrite -mulrA => /=. apply: cvg_mulmxl. apply: cvg_fmap ; [exact: mulrl_continuous | by move=> ? res ; exact: res].
+- near=> k ; exact: normr_ge0.
+- by near=> k ; rewrite !mulr_ge0 // exprn_ge0.
+near=> k ; rewrite /mx_exp_coeff/= /exp_coeff/= -mulrA.
+apply/(le_trans (MnormF _))/ler_pM ; rewrite // mulrCA.
+apply/(le_trans (frobenius_norm_mulmx _ _))/ler_pM => //.
+  by apply: frobenius_norm_pown ; near: k.
+rewrite natmul_scaler invrZ ; [by rewrite unitfE | exact: unitr1|].
+by rewrite invr1 normZ normfV normr_nat frobenius_norm1 mulrC.
+Unshelve. all: by end_near.
+Qed.
+
+Lemma mx_exp_commute n (A : 'M[R]_n.+1) : GRing.comm A (mx_exp A).
+Proof.
+rewrite/GRing.comm/mx_exp.
+Qed.
+
+Fail Definition fail := ltac:(fail "END OF WORK LINE").
+
 
 Section expeR.
 Context {R : realType}.
