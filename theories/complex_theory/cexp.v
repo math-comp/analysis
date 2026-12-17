@@ -150,7 +150,7 @@ rewrite -[LHS]lim_cvg_fmap ; [by [] | exact: Re_continuous | |].
 rewrite cosE -fmap_comp ; congr (lim (_ @[x --> \oo])).
 apply/funext => n ; rewrite series_linear /= ; congr series.
 apply/funext => i ; rewrite /complex_exp_coeff/= exprMn expri.
-by rewrite exprc -natrc -mulrA divrc /= mulr0 subr0 (mulrC (t ^+ i)) mulrA.
+by rewrite exprc -natrc -[in LHS]mulrA divrc/= mulr0 subr0 (mulrC (t ^+ i)) mulrA.
 Qed.
 
 Lemma expi_Im (R : realType) (t : R) : complex.Im (exp ('i * t%:C)) = sin t.
@@ -160,7 +160,7 @@ rewrite -[LHS]lim_cvg_fmap ; [by [] | exact: Im_continuous | |].
 rewrite sinE -fmap_comp ; congr (lim (_ @[x --> \oo])).
 apply/funext => n ; rewrite series_linear /= ; congr series.
 apply/funext => i ; rewrite /complex_exp_coeff/= exprMn expri.
-rewrite exprc -natrc -mulrA divrc /= mulr0 add0r (mulrC (t ^+ i)) mulrA.
+rewrite exprc -natrc -[in LHS]mulrA divrc /= mulr0 add0r (mulrC (t ^+ i)) mulrA.
 case: (@idP (odd i)) => [/odd_halfK <- | _ /=] ; first by rewrite doubleK.
 by rewrite 6!mul0r.
 Qed.
