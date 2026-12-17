@@ -1,12 +1,12 @@
 (* mathcomp analysis (c) 2026 Inria and AIST. License: CeCILL-C.              *)
 From HB Require Import structures.
 From mathcomp Require Import boot order ssralg ssrint ssrnum matrix.
-From mathcomp Require Import interval rat.
-From mathcomp Require Import mathcomp_extra boolp reals ereal nsatz_realtype.
+From mathcomp Require Import interval rat complex.
+From mathcomp Require Import mathcomp_extra boolp reals ereal.
 From mathcomp Require Import classical_sets signed_measure functions topology.
 Import Order.TTheory GRing.Theory Num.Def Num.Theory.
 From mathcomp Require Import normedtype landau sequences derive realfun.
-From mathcomp Require Import sequences exp trigo complex unstable_complex
+From mathcomp Require Import sequences exp trigo unstable_complex
   complex_analysis.
 
 Attributes warn(note="This file is experimental.", cats="internal-analysis").
@@ -21,7 +21,7 @@ Local Open Scope classical_set_scope.
 Local Open Scope ring_scope.
 Local Open Scope complex_scope.
 
-Lemma Re_real (R : rcfType) (x : R) : Re x%:C = x.
+Lemma Re_real (R : rcfType) (x : R) : complex.Re x%:C = x :> R.
 Proof. by []. Qed.
 
 Lemma lim_cvg_fmap d (T : ptopologicalType d) d' (T' : ptopologicalType d')
@@ -52,7 +52,7 @@ Arguments lim_fmap {_ _ _ _ _} _ {_}.
 Lemma limc_morph {R : realType} (F : set_system R) : ProperFilter F ->
   lim ((x%:C : Rcomplex R)@[x --> F]) = (lim F)%:C :> Rcomplex R.
 Proof.
-move=> FF ; apply: (lim_fmap (@Re R : Rcomplex R -> R^o)) => //.
+move=> FF ; apply: (lim_fmap (@complex.Re R : Rcomplex R -> R^o)) => //.
   exact: real_complex_continuous.
 exact: Re_continuous.
 Qed.
@@ -143,7 +143,7 @@ Qed.
 Lemma divrc (R : rcfType) (x y : R) : x%:C / y%:C = (x / y)%:C.
 Proof. by rewrite invrc mulrc. Qed.
 
-Lemma expi_Re (R : realType) (t : R) : Re (exp ('i * t%:C)) = cos t.
+Lemma expi_Re (R : realType) (t : R) : complex.Re (exp ('i * t%:C)) = cos t.
 Proof.
 rewrite -[LHS]lim_cvg_fmap ; [by [] | exact: Re_continuous | |].
   exact: is_cvg_series_complex_exp_coeff.
@@ -153,7 +153,7 @@ apply/funext => i ; rewrite /complex_exp_coeff/= exprMn expri.
 by rewrite exprc -natrc -mulrA divrc /= mulr0 subr0 (mulrC (t ^+ i)) mulrA.
 Qed.
 
-Lemma expi_Im (R : realType) (t : R) : Im (exp ('i * t%:C)) = sin t.
+Lemma expi_Im (R : realType) (t : R) : complex.Im (exp ('i * t%:C)) = sin t.
 Proof.
 rewrite -[LHS]lim_cvg_fmap ; [by [] | exact: Im_continuous | |].
   exact: is_cvg_series_complex_exp_coeff.
