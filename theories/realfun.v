@@ -16,31 +16,34 @@ From mathcomp Require Import derive sequences real_interval numfun.
 (* numbers (e.g., the continuity of the inverse of a continuous function,     *)
 (* L'Hopital's rule).                                                         *)
 (*                                                                            *)
-(* ```                                                                        *)
+(* `derivable_oo_LRcontinuous f x y`                                          *)
+(* : `f` is derivable in $]x, y[$ and continuous up to the boundary, i.e.,    *)
+(* : `f @ x^'+ --> f x` and `f @ y^'- --> f y`                                *)
 (*                                                                            *)
-(*     derivable_oo_LRcontinuous f x y == f is derivable in `]x, y[ and       *)
-(*                             continuous up to the boundary, i.e.,           *)
-(*                             f @ x^'+ --> f x  and  f @ y^'- --> f y        *)
-(*        derivable_oy_Rcontinuous f x == f is derivable in `]x, +oo[ and     *)
-(*                             f @ x^'+ --> f x                               *)
-(*       derivable_Nyo_Lcontinuous f x == f is derivable in `]-oo, x[ and     *)
-(*                             f @ x^'- --> f x                               *)
+(* `derivable_oy_Rcontinuous f x`                                             *)
+(* : `f` is derivable in $]x, +\infty[$ and `f @ x^'+ --> f x`                *)
 (*                                                                            *)
-(*    total_variation a b f == the sup over all variations of f from a to b   *)
-(*             neg_tv a f x == the decreasing component of f                  *)
-(*             pos_tv a f x == the increasing component of f                  *)
-(* ```                                                                        *)
+(* `derivable_Nyo_Lcontinuous f x`                                            *)
+(* : `f` is derivable in $]-\infty, x[$ and `f @ x^'- --> f x`                *)
+(*                                                                            *)
+(* `total_variation a b f`                                                    *)
+(* : the sup over all variations of `f` from `a` to `b`                       *)
+(*                                                                            *)
+(* `neg_tv a f x`                                                             *)
+(* : the decreasing component of `f`                                          *)
+(*                                                                            *)
+(* `pos_tv a f x`                                                             *)
+(* : the increasing component of `f`                                          *)
 (*                                                                            *)
 (* Limit superior and inferior for functions:                                 *)
-(* ```                                                                        *)
-(*   lime_sup f a/lime_inf f a == limit sup/inferior of the extended real-    *)
-(*                             valued function f at point a                   *)
-(* ```                                                                        *)
+(*                                                                            *)
+(* `lime_sup f a`/`lime_inf f a`                                              *)
+(* : limit sup/inf of the extended real-valued function `f` at point `a`      *)
 (*                                                                            *)
 (* Discontinuities:                                                           *)
-(* ```                                                                        *)
-(*   discontinuity f r == r is a discontinuity of function f                  *)
-(* ```                                                                        *)
+(*                                                                            *)
+(* `discontinuity f r`                                                        *)
+(* : `r` is a discontinuity of function `f`                                   *)
 (*                                                                            *)
 (* There are several statements for l'Hopital's rule depending on whether     *)
 (* $x\to \{a^+,b^-,c,-\infty,+\infty\}$ and $g\to \{0, +\infty, -\infty\}$.   *)
@@ -1953,13 +1956,14 @@ Lemma nondecreasing_total_variation a b f : a <= b ->
 Proof.
 rewrite le_eqVlt => /predU1P[<-{b} ?|ab ndf].
   by rewrite total_variationxx subrr.
-rewrite /total_variation [X in ereal_sup X](_ : _ = [set (f b - f a)%:E]); last first.
+rewrite /total_variation.
+rewrite [X in ereal_sup X](_ : _ = [set (f b - f a)%:E]); last first.
   by rewrite ereal_sup1.
 apply/seteqP; split => [x/= [s [t abt <-{s} <-{x}]]|x/= ->{x}].
   by rewrite nondecreasing_variation.
 exists (variation a b f [:: b]) => //.
-  exact/variations_variation/itv_partition1.
-by rewrite nondecreasing_variation//; exact: itv_partition1.
+  exact/variations_variation/subdivision1.
+by rewrite nondecreasing_variation//; exact: subdivision1.
 Qed.
 
 Lemma total_variationN a b f : TV a b (\- f) = TV a b f.
@@ -1979,7 +1983,7 @@ Proof.
 rewrite le_eqVlt => /predU1P[<-{b}|ab].
   by rewrite total_variationxx subrr normr0.
 apply: ereal_sup_ubound => /=; exists (variation a b f [:: b]).
-  exact/variations_variation/itv_partition1.
+  exact/variations_variation/subdivision1.
 by rewrite /variation/= big_nat_recr//= big_nil add0r.
 Qed.
 
@@ -2031,12 +2035,12 @@ rewrite le_eqVlt=> /predU1P[<-{b}|cb]; first by rewrite total_variationxx adde0.
 have [abf|abf] := pselect (BV a b f); last first.
   rewrite {3}/total_variation hasNub_ereal_sup ?leey//.
   by apply: variations_neq0 => //; rewrite (lt_trans ac).
-have H s t : itv_partition a c s -> itv_partition c b t ->
+have H s t : subdivision a c s -> subdivision c b t ->
     (TV a b f >= (variation a c f s)%:E + (variation c b f t)%:E)%E.
   move=> acs cbt; rewrite -EFinD; apply: le_ereal_sup.
   exists (variation a b f (s ++ t))%:E.
     eexists; last reflexivity.
-    by exists (s ++ t) => //; exact: itv_partition_cat acs cbt.
+    by exists (s ++ t) => //; exact: subdivision_cat acs cbt.
   by rewrite -variation_cat// ltW.
 rewrite [leRHS]ereal_sup_EFin//.
   by apply: variations_neq0; rewrite (lt_trans ac).
@@ -2054,7 +2058,7 @@ apply: supS.
 - by split => //; apply: variations_neq0; rewrite (lt_trans ac).
 - move=> r/= [s [l' acl' <-{s}]] [t [l cbl] <-{t} <-{r}].
   exists (l' ++ l); last by rewrite -variation_cat// ltW.
-  exact/(itv_partition_cat acl' cbl).
+  exact/(subdivision_cat acl' cbl).
 Qed.
 
 Let total_variationD2 a b c f : a <= c -> c <= b ->
@@ -2082,17 +2086,17 @@ rewrite /total_variation [x in (x + _)%E]ereal_sup_EFin //.
 rewrite [x in (_ + x)%E]ereal_sup_EFin //; first exact: variations_neq0.
 rewrite -EFinD -sup_sumE /has_sup; [(by split => //; exact: variations_neq0)..|].
 apply: ge_ereal_sup => ? [? [l pacl <- <-]]; rewrite lee_fin.
-apply: (le_trans (variation_itv_partitionLR _ ac _ _)) => //.
+apply: (le_trans (variation_subdivisionLR _ ac _ _)) => //.
 apply: ub_le_sup => /=.
   case: bdAB => M ubdM; case: bdAC => N ubdN; exists (N + M).
   move=> q [?] [i pabi <-] [? [j pbcj <-]] <-.
   by apply: lerD; [apply: ubdN; exists i|apply: ubdM; exists j].
-exists (variation a c f (itv_partitionL l c)).
-  by apply: variations_variation; exact: itv_partitionLP pacl.
-exists (variation c b f (itv_partitionR l c)).
-  by apply: variations_variation; exact: itv_partitionRP pacl.
+exists (variation a c f (subdivisionL l c)).
+  by apply: variations_variation; exact: subdivisionLP pacl.
+exists (variation c b f (subdivisionR l c)).
+  by apply: variations_variation; exact: subdivisionRP pacl.
 by rewrite -variation_cat// ?ltW//;
-  [exact: itv_partitionLP pacl|exact: itv_partitionRP pacl].
+  [exact: subdivisionLP pacl|exact: subdivisionRP pacl].
 Qed.
 
 Lemma total_variationD a b c f : a <= c -> c <= b ->
@@ -2198,7 +2202,7 @@ have xbfin : TV x b f \is a fin_num.
 have [//|?] := @ub_ereal_sup_adherent R _ (eps%:num / 2) _ xbfin.
 case=> ? [l + <- <-]; rewrite -/(total_variation x b f).
 move: l => [|i j].
-  by move=> /itv_partition_nil /eqP; rewrite lt_eqF.
+  by move=> /subdivision_nil /eqP; rewrite lt_eqF.
 move=> [/= /andP[xi ij /eqP ijb]] tv_eps.
 apply: (filter_app _ _ (nbhs_right_ge _)).
 apply: filter_app (nbhs_right_lt xi).
@@ -2224,21 +2228,20 @@ move: xt; rewrite le_eqVlt => /predU1P[->|xt].
   by rewrite total_variationxx/=.
 have : variation x b f (i :: j) <= variation x t f (t :: nil) +
                                    variation t b f (i :: j).
-  rewrite -variation_cat//.
-    exact: itv_partition1.
-    by rewrite /itv_partition/= ti ij ijb.
+  rewrite -variation_cat//; first exact: subdivision1.
+    by rewrite /subdivision/= ti ij ijb.
   exact: le_variation.
 rewrite -lee_fin => /lt_le_trans /[apply].
-rewrite {1}variation_prev; first exact: itv_partition1.
+rewrite {1}variation_prev; first exact: subdivision1.
 rewrite /= -addeA -lteBrDr; first by rewrite fin_numD; apply/andP.
 rewrite EFinD -lte_fin ?fineK // oppeD //= ?fin_num_adde_defl // opprK addeA.
 move/lt_trans; apply.
 rewrite [in ltRHS](splitr (eps%:num)) EFinD lteD2rE// -addeA.
 apply: (@le_lt_trans _ _ (variation x t f (t :: nil))%:E).
-  rewrite [in leRHS]variation_prev; first exact: itv_partition1.
+  rewrite [in leRHS]variation_prev; first exact: subdivision1.
   rewrite geeDl// sube_le0; apply: ereal_sup_ubound => /=.
   exists (variation t b f (i :: j)) => //; apply: variations_variation.
-  by rewrite /itv_partition/= ijb ij ti.
+  by rewrite /subdivision/= ijb ij ti.
 by rewrite /variation/= big_nat_recr//= big_nil add0r distrC lte_fin.
 Unshelve. all: by end_near. Qed.
 
@@ -2347,12 +2350,12 @@ Let Fl z := lim (F x @[x --> z^'-]).
 
 #[deprecated(since="mathcomp-analysis 1.20.0", note="This lemma was use to prove `discontinuity_countable` but a shorter proof has been found since.")]
 Lemma nondecreasing_fun_sum_le (s : seq R) :
-  itv_partition a b s ->
+  subdivision a b s ->
   \sum_(1 <= i < size s) (Fr (nth b (a :: s) i) - Fl (nth b (a :: s) i))
   <= F b - F a.
 Proof.
 move=> abs; have [s0|s0] := eqVneq s [::].
-  by move: abs; rewrite s0/= big_nil => /itv_partition_nil ->; rewrite subrr.
+  by move: abs; rewrite s0/= big_nil => /subdivision_nil ->; rewrite subrr.
 have [s' ss'b] : exists s', s = rcons s' b.
   move: s abs s0; apply: last_ind => // s x ih [_ +] sx0.
   by move/eqP; rewrite last_rcons => <-; exists s.
@@ -2385,7 +2388,7 @@ have ts k : (k < size s)%N -> nth b t k < nth b s k by move=> /asts /andP[].
 have yxl i : (0 < i)%N -> (i < size (a :: s))%N -> F (y_ i) <= Fl (x_ i).
   move=> i0 ias; apply: limr_ge.
   - have near_subab : \forall x \near (x_ i)^'-, `]x, (x_ i)[ `<=` `[a, b].
-      near=> x; apply: subset_itvW; last exact: itv_partition_nth_le.
+      near=> x; apply: subset_itvW; last exact: subdivision_nth_le.
       near: x; apply: nbhs_left_ge.
       rewrite -[a]/(x_ 0%N).
       move: abs.1.
@@ -2396,21 +2399,21 @@ have yxl i : (0 < i)%N -> (i < size (a :: s))%N -> F (y_ i) <= Fl (x_ i).
     exists (F b) => _ /= [z zxxi <-].
     apply: ndF.
     + by move: z zxxi; near: x.
-    + by rewrite in_itv/= lexx andbT (itv_partition_le abs).
+    + by rewrite in_itv/= lexx andbT (subdivision_le abs).
     + move: zxxi; rewrite in_itv/= => /andP [_ /ltW] /le_trans; apply.
-      exact: itv_partition_nth_le.
+      exact: subdivision_nth_le.
   - near=> x; apply: ndF.
     + rewrite in_itv/=; apply/andP; split.
         apply/ltW.
         have /allP := lt_path_min path_at; apply.
         by rewrite /y_ /= -(prednK i0)/= mem_nth// prednK// sizets.
-      apply: (@le_trans _ _ (x_ i)); last exact: itv_partition_nth_le.
+      apply: (@le_trans _ _ (x_ i)); last exact: subdivision_nth_le.
       by rewrite ltW// -(prednK i0)/= ts// prednK.
     + rewrite in_itv/=; apply/andP; split.
       * near: x; apply: nbhs_left_ge.
         have /allP := lt_path_min abs.1; apply.
         by rewrite /x_ -(prednK i0)/= mem_nth// prednK.
-      * by rewrite (@le_trans _ _ (x_ i))//; exact: itv_partition_nth_le.
+      * by rewrite (@le_trans _ _ (x_ i))//; exact: subdivision_nth_le.
     + near: x; apply: nbhs_left_ge.
       by rewrite -(prednK i0)/= ts// prednK.
 have xry i : (0 < i)%N -> (i < size s)%N -> Fr (x_ i) <= F (y_ i.+1).
@@ -2418,39 +2421,39 @@ have xry i : (0 < i)%N -> (i < size s)%N -> Fr (x_ i) <= F (y_ i.+1).
   - apply: nondecreasing_at_right_is_cvgr.
     + near=> x; apply: (@itv_sub_in2 _ _ _ `[a, b]) ndF.
       apply: subset_itvW.
-        by apply: itv_partition_nth_ge (abs); rewrite ltnS ltnW.
+        by apply: subdivision_nth_ge (abs); rewrite ltnS ltnW.
       near: x; apply: nbhs_right_le.
       apply: (@lt_le_trans _ _ (y_ i.+1)); first exact: ast.
       apply: (@le_trans _ _ (x_ i.+1)); first exact/ltW/ts.
-      exact: itv_partition_nth_le.
+      exact: subdivision_nth_le.
     + near=> x.
       exists (F (x_ i)) => _/= [z + <-] => /[!in_itv]/= /andP[xiz zx].
       apply: ndF; last exact: ltW.
       * rewrite in_itv/=; apply/andP; split.
-          by apply: itv_partition_nth_ge (abs); exact: (ltn_trans ilts).
-        by apply: itv_partition_nth_le (abs); exact: (ltn_trans ilts).
+          by apply: subdivision_nth_ge (abs); exact: (ltn_trans ilts).
+        by apply: subdivision_nth_le (abs); exact: (ltn_trans ilts).
       * rewrite in_itv/=; apply/andP; split.
           apply: le_trans (ltW xiz).
-          apply: itv_partition_nth_ge (abs).
+          apply: subdivision_nth_ge (abs).
           exact: (ltn_trans ilts).
         apply: (le_trans (ltW zx)).
         apply: (@le_trans _ _ (x_ i.+1)) => //.
           near: x; apply: nbhs_right_le.
           by have /pathP := abs.1; exact.
-        by apply: itv_partition_nth_le (abs); exact: ilts.
+        by apply: subdivision_nth_le (abs); exact: ilts.
   - near=> x; apply: ndF.
     + rewrite in_itv/=; apply/andP; split.
         apply: (@le_trans _ _ (x_ i)) => //.
-        by apply: itv_partition_nth_ge (abs); exact: (@leq_trans (size s)).
+        by apply: subdivision_nth_ge (abs); exact: (@leq_trans (size s)).
       near: x; apply: nbhs_right_le.
-      apply: (@lt_le_trans _ _ (x_ i.+1)); last exact: itv_partition_nth_le.
+      apply: (@lt_le_trans _ _ (x_ i.+1)); last exact: subdivision_nth_le.
       by have /pathP := abs.1; exact.
     + rewrite in_itv/=; apply/andP; split.
         rewrite ltW//.
         have /allP := lt_path_min path_at; apply.
         by apply: mem_nth; rewrite sizets.
       apply: (@le_trans _ _ (x_ i.+1)); first exact/ltW/ts.
-      exact: itv_partition_nth_le.
+      exact: subdivision_nth_le.
   - by near: x; apply: nbhs_right_le; exact: ast.
 apply: (@le_trans _ _ (\sum_(1 <= i < size s) (F (y_ i.+1) - F (y_ i)))).
   rewrite big_nat_cond [leRHS]big_nat_cond; apply: ler_sum => n.
@@ -2479,8 +2482,8 @@ rewrite telescope_sumr// lerB//.
       rewrite nth_iota// add0n.
       apply: (@le_trans _ _ (x_ m.+1)).
         by rewrite midf_le// ltW// H.
-      by apply: itv_partition_nth_le abs; rewrite prednK.
-  + by rewrite in_itv/= lexx andbT; exact: itv_partition_le abs.
+      by apply: subdivision_nth_le abs; rewrite prednK.
+  + by rewrite in_itv/= lexx andbT; exact: subdivision_le abs.
   + have /eqP := abs.2.
     rewrite (last_nth b) => <-.
     rewrite /y_ /t.
@@ -2493,9 +2496,9 @@ rewrite telescope_sumr// lerB//.
     by rewrite (prednK sizes0).
 have ay1 : a <= y_ 1%N by rewrite -[a]/(nth b (a :: s) 0%N) ltW// ast.
 apply: ndF => //.
-  by rewrite in_itv/= lexx andTb; exact: itv_partition_le abs.
+  by rewrite in_itv/= lexx andTb; exact: subdivision_le abs.
 rewrite in_itv/=; apply/andP; split => //.
-apply: (@le_trans _ _ (x_ 1%N)); last exact: itv_partition_nth_le.
+apply: (@le_trans _ _ (x_ 1%N)); last exact: subdivision_nth_le.
 by rewrite /y_/x_ ltW//= ts.
 Unshelve. all: end_near. Qed.
 

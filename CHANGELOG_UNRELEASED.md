@@ -28,7 +28,7 @@
     * lemma `continuous_realC`
   + new file `unstable_complex.v`:
     * notations `%:Rfun`, `%:RC`
-    * lemmas `In_mul`, `mulrnc`, `realC_alg`.
+    * lemmas `In_mul`, `mulrnc`, `realC_alg`
     * lemmas `eqCr`, `eqCI`, `neqCr0`
     * lemmas `ltc0E`, `ltc0P`, `ltcP`, `lecP`
     * lemmas `gt0_realC`, `realC_gt0`, `Creal_gtE`
@@ -40,6 +40,28 @@
 ### Changed
 
 ### Renamed
+
+- in `numfun.v`:
+  + `itv_partition` -> `subdivision`
+  + `itv_partitionL` -> `subdivisionL`
+  + `itv_partitionR` -> `subdivisionR`
+  + `itv_partition_nil` -> `subdivision_nil`
+  + `itv_partition_cons` -> `subdivision_cons`
+  + `itv_partition1` -> `subdivision1`
+  + `itv_partition_size_neq0` -> `subdivision_size_neq0`
+  + `itv_partitionxx` -> `subdivisionxx`
+  + `itv_partition_le` -> `subdivision_le`
+  + `itv_partition_cat` -> `subdivision_cat`
+  + `itv_partition_nth_size` -> `subdivision_nth_size`
+  + `itv_partition_nth_ge` -> `subdivision_nth_ge`
+  + `itv_partition_nth_le` -> `subdivision_nth_le`
+  + `nondecreasing_fun_itv_partition` -> `nondecreasing_fun_subdivision`
+  + `itv_partitionLP` -> `subdivisionLP`
+  + `itv_partitionRP` -> `subdivisionRP`
+  + `in_itv_partition` -> `in_subdivision`
+  + `nonincreasing_fun_itv_partition` -> `nonincreasing_fun_subdivision`
+  + `itv_partition_rev` -> `subdivision_rev`
+  + `variation_itv_partitionLR` -> `variation_subdivisionLR`
 
 ### Generalized
 
