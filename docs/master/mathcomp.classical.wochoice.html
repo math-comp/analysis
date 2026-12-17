@@ -5,7 +5,7 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <title>Module mathcomp.classical.wochoice</title>
-<meta name="description" content="Documentation of Coq module Mathcomp Analysis 4d96923 2026.12.16-08:48">
+<meta name="description" content="Documentation of Coq module Mathcomp Analysis 4d96923 2026.12.17-00:18">
 <link  rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css">
 <script src="https://cdn.jsdelivr.net/npm/markdown-it/dist/markdown-it.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/markdown-it-deflist/dist/markdown-it-deflist.min.js"></script>
@@ -134,13 +134,100 @@ can be found in `classical_sets.v` but expressed with `Prop` instead of
 <br>
 <span class="vernacular">Definition</span><span class="id"> </span><span id="minimum_of" class="id"><span name="minimum_of" class="id anchor tooltip">minimum_of<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><hr><a href="https://github.com/math-comp/analysis/tree/4d96923914aa4013cab078343db7cae75f62227e/classical/wochoice.v#L86" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="A:33" class="id"><span name="A:33" class="id anchor tooltip">A<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/4d96923914aa4013cab078343db7cae75f62227e/classical/wochoice.v#L86" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="z:34" class="id"><span name="z:34" class="id anchor tooltip">z<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/4d96923914aa4013cab078343db7cae75f62227e/classical/wochoice.v#L86" target="_blank">Source code</a></span></span></span><span class="id"> :=</span><span class="id"> </span><span id="ref:4216" class="id link"><a href="mathcomp.classical.wochoice.html#z:34">z</a></span><span id="ref:4217" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.ssr.ssrbool.html#b09457274bcb94927e289b8a9e9cd3f7"> \in</a></span><span id="ref:4221" class="id"> </span><span id="ref:4222" class="id link"><a href="mathcomp.classical.wochoice.html#A:33">A</a></span><span id="ref:4223" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Logic.html#ba2b0e492d2b4675a0acf3ea92aabadd"> /\</a></span><span id="ref:4226" class="id"> </span><span id="ref:4227" class="id link"><a href="mathcomp.classical.wochoice.html#lower_bound">lower_bound</a></span><span class="id"> </span><span id="ref:4239" class="id link"><a href="mathcomp.classical.wochoice.html#A:33">A</a></span><span class="id"> </span><span id="ref:4241" class="id link"><a href="mathcomp.classical.wochoice.html#z:34">z</a></span>.<br>
 <br>
-<span class="vernacular">Definition</span><span class="id"> </span><span id="maximum_of" class="id"><span name="maximum_of" class="id anchor tooltip">maximum_of<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><hr><a href="https://github.com/math-comp/analysis/tree/4d96923914aa4013cab078343db7cae75f62227e/classical/wochoice.v#L88" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="A:35" class="id"><span name="A:35" class="id anchor tooltip">A<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/4d96923914aa4013cab078343db7cae75f62227e/classical/wochoice.v#L88" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="z:36" class="id"><span name="z:36" class="id anchor tooltip">z<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/4d96923914aa4013cab078343db7cae75f62227e/classical/wochoice.v#L88" target="_blank">Source code</a></span></span></span><span class="id"> :=</span><span class="id"> </span><span id="ref:4274" class="id link"><a href="mathcomp.classical.wochoice.html#z:36">z</a></span><span id="ref:4275" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.ssr.ssrbool.html#b09457274bcb94927e289b8a9e9cd3f7"> \in</a></span><span id="ref:4279" class="id"> </span><span id="ref:4280" class="id link"><a href="mathcomp.classical.wochoice.html#A:35">A</a></span><span id="ref:4281" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Logic.html#ba2b0e492d2b4675a0acf3ea92aabadd"> /\</a></span><span id="ref:4284" class="id"> </span><span id="ref:4285" class="id link"><a href="mathcomp.classical.wochoice.html#upper_bound">upper_bound</a></span><span class="id"> </span><span id="ref:4297" class="id link"><a href="mathcomp.classical.wochoice.html#A:35">A</a></span><span class="id"> </span><span id="ref:4299" class="id link"><a href="mathcomp.classical.wochoice.html#z:36">z</a></span>.<br>
+<span class="vernacular">Definition</span><span class="id"> </span><span id="maximum_of" class="id"><span name="maximum_of" class="id anchor tooltip">maximum_of<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>shift : forall {R : GRing.Zmodule.Exports.zmodType}, R -&gt; R -&gt; R
+
+shift is not universe polymorphic
+Arguments shift {R} x%_ring_scope / y%_ring_scope
+The reduction tactics unfold shift when applied to 2 arguments
+shift is transparent
+Expands to: Constant
+            mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.shift
+Declared in
+library mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule, line 94, characters 11-16
+</p><hr><a href="https://github.com/math-comp/analysis/tree/4d96923914aa4013cab078343db7cae75f62227e/classical/wochoice.v#L88" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="A:35" class="id"><span name="A:35" class="id anchor tooltip">A<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/4d96923914aa4013cab078343db7cae75f62227e/classical/wochoice.v#L88" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="z:36" class="id"><span name="z:36" class="id anchor tooltip">z<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/4d96923914aa4013cab078343db7cae75f62227e/classical/wochoice.v#L88" target="_blank">Source code</a></span></span></span><span class="id"> :=</span><span class="id"> </span><span id="ref:4274" class="id link"><a href="mathcomp.classical.wochoice.html#z:36">z</a></span><span id="ref:4275" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.ssr.ssrbool.html#b09457274bcb94927e289b8a9e9cd3f7"> \in</a></span><span id="ref:4279" class="id"> </span><span id="ref:4280" class="id link"><a href="mathcomp.classical.wochoice.html#A:35">A</a></span><span id="ref:4281" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Logic.html#ba2b0e492d2b4675a0acf3ea92aabadd"> /\</a></span><span id="ref:4284" class="id"> </span><span id="ref:4285" class="id link"><a href="mathcomp.classical.wochoice.html#upper_bound">upper_bound</a></span><span class="id"> </span><span id="ref:4297" class="id link"><a href="mathcomp.classical.wochoice.html#A:35">A</a></span><span class="id"> </span><span id="ref:4299" class="id link"><a href="mathcomp.classical.wochoice.html#z:36">z</a></span>.<br>
 <br>
-<span class="vernacular">Definition</span><span class="id"> </span><span id="well_order" class="id"><span name="well_order" class="id anchor tooltip">well_order<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><hr><a href="https://github.com/math-comp/analysis/tree/4d96923914aa4013cab078343db7cae75f62227e/classical/wochoice.v#L90" target="_blank">Source code</a></span></span></span><span class="id"> :=</span><span class="gallina-kwd"> forall</span><span class="id"> </span><span id="A:37" class="id"><span name="A:37" class="id anchor tooltip">A<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/4d96923914aa4013cab078343db7cae75f62227e/classical/wochoice.v#L90" target="_blank">Source code</a></span></span></span><span class="id">,</span><span class="id"> </span><span id="ref:4338" class="id link"><a href="mathcomp.classical.wochoice.html#nonempty">nonempty</a></span><span class="id"> </span><span id="ref:4347" class="id link"><a href="mathcomp.classical.wochoice.html#A:37">A</a></span><span id="ref:4348" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"> -&gt;</a></span><span id="ref:4351" class="id"> </span><span id="ref:4352" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Logic.html#a3726bd940c3c0e96cb8e13291e9ded4">exists!</a></span><span id="ref:4359" class="id"> </span><span id="z:38" class="id"><span name="z:38" class="id anchor tooltip">z<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/4d96923914aa4013cab078343db7cae75f62227e/classical/wochoice.v#L90" target="_blank">Source code</a></span></span></span><span id="ref:4361" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Logic.html#a3726bd940c3c0e96cb8e13291e9ded4">,</a></span><span id="ref:4362" class="id"> </span><span id="ref:4363" class="id link"><a href="mathcomp.classical.wochoice.html#minimum_of">minimum_of</a></span><span class="id"> </span><span id="ref:4374" class="id link"><a href="mathcomp.classical.wochoice.html#A:37">A</a></span><span class="id"> </span><span id="ref:4376" class="id link"><a href="mathcomp.classical.wochoice.html#z:38">z</a></span>.<br>
+<span class="vernacular">Definition</span><span class="id"> </span><span id="well_order" class="id"><span name="well_order" class="id anchor tooltip">well_order<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>NbhsNorm.nbhs_simpl :
+(forall (T : Type) (F : set_system T), nbhs F = F) *
+(forall (T : Type) (F : filter_on T), nbhs F = nbhs F) *
+(forall (d : filter_display) (M : uniformType d) (x : M),
+ filter_from entourage ((xsection (T2:=M))^~ x) = nbhs x) *
+(forall (d : filter_display) (M : uniformType d), nbhs_ entourage = nbhs) *
+(forall (d : filter_display) (K : numDomainType)
+   (V : PseudoMetricNormedZmodule.type d K),
+ nbhs_ball_ (ball_ normr) = nbhs) *
+(forall (d : filter_display) (K : numDomainType)
+   (V : PseudoMetricNormedZmodule.type d K) (x : V),
+ filter_from [set x0 | (0 &lt; x0)%R] (ball_ normr x) = nbhs x)
+
+NbhsNorm.nbhs_simpl is not universe polymorphic
+NbhsNorm.nbhs_simpl is transparent
+Expands to: Constant
+            mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.NbhsNorm.nbhs_simpl
+Declared in
+library mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule, line 1507, characters 11-21
+</p><hr><a href="https://github.com/math-comp/analysis/tree/4d96923914aa4013cab078343db7cae75f62227e/classical/wochoice.v#L90" target="_blank">Source code</a></span></span></span><span class="id"> :=</span><span class="gallina-kwd"> forall</span><span class="id"> </span><span id="A:37" class="id"><span name="A:37" class="id anchor tooltip">A<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/4d96923914aa4013cab078343db7cae75f62227e/classical/wochoice.v#L90" target="_blank">Source code</a></span></span></span><span class="id">,</span><span class="id"> </span><span id="ref:4338" class="id link"><a href="mathcomp.classical.wochoice.html#nonempty">nonempty</a></span><span class="id"> </span><span id="ref:4347" class="id link"><a href="mathcomp.classical.wochoice.html#A:37">A</a></span><span id="ref:4348" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"> -&gt;</a></span><span id="ref:4351" class="id"> </span><span id="ref:4352" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Logic.html#a3726bd940c3c0e96cb8e13291e9ded4">exists!</a></span><span id="ref:4359" class="id"> </span><span id="z:38" class="id"><span name="z:38" class="id anchor tooltip">z<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/4d96923914aa4013cab078343db7cae75f62227e/classical/wochoice.v#L90" target="_blank">Source code</a></span></span></span><span id="ref:4361" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Logic.html#a3726bd940c3c0e96cb8e13291e9ded4">,</a></span><span id="ref:4362" class="id"> </span><span id="ref:4363" class="id link"><a href="mathcomp.classical.wochoice.html#minimum_of">minimum_of</a></span><span class="id"> </span><span id="ref:4374" class="id link"><a href="mathcomp.classical.wochoice.html#A:37">A</a></span><span class="id"> </span><span id="ref:4376" class="id link"><a href="mathcomp.classical.wochoice.html#z:38">z</a></span>.<br>
 <br>
-<span class="vernacular">Definition</span><span class="id"> </span><span id="chain" class="id"><span name="chain" class="id anchor tooltip">chain<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><hr><a href="https://github.com/math-comp/analysis/tree/4d96923914aa4013cab078343db7cae75f62227e/classical/wochoice.v#L92" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="C:39" class="id"><span name="C:39" class="id anchor tooltip">C<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/4d96923914aa4013cab078343db7cae75f62227e/classical/wochoice.v#L92" target="_blank">Source code</a></span></span></span><span class="id"> :=</span><span class="id"> </span><span id="ref:4402" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.ssr.ssrbool.html#b4f176550f5b849a7fbba2ee164934d3">{in</a></span><span id="ref:4405" class="id"> </span><span id="ref:4406" class="id link"><a href="mathcomp.classical.wochoice.html#C:39">C</a></span><span id="ref:4407" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.ssr.ssrbool.html#b4f176550f5b849a7fbba2ee164934d3"> &amp;,</a></span><span id="ref:4410" class="id"> </span><span id="ref:4411" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.ssr.ssrbool.html#total">total</a></span><span class="id"> </span><span id="ref:4417" class="id link"><a href="mathcomp.classical.wochoice.html#RelDefs.R">R</a></span><span id="ref:4418" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.ssr.ssrbool.html#b4f176550f5b849a7fbba2ee164934d3">}</a></span>.<br>
+<span class="vernacular">Definition</span><span class="id"> </span><span id="chain" class="id"><span name="chain" class="id anchor tooltip">chain<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>NearNorm.near_simpl :
+(forall (U : Type) (d : filter_display) (T : filteredType d U) 
+   (x : T) (P : set U),
+ (\forall x0 \near nbhs x, P x0) = (\forall x0 \near x, P x0)) *
+(forall (d : filter_display) (X : Type) (fX : filteredType d X) 
+   (x : fX) (P : set X),
+ nbhs x P = (\forall x0 \near x, P x0)) *
+(forall (T : Type) (F : filter_on T) (P : set T),
+ (\forall x \near F, P x) = (\forall x \near F, P x)) *
+(forall (T U : Type) (f : T -&gt; U) (F : set_system T) (P : set U),
+ (\forall y \near (f x @[x --&gt; F])%classic, P y) =
+ (\forall x \near F, P (f x))) *
+(forall (T U : Type) (f : T -&gt; set U) (F : set_system T) (P : set U),
+ (\forall y \near (f x `@[x --&gt; F])%classic, P y) =
+ (\forall x \near F, exists y : U, f x y /\ P y)) *
+(forall (T T' U U' : Type) (f : T -&gt; U) (g : T' -&gt; U') 
+   (F : set_system T) (G : set_system T') (P : U -&gt; set U'),
+ Filter F -&gt;
+ Filter G -&gt;
+ (\forall y \near (f x @[x --&gt; F])%classic &amp; y' \near 
+  (g x @[x --&gt; G])%classic, P y y') =
+ (\forall x \near F &amp; x' \near G, P (f x) (g x'))) *
+(forall (d : filter_display) (K : numDomainType)
+   (V : PseudoMetricNormedZmodule.type d K) (x : V) 
+   (P : V -&gt; Prop),
+ nbhs_ball_ (ball_ normr) x P = (\forall x0 \near x, P x0)) *
+(forall (d : filter_display) (K : numDomainType)
+   (V : PseudoMetricNormedZmodule.type d K) (x : V) 
+   (P : V -&gt; Prop),
+ filter_from [set x0 | (0 &lt; x0)%R] (ball_ normr x) P =
+ (\forall x0 \near x, P x0)) *
+(forall (d : filter_display) (K : numDomainType)
+   (V : PseudoMetricNormedZmodule.type d K) (x : V) 
+   (P : V -&gt; Prop),
+ (\forall x0 \near nbhs_ball_ (ball_ normr) x, P x0) =
+ (\forall x0 \near x, P x0))
+
+NearNorm.near_simpl is not universe polymorphic
+NearNorm.near_simpl is transparent
+Expands to: Constant
+            mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.NearNorm.near_simpl
+Declared in
+library mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule, line 1511, characters 11-21
+</p><hr><a href="https://github.com/math-comp/analysis/tree/4d96923914aa4013cab078343db7cae75f62227e/classical/wochoice.v#L92" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="C:39" class="id"><span name="C:39" class="id anchor tooltip">C<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/4d96923914aa4013cab078343db7cae75f62227e/classical/wochoice.v#L92" target="_blank">Source code</a></span></span></span><span class="id"> :=</span><span class="id"> </span><span id="ref:4402" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.ssr.ssrbool.html#b4f176550f5b849a7fbba2ee164934d3">{in</a></span><span id="ref:4405" class="id"> </span><span id="ref:4406" class="id link"><a href="mathcomp.classical.wochoice.html#C:39">C</a></span><span id="ref:4407" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.ssr.ssrbool.html#b4f176550f5b849a7fbba2ee164934d3"> &amp;,</a></span><span id="ref:4410" class="id"> </span><span id="ref:4411" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.ssr.ssrbool.html#total">total</a></span><span class="id"> </span><span id="ref:4417" class="id link"><a href="mathcomp.classical.wochoice.html#RelDefs.R">R</a></span><span id="ref:4418" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.ssr.ssrbool.html#b4f176550f5b849a7fbba2ee164934d3">}</a></span>.<br>
 <br>
-<span class="vernacular">Definition</span><span class="id"> </span><span id="wo_chain" class="id"><span name="wo_chain" class="id anchor tooltip">wo_chain<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><hr>Used by
+<span class="vernacular">Definition</span><span class="id"> </span><span id="wo_chain" class="id"><span name="wo_chain" class="id anchor tooltip">wo_chain<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>dominated_by :
+forall {T : Type} {d : filter_display} {K : numDomainType}
+  {V : PseudoMetricNormedZmodule.type d K} {d' : filter_display}
+  {W : PseudoMetricNormedZmodule.type d' K},
+(T -&gt; V) -&gt; K -&gt; (T -&gt; W) -&gt; set_system T -&gt; Prop
+
+dominated_by is not universe polymorphic
+Arguments dominated_by {T}%_type_scope {d}%_fdisp_scope 
+  {K V} {d'}%_fdisp_scope {W} h%_function_scope k%_ring_scope
+  f%_function_scope F
+dominated_by is transparent
+Expands to: Constant
+            mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.dominated_by
+Declared in
+library mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule, line 1595, characters 11-23
+</p><hr>Used by
 <ul><li><details><summary>mathcomp.classical.classical_sets</summary><ul><li><a href="mathcomp.classical.classical_sets.html#ref:120529">Zorn.total_on_wo_chain 120529</a></li></ul></details></li></ul><hr><a href="https://github.com/math-comp/analysis/tree/4d96923914aa4013cab078343db7cae75f62227e/classical/wochoice.v#L94" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="C:40" class="id"><span name="C:40" class="id anchor tooltip">C<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/4d96923914aa4013cab078343db7cae75f62227e/classical/wochoice.v#L94" target="_blank">Source code</a></span></span></span><span class="id"> :=</span><span class="id"> </span><span id="ref:4447" class="id link"><a href="mathcomp.classical.wochoice.html#fe8092b4ca6d9c5e269c207de1270eed">{in</a></span><span id="ref:4450" class="id link"><a href="mathcomp.classical.wochoice.html#fe8092b4ca6d9c5e269c207de1270eed"> &lt;=</a></span><span id="ref:4453" class="id"> </span><span id="ref:4454" class="id link"><a href="mathcomp.classical.wochoice.html#C:40">C</a></span><span id="ref:4455" class="id link"><a href="mathcomp.classical.wochoice.html#fe8092b4ca6d9c5e269c207de1270eed">,</a></span><span id="ref:4456" class="id"> </span><span id="ref:4457" class="id link"><a href="mathcomp.classical.wochoice.html#well_order">well_order</a></span><span id="ref:4467" class="id link"><a href="mathcomp.classical.wochoice.html#fe8092b4ca6d9c5e269c207de1270eed">}</a></span>.<br>
 <br>
 <span class="vernacular">Lemma</span><span class="id"> </span><span id="antisymmetric_wo_chain" class="id"><span name="antisymmetric_wo_chain" class="id anchor tooltip">antisymmetric_wo_chain<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/4d96923914aa4013cab078343db7cae75f62227e/classical/wochoice.v#L96" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="C:41" class="id"><span name="C:41" class="id anchor tooltip">C<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/4d96923914aa4013cab078343db7cae75f62227e/classical/wochoice.v#L96" target="_blank">Source code</a></span></span></span><span class="id"> :</span><br>

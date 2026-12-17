@@ -342,6 +342,8 @@ img.img-darkmode-enable {
 
 .tooltip-area {
   opacity: 0;         /* Initially hide it. */
+  user-select: none;
+  -webkit-user-select: none;
   position: absolute;
   top: 100%;
   left: 0;

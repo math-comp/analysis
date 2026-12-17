@@ -5,7 +5,7 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <title>Module mathcomp.analysis.lebesgue_integral_theory.lebesgue_integral_under</title>
-<meta name="description" content="Documentation of Coq module Mathcomp Analysis 4d96923 2026.12.16-08:48">
+<meta name="description" content="Documentation of Coq module Mathcomp Analysis 4d96923 2026.12.17-00:18">
 <link  rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css">
 <script src="https://cdn.jsdelivr.net/npm/markdown-it/dist/markdown-it.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/markdown-it-deflist/dist/markdown-it-deflist.min.js"></script>
@@ -169,27 +169,24 @@ Detailed contents:
 <div class="block section">
 <span class="vernacular">Section differentiation_under_integral.</span><br>
 <br>
-<span class="vernacular">Definition</span><span class="id"> </span><span id="partial1of2" class="id"><span name="partial1of2" class="id anchor tooltip">partial1of2<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>pi_irrational.Unnamed_thm :
-forall {R : realType} [p : {poly R}] [c : R],
-(p.[x]%R @[x --&gt; c^'+] --&gt; p.[c]%R)%classic
+<span class="vernacular">Definition</span><span class="id"> </span><span id="partial1of2" class="id"><span name="partial1of2" class="id anchor tooltip">partial1of2<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>pi_irrational.pirat : forall {R : realType}, nat -&gt; nat -&gt; R
 
-pi_irrational.Unnamed_thm is not universe polymorphic
-Expanded type for implicit arguments
-pi_irrational.Unnamed_thm :
-forall {R : realType} [p : {poly R}] [c : R] [t : set R],
-nbhs p.[c]%R t -&gt;
-exists2 i : R,
-  [set e | (0 &lt; e)%R]%classic i &amp;
-  (ball_ [eta normr] c i
-   `&lt;=` (fun t0 : R =&gt;
-         (fun u : R =&gt; is_true (c &lt; u)%R) t0 -&gt; ([eta horner p] @^-1` t) t0))%classic
-
-Arguments pi_irrational.Unnamed_thm {R} [p c]%_ring_scope [t] _
-pi_irrational.Unnamed_thm is opaque
+pi_irrational.pirat is not universe polymorphic
+Arguments pi_irrational.pirat {R} (na nb)%_nat_scope
+pi_irrational.pirat is transparent
 Expands to: Constant
-            mathcomp.analysis.number_theory.pi_irrational.pi_irrational.Unnamed_thm
+            mathcomp.analysis.number_theory.pi_irrational.pi_irrational.pirat
 Declared in
-library mathcomp.analysis.number_theory.pi_irrational, line 220, characters 0-59
+library mathcomp.analysis.number_theory.pi_irrational, line 108, characters 11-16
+pi_irrational.intfsin : forall {R : realType}, nat -&gt; nat -&gt; nat -&gt; R
+
+pi_irrational.intfsin is not universe polymorphic
+Arguments pi_irrational.intfsin {R} (na nb n)%_nat_scope
+pi_irrational.intfsin is transparent
+Expands to: Constant
+            mathcomp.analysis.number_theory.pi_irrational.pi_irrational.intfsin
+Declared in
+library mathcomp.analysis.number_theory.pi_irrational, line 211, characters 11-18
 </p><hr>Used by
 <ul><li><details><summary>mathcomp.analysis.gauss_integral</summary><ul><li><a href="mathcomp.analysis.gauss_integral.html#ref:3272">gauss_integral_proof.gauss_integral_proof.:::'''d1'_x 3272</a></li></ul></details></li></ul><hr><a href="https://github.com/math-comp/analysis/tree/4d96923914aa4013cab078343db7cae75f62227e/theories/lebesgue_integral_theory/lebesgue_integral_under.v#L129" target="_blank">Source code</a></span></span></span><span class="id"> {</span><span id="R:52" class="id"><span name="R:52" class="id anchor tooltip">R<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/4d96923914aa4013cab078343db7cae75f62227e/theories/lebesgue_integral_theory/lebesgue_integral_under.v#L129" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:5484" class="id link"><a href="mathcomp.reals.reals.html#Real.Exports.realType">realType</a></span><span class="id">}</span><span class="id"> {</span><span id="T:53" class="id"><span name="T:53" class="id anchor tooltip">T<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/4d96923914aa4013cab078343db7cae75f62227e/theories/lebesgue_integral_theory/lebesgue_integral_under.v#L129" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> Type}</span>&nbsp;(<span id="f:54" class="id"><span name="f:54" class="id anchor tooltip">f<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/4d96923914aa4013cab078343db7cae75f62227e/theories/lebesgue_integral_theory/lebesgue_integral_under.v#L129" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:5510" class="id link"><a href="mathcomp.analysis.lebesgue_integral_theory.lebesgue_integral_under.html#R:52">R</a></span><span id="ref:5511" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"> -&gt;</a></span><span id="ref:5514" class="id"> </span><span id="ref:5515" class="id link"><a href="mathcomp.analysis.lebesgue_integral_theory.lebesgue_integral_under.html#T:53">T</a></span><span id="ref:5516" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"> -&gt;</a></span><span id="ref:5519" class="id"> </span><span id="ref:5520" class="id link"><a href="mathcomp.analysis.lebesgue_integral_theory.lebesgue_integral_under.html#R:52">R</a></span>)<span class="id"> :</span><span class="id"> </span><span id="ref:5525" class="id link"><a href="mathcomp.analysis.lebesgue_integral_theory.lebesgue_integral_under.html#R:52">R</a></span><span id="ref:5526" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"> -&gt;</a></span><span id="ref:5529" class="id"> </span><span id="ref:5530" class="id link"><a href="mathcomp.analysis.lebesgue_integral_theory.lebesgue_integral_under.html#T:53">T</a></span><span id="ref:5531" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"> -&gt;</a></span><span id="ref:5534" class="id"> </span><span id="ref:5535" class="id link"><a href="mathcomp.analysis.lebesgue_integral_theory.lebesgue_integral_under.html#R:52">R</a></span><br>
 &nbsp;&nbsp;<span class="id">:=</span><span class="gallina-kwd"> fun</span><span class="id"> </span><span id="x:55" class="id"><span name="x:55" class="id anchor tooltip">x<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/4d96923914aa4013cab078343db7cae75f62227e/theories/lebesgue_integral_theory/lebesgue_integral_under.v#L130" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="y:56" class="id"><span name="y:56" class="id anchor tooltip">y<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/4d96923914aa4013cab078343db7cae75f62227e/theories/lebesgue_integral_theory/lebesgue_integral_under.v#L130" target="_blank">Source code</a></span></span></span><span class="id"> =&gt;</span>&nbsp;(<span id="ref:5554" class="id link"><a href="mathcomp.analysis.lebesgue_integral_theory.lebesgue_integral_under.html#f:54">f</a></span><span id="ref:5555" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.ssr.ssrfun.html#3dce462f8124648b906d1e347a73bb9f"> ^~</a></span><span id="ref:5558" class="id"> </span><span id="ref:5559" class="id link"><a href="mathcomp.analysis.lebesgue_integral_theory.lebesgue_integral_under.html#y:56">y</a></span>)<span id="ref:5561" class="id link"><a href="mathcomp.analysis.derive.derivative.html#09404cd9a88c3cc9bb8278711d82576f">^`</a></span>()<span id="ref:5565" class="id link"><a href="mathcomp.analysis.derive.derivative.html#09404cd9a88c3cc9bb8278711d82576f"> x</a></span>.<br>
