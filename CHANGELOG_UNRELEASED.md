@@ -47,6 +47,12 @@
 
 ### Removed
 
+- in `unstable.v`:
+  + lemma `lt_min_lt`
+  + lemma `ltr_sum` (now in MathComp)
+  + lemma `ltr_sum_nat` (now in MathComp)
+  + lemma `size_filter_gt0` (now in MathComp)
+
 ### Infrastructure
 
 ### Misc
