@@ -167,7 +167,7 @@ Local Open Scope ring_scope.
 (** Product topology, also known as the topology of pointwise convergence *)
 Definition prod_topology {I : Type} (T : I -> Type) := forall i, T i.
 
-Fact ptws_display {I} (T : I -> Type) : filter_display.
+Fact ptws_display {I : Type} (T : I -> Type) : filter_display.
 Proof. by []. Qed.
 
 Section Product_Topology.
@@ -198,7 +198,10 @@ End Product_Topology.
 
 Notation "{ 'ptws' U -> V }" := (prod_topology (fun _ : U => V)) : type_scope.
 Notation "{ 'ptws' , F --> f }" :=
-  (cvg_to F (nbhs (f : {ptws _ -> _}))) : classical_set_scope.
+  (F --> (f :> {ptws _ -> _})) (only parsing) : classical_set_scope.
+Notation "{ 'ptws' , F --> f }" :=
+  (cvg_to (nbhs F) (@nbhs (ptws_display _) _ _ f))
+  (only printing) : classical_set_scope.
 
 Module ArrowAsProduct.
 HB.instance Definition _ U d (T : forall u : U, topologicalType (d u)) :=
@@ -689,9 +692,15 @@ Proof. by []. Qed.
 Notation "{ 'uniform`' A -> V }" := (@uniform_fun _ A V) : type_scope.
 Notation "{ 'uniform' U -> V }" := ({uniform` [set: U] -> V}) : type_scope.
 Notation "{ 'uniform' A , F --> f }" :=
-  (cvg_to F (nbhs (f : {uniform` A -> _}))) : classical_set_scope.
+  (F --> (f :> {uniform` A -> _})) (only parsing) : classical_set_scope.
+Notation "{ 'uniform' A , F --> f }" :=
+  (cvg_to (nbhs F) (@nbhs (uniform_display A _) _ _ f))
+  (only printing) : classical_set_scope.
 Notation "{ 'uniform' , F --> f }" :=
-  (cvg_to F (nbhs (f : {uniform _ -> _}))) : classical_set_scope.
+  (F --> (f :> {uniform _ -> _})) (only parsing) : classical_set_scope.
+Notation "{ 'uniform' , F --> f }" :=
+  (cvg_to (nbhs F) (@nbhs (uniform_display [set: _] _) _ _ f))
+  (only printing) : classical_set_scope.
 
 Definition sigL_arrow {U : choiceType} (A : set U) {d} (V : uniformType d) :
   (U -> V) -> arrow_uniform_type A V := @sigL _ V A.
@@ -758,14 +767,17 @@ Proof. by []. Qed.
 (**md We use this function to help Coq identify the correct notation to use
   when printing. Otherwise you get goals like `F --> f -> F --> f`.
   (Note that this comment predates the introduction of displays for topologies.) *)
-Definition uniform_fun_family {U} V (fam : set U -> Prop) := U -> V.
+Definition uniform_fun_family {U} V (fam : set_system U) := U -> V.
 
 Fact uniform_fam_display {U} (V : Type) (fam : set_system U) : filter_display.
 Proof. by []. Qed.
 
 Notation "{ 'family' fam , U -> V }" :=  (@uniform_fun_family U V fam).
 Notation "{ 'family' fam , F --> f }" :=
-  (cvg_to F (@nbhs _ _ {family fam, _ -> _} f)) : type_scope.
+  (F --> (f :> {family fam, _ -> _})) (only parsing) : classical_set_scope.
+Notation "{ 'family' fam , F --> f }" :=
+  (cvg_to (nbhs F) (@nbhs (uniform_fam_display _ fam) _ _ f))
+  (only printing) : classical_set_scope.
 
 HB.instance Definition _ {U : choiceType} {d} {V : uniformType d}
     (fam : set U -> Prop) :=
@@ -790,7 +802,7 @@ by apply: filter_app; apply: nearW=> ? /xsectionP ? ? ->.
 Qed.
 
 Lemma uniform_subset_nbhs (f : U -> V) (A B : set U) :
-  B `<=` A -> nbhs (f : {uniform` A -> V}) `=>` nbhs (f : {uniform` B -> V}).
+  B `<=` A -> nbhs (f : {uniform` B -> V}) `<=` nbhs (f : {uniform` A -> V}).
 Proof.
 move => BsubA P /uniform_nbhs [E [entE EsubP]].
 apply: (filterS EsubP); apply/uniform_nbhs; exists E; split => //.
@@ -1087,9 +1099,12 @@ HB.instance Definition _ {d} {U : topologicalType d}
     {d'} {V : ptopologicalType d'} :=
   Pointed.on (@compact_open U V).
 
-Notation "{ 'compact-open' , U -> V }" := (@compact_open U V).
+Notation "{ 'compact-open' , U -> V }" := (@compact_open U V) : type_scope.
 Notation "{ 'compact-open' , F --> f }" :=
-  (F --> (f : @compact_open _ _)).
+  (F --> (f :> @compact_open _ _)) (only parsing) : classical_set_scope.
+Notation "{ 'compact-open' , F --> f }" :=
+  (cvg_to (nbhs F) (@nbhs (compact_open_display _ _) _ _ f))
+  (only printing) : classical_set_scope.
 
 Section compact_open_uniform.
 Context {d} {U : topologicalType d} {d'} {V : puniformType d'}.
@@ -1186,7 +1201,7 @@ Unshelve. all: end_near. Qed.
 Lemma uniform_limit_continuous_subspace {d} {U : topologicalType d}
     {d'} {V : puniformType d'} (K : set U) (F : set_system (U -> V))
     (f : subspace K -> V) :
-  ProperFilter F -> (\forall g \near F, continuous (g : subspace K -> V)) ->
+  ProperFilter F -> (\forall g \near F, {within K, continuous g}) ->
   {uniform K, F --> f} -> {within K, continuous f}.
 Proof.
 move=> PF ctsF Ff; apply: (@subspace_eq_continuous _ _ _ _ _ (restrict K f)).
@@ -1374,7 +1389,7 @@ apply/fam_cvgP => K cK U /=; rewrite uniform_nbhs => -[E [eE EsubU]].
 suff : \forall g \near within W (nbhs (f : {ptws X -> Y})),
     forall y, K y -> E (f y, g y).
   rewrite near_withinE; near_simpl => N; apply: (filter_app _ _ FW).
-  by apply: ptwsF; near=> g => ?; apply: EsubU; exact: (near N g).
+  by apply: ptwsF; apply: filterS N => ? /[apply] /EsubU.
 near (powerset_filter_from (@entourage _ Y)) => E'.
 have entE' : entourage E' by exact: (near (near_small_set _)).
 apply: (iffLR (compact_near_coveringP K)) => // x Kx.

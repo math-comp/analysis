@@ -330,12 +330,17 @@ Global Instance subspace_proper_filter {d} {T : topologicalType d}
     (A : set T) (x : subspace A) :
   ProperFilter (nbhs_subspace x) := nbhs_subspace_filter x.
 
+#[deprecated(since="analysis 1.21.0", note="superseded by filter displays")]
 Definition from_subspace {T U : Type} (A : set T) (f : T -> U)
   : subspace A -> U := f.
+#[warnings="-deprecated"]
 Arguments from_subspace {T U} A f.
 
 Notation "{ 'within' A , 'continuous' f }" :=
-  (continuous (from_subspace A f)) : classical_set_scope.
+  (continuous (f :> subspace A -> _)) (only parsing) : classical_set_scope.
+Notation "{ 'within' A , 'continuous' f }" :=
+  (forall x, @continuous_at (subspace_display A) _ _ _ x f)
+  (only printing) : classical_set_scope.
 
 Arguments nbhs_subspaceP {d T} A x.
 
@@ -369,7 +374,7 @@ Qed.
 
 Lemma continuous_subspaceT_for {d'} {U : topologicalType d'} A
     (f : T -> U) (x : T) :
-  A x -> {for x, continuous f} -> {for x, continuous (f : subspace A -> U)}.
+  A x -> {for x, continuous f} -> {for x, {within A, continuous f}}.
 Proof.
 rewrite /continuous_at /prop_for => inA ctsf.
 have [_|//] := nbhs_subspaceP A x.
@@ -427,7 +432,7 @@ Qed.
 
 Lemma subspaceT_continuous {d'} {U : topologicalType d'} A (B : set U)
     (f : {fun A >-> B}) :
-  {within A, continuous f} -> continuous (f : subspace A -> subspace B).
+  {within A, continuous f} -> {within A, continuous (f : _ -> subspace B)}.
 Proof.
 move=> /continuousP ctsf; apply/continuousP => O /open_subspaceP [V oV VBOB].
 rewrite -open_subspaceIT; apply/open_subspaceP.
