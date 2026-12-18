@@ -118,13 +118,12 @@ From mathcomp Require Export filter.
 (*                                     base of open sets                      *)
 (*                                     It builds the mixin for a topological  *)
 (*                                     space from the properties of a base of *)
-(*                                     open sets; the type of indices must be *)
-(*                                     a choiceType                           *)
+(*                                     open sets                              *)
 (*             isSubBaseTopological == factory for a topology defined by a    *)
 (*                                     subbase of open sets                   *)
 (*                                     It builds the mixin for a topological  *)
 (*                                     space from a subbase of open sets b    *)
-(*                                     indexed on domain D                    *)
+(*                                     indexed on a choiceType domain D       *)
 (* ```                                                                        *)
 (*                                                                            *)
 (******************************************************************************)
@@ -593,7 +592,7 @@ Notation open_from := openU_from (only parsing).
 (** Topology defined by a base of open sets *)
 
 HB.factory Record isBaseTopological (d : filter_display) T & Choice T := {
-  I : choiceType ;
+  I : Type ;
   D : set I ;
   b : I -> set T ;
   b_cover : \bigcup_(i in D) b i = setT ;
