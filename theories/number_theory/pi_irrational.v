@@ -218,6 +218,7 @@ by move=> x; apply: cvgM =>/=; [exact: continuous_horner|exact: continuous_sin].
 Qed.
 
 Goal forall (p : {poly R}) c, p.[x] @[x --> c^'+] --> p.[c].
+Proof.
 by move=> p c; apply: cvg_at_right_filter; exact: continuous_horner.
 Qed.
 
