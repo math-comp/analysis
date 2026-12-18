@@ -226,6 +226,24 @@ move=> aP; have -> : P = setT by rewrite predeqE => t; split.
 by apply/negligibleP; [rewrite setCT|rewrite setCT measure0].
 Qed.
 
+Lemma ae_in_if_negligible d {T : algebraOfSetsType d} {R : realType}
+  (mu : {measure set T -> \bar R}) D P N :
+  mu.-negligible N -> (D `\` N) `<=` P -> (\forall x \ae mu, D x -> P x).
+Proof.
+move=> negN DNP.
+by apply: (negligibleS _ negN) => x/=; apply: contra_notP => *; exact: DNP.
+Qed.
+
+Lemma ae_in_negligibleP d {T : algebraOfSetsType d} {R : realType}
+  (mu : {measure set T -> \bar R}) D P :
+  (\forall x \ae mu, D x -> P x) <->
+   exists N, mu.-negligible N /\ (D `\` N) `<=` P.
+Proof.
+split; last by case=> N []; exact: ae_in_if_negligible.
+move=> aeDP; exists (~` [set x | D x -> P x]); split; first by exact: aeDP.
+by move=> x/=; case; rewrite not_notE => /[swap].
+Qed.
+
 Instance ae_eq_equiv d (T : ringOfSetsType d) R mu V D :
   RelationClasses.Equivalence (@ae_eq d T R mu V D).
 Proof.
