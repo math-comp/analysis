@@ -5,7 +5,7 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <title>Module mathcomp.analysis.probability_theory.normal_distribution</title>
-<meta name="description" content="Documentation of Coq module Mathcomp Analysis ea0da6e 2026.12.18-22:05">
+<meta name="description" content="Documentation of Coq module Mathcomp Analysis ea0da6e 2026.12.19-21:19">
 <link  rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css">
 <script src="https://cdn.jsdelivr.net/npm/markdown-it/dist/markdown-it.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/markdown-it-deflist/dist/markdown-it-deflist.min.js"></script>
@@ -321,7 +321,72 @@ Qed.</div></details>
 <span class="vernacular">Import</span><span class="id"> </span><span id="ref:7929" class="id link"><a href="mathcomp.analysis.real_measure.lebesgue_stieltjes_measure.html#MeasurableR">MeasurableR</a></span>.<br>
 <span class="vernacular">Context</span><span class="id"> {</span><span id="normal_prob_def.R" class="id"><span name="normal_prob_def.R" class="id anchor tooltip">R<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ea0da6ea41a051b942beb3d54a82b52bea389ad0/theories/probability_theory/normal_distribution.v#L212" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:7955" class="id link"><a href="mathcomp.reals.reals.html#Real.Exports.realType">realType</a></span><span class="id">}</span>.<br>
 <br>
-<span class="vernacular">Definition</span><span class="id"> </span><span id="normal_prob" class="id"><span name="normal_prob" class="id anchor tooltip">normal_prob<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><hr><a href="https://github.com/math-comp/analysis/tree/ea0da6ea41a051b942beb3d54a82b52bea389ad0/theories/probability_theory/normal_distribution.v#L214" target="_blank">Source code</a></span></span></span>&nbsp;(<span id="m:89" class="id"><span name="m:89" class="id anchor tooltip">m<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ea0da6ea41a051b942beb3d54a82b52bea389ad0/theories/probability_theory/normal_distribution.v#L214" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:7995" class="id link"><a href="mathcomp.analysis.probability_theory.normal_distribution.html#normal_prob_def.R">R</a></span>)&nbsp;(<span id="s:90" class="id"><span name="s:90" class="id anchor tooltip">s<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ea0da6ea41a051b942beb3d54a82b52bea389ad0/theories/probability_theory/normal_distribution.v#L214" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:8003" class="id link"><a href="mathcomp.analysis.probability_theory.normal_distribution.html#normal_prob_def.R">R</a></span>)<span class="id"> :=</span><br>
+<span class="vernacular">Definition</span><span class="id"> </span><span id="normal_prob" class="id"><span name="normal_prob" class="id anchor tooltip">normal_prob<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>isPath.phant_axioms :
+forall [d : filter.filter_display]
+  [i : topology_structure.BiPointedTopological.Exports.bpTopologicalType d]
+  [d' : filter.filter_display]
+  [T : topology_structure.Topological.Exports.topologicalType d'],
+topology_structure.Topological.sort T -&gt;
+topology_structure.Topological.sort T -&gt;
+forall
+  [f : topology_structure.BiPointedTopological.sort i -&gt;
+       topology_structure.Topological.sort T]
+  [m : topology_structure.isContinuous.axioms_ d
+         (topology_structure.BiPointedTopological.Exports.topology_structure_BiPointedTopological__to__filter_Nbhs
+            i)
+         d'
+         (topology_structure.Topological.Exports.topology_structure_Topological__to__filter_Nbhs
+            T)
+         f]
+  [d0 : filter.filter_display] [X : filter.Nbhs.Exports.nbhsType d0]
+  [d'0 : filter.filter_display] [Y : filter.Nbhs.Exports.nbhsType d'0]
+  [flocal : filter.Nbhs.sort X -&gt; filter.Nbhs.sort Y],
+unify (filter.Nbhs.sort X -&gt; filter.Nbhs.sort Y)
+  (topology_structure.BiPointedTopological.sort i -&gt;
+   topology_structure.Topological.sort T)
+  flocal f nomsg -&gt;
+forall [s : topology_structure.Continuous.Exports.continuousType X Y],
+unify (filter.Nbhs.sort X -&gt; filter.Nbhs.sort Y)
+  (filter.Nbhs.sort X -&gt; filter.Nbhs.sort Y) flocal
+  (topology_structure.Continuous.sort s)
+  (is_not_canonically_a
+     (topology_structure.Continuous.Exports.continuousType X Y)) -&gt;
+forall [c : topology_structure.Continuous.axioms_ (X:=X) (Y:=Y) flocal],
+unify (topology_structure.Continuous.Exports.continuousType X Y)
+  (topology_structure.Continuous.Exports.continuousType X Y) s
+  {|
+    topology_structure.Continuous.sort := flocal;
+    topology_structure.Continuous.class := c
+  |} nomsg -&gt;
+forall [m0 : topology_structure.isContinuous.axioms_ d0 X d'0 Y flocal],
+unify (topology_structure.isContinuous.axioms_ d0 X d'0 Y flocal)
+  (topology_structure.isContinuous.axioms_ d
+     (topology_structure.BiPointedTopological.Exports.topology_structure_BiPointedTopological__to__filter_Nbhs
+        i)
+     d'
+     (topology_structure.Topological.Exports.topology_structure_Topological__to__filter_Nbhs
+        T)
+     f)
+  m0 m nomsg -&gt;
+unify (topology_structure.Continuous.axioms_ (X:=X) (Y:=Y) flocal)
+  (topology_structure.Continuous.axioms_ (X:=X) (Y:=Y) flocal)
+  {|
+    topology_structure.Continuous.topology_structure_isContinuous_mixin := m0
+  |} c nomsg -&gt;
+Type
+
+isPath.phant_axioms is not universe polymorphic
+Arguments isPath.phant_axioms [d]%_fdisp_scope [i] 
+  [d']%_fdisp_scope [T] x y [f]%_function_scope [m] 
+  [d0]%_fdisp_scope [X] [d'0]%_fdisp_scope [Y] [flocal]%_function_scope
+  unif_arbitrary [s] unif_arbitrary0 [c] unif_arbitrary1 
+  [m0] unif_arbitrary2 unif_arbitrary3
+isPath.phant_axioms is transparent
+Expands to: Constant
+            mathcomp.analysis.homotopy_theory.continuous_path.isPath.phant_axioms
+Declared in
+library mathcomp.analysis.homotopy_theory.continuous_path, line 45, characters 0-197
+</p><hr><a href="https://github.com/math-comp/analysis/tree/ea0da6ea41a051b942beb3d54a82b52bea389ad0/theories/probability_theory/normal_distribution.v#L214" target="_blank">Source code</a></span></span></span>&nbsp;(<span id="m:89" class="id"><span name="m:89" class="id anchor tooltip">m<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ea0da6ea41a051b942beb3d54a82b52bea389ad0/theories/probability_theory/normal_distribution.v#L214" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:7995" class="id link"><a href="mathcomp.analysis.probability_theory.normal_distribution.html#normal_prob_def.R">R</a></span>)&nbsp;(<span id="s:90" class="id"><span name="s:90" class="id anchor tooltip">s<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ea0da6ea41a051b942beb3d54a82b52bea389ad0/theories/probability_theory/normal_distribution.v#L214" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:8003" class="id link"><a href="mathcomp.analysis.probability_theory.normal_distribution.html#normal_prob_def.R">R</a></span>)<span class="id"> :=</span><br>
 &nbsp;&nbsp;<span id="ref:8011" class="id link"><a href="mathcomp.analysis.lebesgue_integral_theory.lebesgue_Rintegral.html#measure_of_density">measure_of_density</a></span><span class="id"> </span><span id="ref:8030" class="id link"><a href="mathcomp.analysis.real_measure.lebesgue_measure.html#lebesgue_measure">lebesgue_measure</a></span>&nbsp;(<span id="ref:8048" class="id link"><a href="mathcomp.analysis.probability_theory.normal_distribution.html#measurable_normal_pdf">measurable_normal_pdf</a></span><span class="id"> </span><span id="ref:8070" class="id link"><a href="mathcomp.analysis.probability_theory.normal_distribution.html#m:89">m</a></span><span class="id"> </span><span id="ref:8072" class="id link"><a href="mathcomp.analysis.probability_theory.normal_distribution.html#s:90">s</a></span>)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;(<span id="ref:8080" class="id link"><a href="mathcomp.analysis.probability_theory.normal_distribution.html#normal_pdf_ge0">normal_pdf_ge0</a></span><span class="id"> </span><span id="ref:8095" class="id link"><a href="mathcomp.analysis.probability_theory.normal_distribution.html#m:89">m</a></span><span class="id"> </span><span id="ref:8097" class="id link"><a href="mathcomp.analysis.probability_theory.normal_distribution.html#s:90">s</a></span>).<br>
 <br>
@@ -972,29 +1037,28 @@ Qed.</div></details>
 <span class="vernacular">Implicit</span><span class="id"> Types</span>&nbsp;(<span class="id">s</span><span class="id"> x</span><span class="id"> m</span><span class="id"> t</span><span class="id"> :</span><span class="id"> </span><span id="ref:32967" class="id link"><a href="mathcomp.analysis.probability_theory.normal_distribution.html#gaussian_conjugate.R">R</a></span>)&nbsp;(<span class="id">V</span><span class="id"> :</span><span class="id"> </span><span id="ref:32975" class="id link"><a href="mathcomp.classical.classical_sets.html#set">set</a></span><span class="id"> </span><span id="ref:32979" class="id link"><a href="mathcomp.analysis.probability_theory.normal_distribution.html#gaussian_conjugate.R">R</a></span>).<br>
 <br>
 <div class="doc md"> $\sqrt{\frac{1}{\sigma_0^{-2} + \sigma^{-2}}}$</div>
-<span class="vernacular">Definition</span><span class="id"> </span><span id="post_stddev" class="id"><span name="post_stddev" class="id anchor tooltip">post_stddev<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>littleo_clone :
-forall {T : Type} {d : filter.filter_display} {K : numDomainType}
-  {V : normedModType d K} {d' : filter.filter_display}
-  {W : normedModType d' K} [F : set_system T] [g : T -&gt; W] 
-  [f : T -&gt; V] [fT : {o_F g}]
-  [c : `[&lt; (fun (F0 : set_system T) (f0 : T -&gt; V) (g0 : T -&gt; W) =&gt;
-            forall
-              eps : join_Num_POrderNmodule_between_Algebra_BaseAddUMagma_and_Order_Preorder
-                      K,
-            (0 &lt; eps)%R -&gt;
-            filter.prop_near1 F0
-              (P:=fun x : T =&gt; (`|f0 x| &lt;= eps * `|g0 x|)%R)
-              (inPhantom (forall x : T, (`|f0 x| &lt;= eps * `|g0 x|)%R)))
-             F f g &gt;]],
-phant_id (littleo_class fT) c -&gt; {o_F g}
+<span class="vernacular">Definition</span><span class="id"> </span><span id="post_stddev" class="id"><span name="post_stddev" class="id anchor tooltip">post_stddev<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>reparameterize :
+forall {d1 : filter.filter_display}
+  {T : topology_structure.Topological.Exports.topologicalType d1}
+  {d2 : filter.filter_display}
+  [i : topology_structure.BiPointedTopological.Exports.bpTopologicalType d2]
+  {d3 : filter.filter_display}
+  [j : topology_structure.BiPointedTopological.Exports.bpTopologicalType d3]
+  [x y : topology_structure.Topological.sort T],
+{path i from x to y in T} -&gt;
+{path j from zero to one in topology_structure.BiPointedTopological.Exports.topology_structure_BiPointedTopological__to__topology_structure_Topological
+                              i} -&gt;
+topology_structure.BiPointedTopological.sort j -&gt;
+topology_structure.Topological.sort T
 
-littleo_clone is not universe polymorphic
-Arguments littleo_clone {T}%_type_scope {d}%_fdisp_scope 
-  {K V} {d'}%_fdisp_scope {W} [F] [g f]%_function_scope 
-  [fT c] _
-littleo_clone is transparent
-Expands to: Constant mathcomp.analysis.landau.littleo_clone
-Declared in library mathcomp.analysis.landau, line 322, characters 11-24
+reparameterize is not universe polymorphic
+Arguments reparameterize {d1}%_fdisp_scope {T} {d2}%_fdisp_scope 
+  [i] {d3}%_fdisp_scope [j x y] f phi x
+reparameterize is transparent
+Expands to: Constant
+            mathcomp.analysis.homotopy_theory.continuous_path.reparameterize
+Declared in
+library mathcomp.analysis.homotopy_theory.continuous_path, line 119, characters 11-25
 </p><hr><a href="https://github.com/math-comp/analysis/tree/ea0da6ea41a051b942beb3d54a82b52bea389ad0/theories/probability_theory/normal_distribution.v#L834" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="s0:217" class="id"><span name="s0:217" class="id anchor tooltip">s0<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ea0da6ea41a051b942beb3d54a82b52bea389ad0/theories/probability_theory/normal_distribution.v#L834" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="s:218" class="id"><span name="s:218" class="id anchor tooltip">s<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ea0da6ea41a051b942beb3d54a82b52bea389ad0/theories/probability_theory/normal_distribution.v#L834" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:33070" class="id link"><a href="mathcomp.analysis.probability_theory.normal_distribution.html#gaussian_conjugate.R">R</a></span><span class="id"> :=</span><span class="id"> </span><span id="ref:33075" class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.algebra.numeric_hierarchy.numfield.html#Num.sqrt">Num</a></span>.<span id="ref:33079" class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.algebra.numeric_hierarchy.numfield.html#Num.sqrt">sqrt</a></span>&nbsp;(<span id="ref:33085" class="id link"><a href="mathcomp.analysis.probability_theory.normal_distribution.html#s0:217">s0</a></span><span id="ref:33087" class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.algebra.algebraic_hierarchy.divalg.html#2cbbcf28cb71296a00bdaede8cf3ea56"> ^-</a></span><span id="ref:33090" class="id"> </span><span class="id">2</span><span id="ref:33092" class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.algebra.algebraic_hierarchy.rings_modules_and_algebras.html#c7f78cf1f6a5e4f664654f7d671ca752"> +</a></span><span id="ref:33094" class="id"> </span><span id="ref:33095" class="id link"><a href="mathcomp.analysis.probability_theory.normal_distribution.html#s:218">s</a></span><span id="ref:33096" class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.algebra.algebraic_hierarchy.divalg.html#2cbbcf28cb71296a00bdaede8cf3ea56"> ^-</a></span><span id="ref:33099" class="id"> </span><span class="id">2</span>)<span id="ref:33102" class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.algebra.algebraic_hierarchy.divalg.html#4e5a4c91ec0aa12de06dfe1cc07ea126">^-1</a></span>.<br>
 <br>
 <span class="vernacular">Lemma</span><span class="id"> </span><span id="post_stddev_gt0" class="id"><span name="post_stddev_gt0" class="id anchor tooltip">post_stddev_gt0<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ea0da6ea41a051b942beb3d54a82b52bea389ad0/theories/probability_theory/normal_distribution.v#L836" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="s0:219" class="id"><span name="s0:219" class="id anchor tooltip">s0<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ea0da6ea41a051b942beb3d54a82b52bea389ad0/theories/probability_theory/normal_distribution.v#L836" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="s:220" class="id"><span name="s:220" class="id anchor tooltip">s<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ea0da6ea41a051b942beb3d54a82b52bea389ad0/theories/probability_theory/normal_distribution.v#L836" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:33137" class="id link"><a href="mathcomp.analysis.probability_theory.normal_distribution.html#s0:219">s0</a></span><span id="ref:33139" class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.boot.eqtype.html#c385a484ee9d1b4e0615924561a9b75e"> !=</a></span><span id="ref:33142" class="id"> </span><span class="id">0</span><span id="ref:33144" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"> -&gt;</a></span><span id="ref:33147" class="id"> </span><span id="ref:33148" class="id link"><a href="mathcomp.analysis.probability_theory.normal_distribution.html#s:220">s</a></span><span id="ref:33149" class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.boot.eqtype.html#c385a484ee9d1b4e0615924561a9b75e"> !=</a></span><span id="ref:33152" class="id"> </span><span class="id">0</span><span id="ref:33154" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"> -&gt;</a></span><span id="ref:33157" class="id"> </span><span class="id">0</span><span id="ref:33159" class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.order.orderedzmod.html#Num.Syntax.::ring_scope:x_'&lt;'_x"> &lt;</a></span><span id="ref:33161" class="id"> </span><span id="ref:33162" class="id link"><a href="mathcomp.analysis.probability_theory.normal_distribution.html#post_stddev">post_stddev</a></span><span class="id"> </span><span id="ref:33174" class="id link"><a href="mathcomp.analysis.probability_theory.normal_distribution.html#s0:219">s0</a></span><span class="id"> </span><span id="ref:33177" class="id link"><a href="mathcomp.analysis.probability_theory.normal_distribution.html#s:220">s</a></span>.<br>
@@ -1016,19 +1080,38 @@ Qed.</div></details>
 Qed.</div></details>
 <br>
 <div class="doc md"> $\frac{\sigma^2 \mu_0 + \sigma_0^2 x}{\sigma_0^2 + \sigma^2}$</div>
-<span class="vernacular">Definition</span><span class="id"> </span><span id="post_mean" class="id"><span name="post_mean" class="id anchor tooltip">post_mean<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>littleo0 :
-forall {T : Type} {d : filter.filter_display} {K : numDomainType}
-  {V : normedModType d K} {d' : filter.filter_display}
-  {W : normedModType d' K} (F : filter.filter_on T) 
-  (g : T -&gt; W),
-{o_(filter.filter F) g}
+<span class="vernacular">Definition</span><span class="id"> </span><span id="post_mean" class="id"><span name="post_mean" class="id anchor tooltip">post_mean<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>mk_path :
+forall {d : filter.filter_display}
+  {i : topology_structure.BiPointedTopological.Exports.bpTopologicalType d}
+  {d' : filter.filter_display}
+  {T : topology_structure.Topological.Exports.topologicalType d'}
+  {x y : topology_structure.Topological.sort T}
+  [f : topology_structure.BiPointedTopological.sort i -&gt;
+       topology_structure.Topological.sort T],
+(forall
+   x0 : filter.Nbhs.sort
+          (topology_structure.BiPointedTopological.Exports.topology_structure_BiPointedTopological__to__filter_Nbhs
+             i),
+ filter.continuous_at
+   (T:=topology_structure.BiPointedTopological.Exports.topology_structure_BiPointedTopological__to__filter_Nbhs
+         i)
+   (U:=topology_structure.Topological.Exports.topology_structure_Topological__to__filter_Nbhs
+         T)
+   x0 f) -&gt;
+f zero = x -&gt;
+f one = y -&gt;
+topology_structure.BiPointedTopological.sort i -&gt;
+topology_structure.Topological.sort T
 
-littleo0 is not universe polymorphic
-Arguments littleo0 {T}%_type_scope {d}%_fdisp_scope 
-  {K V} {d'}%_fdisp_scope {W} F g%_function_scope
-littleo0 is transparent
-Expands to: Constant mathcomp.analysis.landau.littleo0
-Declared in library mathcomp.analysis.landau, line 334, characters 10-18
+mk_path is not universe polymorphic
+Arguments mk_path {d}%_fdisp_scope {i} {d'}%_fdisp_scope 
+  {T x y} [f]%_function_scope ctsf%_function_scope 
+  f0 f1 _
+mk_path is transparent
+Expands to: Constant
+            mathcomp.analysis.homotopy_theory.continuous_path.mk_path
+Declared in
+library mathcomp.analysis.homotopy_theory.continuous_path, line 142, characters 11-18
 </p><hr><a href="https://github.com/math-comp/analysis/tree/ea0da6ea41a051b942beb3d54a82b52bea389ad0/theories/probability_theory/normal_distribution.v#L851" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="m0:223" class="id"><span name="m0:223" class="id anchor tooltip">m0<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ea0da6ea41a051b942beb3d54a82b52bea389ad0/theories/probability_theory/normal_distribution.v#L851" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="s0:224" class="id"><span name="s0:224" class="id anchor tooltip">s0<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ea0da6ea41a051b942beb3d54a82b52bea389ad0/theories/probability_theory/normal_distribution.v#L851" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="x:225" class="id"><span name="x:225" class="id anchor tooltip">x<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ea0da6ea41a051b942beb3d54a82b52bea389ad0/theories/probability_theory/normal_distribution.v#L851" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="s:226" class="id"><span name="s:226" class="id anchor tooltip">s<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ea0da6ea41a051b942beb3d54a82b52bea389ad0/theories/probability_theory/normal_distribution.v#L851" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:33720" class="id link"><a href="mathcomp.analysis.probability_theory.normal_distribution.html#gaussian_conjugate.R">R</a></span><span class="id"> :=</span><br>
 &nbsp;&nbsp;(<span id="ref:33728" class="id link"><a href="mathcomp.analysis.probability_theory.normal_distribution.html#s:226">s</a></span><span id="ref:33729" class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.algebra.algebraic_hierarchy.rings_modules_and_algebras.html#663140372ac3b275aae871b74b140513"> ^+</a></span><span id="ref:33732" class="id"> </span><span class="id">2</span><span id="ref:33734" class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.algebra.algebraic_hierarchy.rings_modules_and_algebras.html#2d0cfb150261028f4ebd2ba355623dcc"> *</a></span><span id="ref:33736" class="id"> </span><span id="ref:33737" class="id link"><a href="mathcomp.analysis.probability_theory.normal_distribution.html#m0:223">m0</a></span><span id="ref:33739" class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.algebra.algebraic_hierarchy.rings_modules_and_algebras.html#c7f78cf1f6a5e4f664654f7d671ca752"> +</a></span><span id="ref:33741" class="id"> </span><span id="ref:33742" class="id link"><a href="mathcomp.analysis.probability_theory.normal_distribution.html#s0:224">s0</a></span><span id="ref:33744" class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.algebra.algebraic_hierarchy.rings_modules_and_algebras.html#663140372ac3b275aae871b74b140513"> ^+</a></span><span id="ref:33747" class="id"> </span><span class="id">2</span><span id="ref:33749" class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.algebra.algebraic_hierarchy.rings_modules_and_algebras.html#2d0cfb150261028f4ebd2ba355623dcc"> *</a></span><span id="ref:33751" class="id"> </span><span id="ref:33752" class="id link"><a href="mathcomp.analysis.probability_theory.normal_distribution.html#x:225">x</a></span>)<span id="ref:33754" class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.algebra.algebraic_hierarchy.divalg.html#69c431a9c94f6f30a655bd7ddb59037b"> /</a></span>&nbsp;(<span id="ref:33758" class="id link"><a href="mathcomp.analysis.probability_theory.normal_distribution.html#s0:224">s0</a></span><span id="ref:33760" class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.algebra.algebraic_hierarchy.rings_modules_and_algebras.html#663140372ac3b275aae871b74b140513"> ^+</a></span><span id="ref:33763" class="id"> </span><span class="id">2</span><span id="ref:33765" class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.algebra.algebraic_hierarchy.rings_modules_and_algebras.html#c7f78cf1f6a5e4f664654f7d671ca752"> +</a></span><span id="ref:33767" class="id"> </span><span id="ref:33768" class="id link"><a href="mathcomp.analysis.probability_theory.normal_distribution.html#s:226">s</a></span><span id="ref:33769" class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.algebra.algebraic_hierarchy.rings_modules_and_algebras.html#663140372ac3b275aae871b74b140513"> ^+</a></span><span id="ref:33772" class="id"> </span><span class="id">2</span>).<br>
 <br>

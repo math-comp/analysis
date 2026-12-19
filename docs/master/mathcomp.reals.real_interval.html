@@ -5,7 +5,7 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <title>Module mathcomp.reals.real_interval</title>
-<meta name="description" content="Documentation of Coq module Mathcomp Analysis ea0da6e 2026.12.18-22:05">
+<meta name="description" content="Documentation of Coq module Mathcomp Analysis ea0da6e 2026.12.19-21:19">
 <link  rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css">
 <script src="https://cdn.jsdelivr.net/npm/markdown-it/dist/markdown-it.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/markdown-it-deflist/dist/markdown-it-deflist.min.js"></script>
@@ -226,7 +226,18 @@ Qed.</div></details>
 Qed.</div></details>
 <br>
 <span class="vernacular">End set_itv_realType.</span></div><br>
-<span class="vernacular">Coercion</span><span class="id"> </span><span id="ereal_of_itv_bound" class="id"><span name="ereal_of_itv_bound" class="id anchor tooltip">ereal_of_itv_bound<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><hr>Used by
+<span class="vernacular">Coercion</span><span class="id"> </span><span id="ereal_of_itv_bound" class="id"><span name="ereal_of_itv_bound" class="id anchor tooltip">ereal_of_itv_bound<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>scale_sfun :
+forall [d : measure_display] [aT : measurableType d] [rT : realType],
+rT -&gt; {sfun aT &gt;-&gt; rT} -&gt; {sfun aT &gt;-&gt; rT}
+
+scale_sfun is not universe polymorphic
+Arguments scale_sfun [d]%_measure_display_scope [aT rT] k%_ring_scope f
+scale_sfun is transparent
+Expands to: Constant
+            mathcomp.analysis.lebesgue_integral_theory.simple_functions.scale_sfun
+Declared in
+library mathcomp.analysis.lebesgue_integral_theory.simple_functions, line 218, characters 11-21
+</p><hr>Used by
 <ul><li><details><summary>mathcomp.analysis.real_measure.lebesgue_stieltjes_measure</summary><ul><li><a href="mathcomp.analysis.real_measure.lebesgue_stieltjes_measure.html#ref:25094">finite_wlength_itv 25094</a></li><li><a href="mathcomp.analysis.real_measure.lebesgue_stieltjes_measure.html#ref:25169">finite_wlength_itv 25169</a></li><li><a href="mathcomp.analysis.real_measure.lebesgue_stieltjes_measure.html#ref:25318">finite_wlength_itv 25318</a></li></ul></details></li></ul><hr><a href="https://github.com/math-comp/analysis/tree/ea0da6ea41a051b942beb3d54a82b52bea389ad0/reals/real_interval.v#L155" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="T:35" class="id"><span name="T:35" class="id anchor tooltip">T<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ea0da6ea41a051b942beb3d54a82b52bea389ad0/reals/real_interval.v#L155" target="_blank">Source code</a></span></span></span>&nbsp;(<span id="b:36" class="id"><span name="b:36" class="id anchor tooltip">b<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ea0da6ea41a051b942beb3d54a82b52bea389ad0/reals/real_interval.v#L155" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:5482" class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.order.interval.html#itv_bound">itv_bound</a></span><span class="id"> </span><span id="ref:5492" class="id link"><a href="mathcomp.reals.real_interval.html#T:35">T</a></span>)<span class="id"> :</span><span class="id"> </span><span id="ref:5497" class="id link"><a href="mathcomp.reals.constructive_ereal.html#4c9ddfb63ff52527d9adecfde4a667c3">\bar</a></span><span id="ref:5501" class="id"> </span><span id="ref:5502" class="id link"><a href="mathcomp.reals.real_interval.html#T:35">T</a></span><span class="id"> :=</span><br>
 &nbsp;&nbsp;<span class="gallina-kwd">match</span><span class="id"> </span><span id="ref:5515" class="id link"><a href="mathcomp.reals.real_interval.html#b:36">b</a></span><span class="gallina-kwd"> with</span><span class="id"> </span><span id="ref:5522" class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.order.interval.html#BSide">BSide</a></span><span class="id"> _</span><span class="id"> y</span><span class="id"> =&gt;</span><span class="id"> y</span><span id="ref:5536" class="id link"><a href="mathcomp.reals.constructive_ereal.html#bc34d0712444fb7fddc80987d6cdcb61">%:E</a></span><span class="id"> |</span><span class="id"> </span><span id="ref:5542" class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.order.interval.html#eb71d3676c6a8a76db4e9bd0a59bada9">+oo</a></span><span class="id">%O</span><span class="id"> =&gt;</span><span class="id"> </span><span id="ref:5551" class="id link"><a href="mathcomp.reals.constructive_ereal.html#d5becfdd26043e7de5a21e6270f35a00">+oo</a></span><span class="id">%E</span><span class="id"> |</span><span class="id"> </span><span id="ref:5559" class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.order.interval.html#::order_scope:'-oo'">-oo</a></span><span class="id">%O</span><span class="id"> =&gt;</span><span class="id"> </span><span id="ref:5568" class="id link"><a href="mathcomp.reals.constructive_ereal.html#::ereal_scope:'-oo'">-oo</a></span><span class="id">%E</span><span class="gallina-kwd"> end</span>.<br>
 <span class="vernacular">Arguments</span><span class="id"> </span><span id="ref:5589" class="id link"><a href="mathcomp.reals.real_interval.html#ereal_of_itv_bound">ereal_of_itv_bound</a></span><span class="id"> T</span><span class="id"> !b</span>.<br>
