@@ -315,7 +315,7 @@ Definition cover_compact (A : set T) :=
   (forall i, D i -> open (f i)) -> A `<=` cover D f ->
   finite_subset_cover D f A.
 
-Definition nbhs_cover_compact (A : set T) := forall (f : T -> set T),
+Definition nbhs_cover_compact (A : set T) := forall f : T -> set T,
   (forall x, A x -> nbhs x (f x)) -> finite_subset_cover A f A.
 
 Definition open_fam_of (A : set T) I (D : set I) (f : I -> set T) :=
@@ -349,21 +349,21 @@ Lemma compact_In0 :
     closed_fam_of A D f -> finI D f -> \bigcap_(i in D) f i !=set0].
 Proof.
 rewrite predeqE => A; split=> [Aco I D f [g gcl feAg] finIf|Aco F FF FA].
-  case: (pselectT T) => [/setF_eq0 h0|point].
-    by have := finIf fset0 ltac:(done); rewrite h0 => -[?].
-  case: (pselect (exists i, D i)) => [[i Di] | /asboolP]; last first.
+  have [/setF_eq0 h0|point] := pselectT T.
+    by have := finIf fset0 ltac:(done); rewrite h0 => -[].
+  have [[i Di] | /asboolP] := pselect (exists i, D i); last first.
     by rewrite asbool_neg => /forallp_asboolPn D0; exists point => ? /D0.
   have [|p [Ap clfinIfp]] := Aco _ (finI_filter finIf).
-    by exists (f i); [exact: open_finI_from1|rewrite feAg // => ? []].
+    by exists (f i); [exact: open_finI_from1|rewrite feAg].
   exists p => j Dj; rewrite feAg //; split=> //; apply: gcl => // B.
   apply: clfinIfp.
-  by exists (f j); [exact: open_finI_from1|rewrite feAg // => ? []].
+  by exists (f j); [exact: open_finI_from1|rewrite feAg].
 have finIAclF : finI F (fun B => A `&` closure B).
   apply: (@filter_finI _ F) => B FB.
-  by apply: filterI => //; apply: filterS FB; apply: subset_closure.
+  by apply: filterI => //; apply: filterS FB; exact: subset_closure.
 have [|p AclFIp] := Aco _ _ _ _ finIAclF.
   by exists closure=> //; move=> ? ?; exact: closed_closure.
-exists p; split=> [|B C FB p_C]; first by have /AclFIp [] := FA.
+exists p; split=> [|B C FB p_C]; first by have /AclFIp[] := FA.
 by have /AclFIp [_] := FB; move=> /(_ _ p_C).
 Qed.
 
@@ -371,7 +371,7 @@ Lemma compact_cover : compact = cover_compact.
 Proof.
 rewrite compact_In0 cover_compactE predeqE => A.
 split=> [Aco I D f [g gop feAg] fcov|Aco I D f [g gcl feAg]].
-  case: (pselect (exists i, D i)) => [[j Dj] | /asboolP]; last first.
+  have [[j Dj] | /asboolP] := pselect (exists i, D i); last first.
     rewrite asbool_neg => /forallp_asboolPn D0.
     by exists fset0 => // ? /fcov [? /D0].
   apply/exists2P; apply: contrapT.
@@ -382,15 +382,15 @@ split=> [Aco I D f [g gop feAg] fcov|Aco I D f [g gcl feAg]].
     exists (fun i => ~` g i) => i Di; first exact/open_closedC/gop.
     rewrite predeqE => p; split=> [[Ap nfip] | [Ap ngip]]; split=> //.
       by move=> gip; apply: nfip; rewrite feAg.
-    by rewrite feAg // => - [].
+    by rewrite feAg // => -[].
   move=> D' sD.
   have /asboolP : ~ A `<=` cover [set` D'] f by move=> sAIf; exact: (sfncov D').
   rewrite asbool_neg => /existsp_asboolPn [p /asboolP].
   rewrite asbool_neg => /imply_asboolPn [Ap nUfp].
   by exists p => i D'i; split=> // fip; apply: nUfp; exists i.
-case: (pselectT T) => [/setF_eq0 h0|point].
-  by move=> /(_ fset0 ltac:(done)); rewrite h0 => -[?].
-case: (pselect (exists i, D i)) => [[j Dj] | /asboolP]; last first.
+have [/setF_eq0 h0|point] := pselectT T.
+  by move=> /(_ fset0 ltac:(done)); rewrite h0 => -[].
+have [[j Dj] | /asboolP] := pselect (exists i, D i); last first.
   by rewrite asbool_neg => /forallp_asboolPn D0 => _; exists point => ? /D0.
 apply: contraPP => /asboolP; rewrite asbool_neg => /forallp_asboolPn If0.
 apply/asboolP; rewrite asbool_neg; apply/existsp_asboolPn.
@@ -402,7 +402,7 @@ have Anfop : open_fam_of A D (fun i => A `\` f i).
   exists (fun i => ~` g i) => i Di; first exact/closed_openC/gcl.
   rewrite predeqE => p; split=> [[Ap nfip] | [Ap ngip]]; split=> //.
     by move=> gip; apply: nfip; rewrite feAg.
-  by rewrite feAg // => - [].
+  by rewrite feAg // => -[].
 have [D' sD sAnfcov] := Aco _ _ _ Anfop Anfcov.
 wlog [k D'k] : D' sD sAnfcov / exists i, i \in D'.
   move=> /(_ (D' `|` [fset j])%fset); apply.
@@ -420,16 +420,15 @@ rewrite compact_cover predeqE => A.
 split=> [ccoA f fnb|ncoA I D f fop fcov].
   pose g x := (f x)°.
   have gop x : A x -> open (g x) by move=> _; exact: open_interior.
-  have gcov : A `<=` cover A g by move=> x /[dup] Ax /fnb gxx; exists x. 
+  have gcov : A `<=` cover A g by move=> x /[dup] Ax /fnb gxx; exists x.
   have [B sBA covB] := ccoA T A g gop gcov.
   exists B => // x /covB[y By gyx].
-  by exists y => //; apply: interior_subset.
-case: (pselectT I) => [/setF_eq0 h0|i0].
-  move: fcov; rewrite h0 /cover bigcup_set0 subset0 => ->.
-  by exists fset0.
+  by exists y => //; exact: interior_subset.
+have [/setF_eq0 h0|i0] := pselectT I.
+  by move: fcov; rewrite h0 /cover bigcup_set0 subset0 => ->; exists fset0.
 have /choice[r hr] : forall x, exists i : I, A x -> D i /\ f i x.
-  move=> x; case: (EM (A x)); last by exists i0.
-  by case/fcov => i; exists i.
+  move=> x; have [/fcov[i]|] := EM (A x); last by exists i0.
+  by exists i.
 pose g x := f (r x).
 have gnb x : A x -> nbhs x (g x).
   by move=> /hr[Drx frx]; apply: open_mem_nbhs => //; exact: fop.
