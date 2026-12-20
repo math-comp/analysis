@@ -18,7 +18,7 @@ From mathcomp Require Import uniform_structure pseudometric_structure.
 (* `near_covering`                                                            *)
 (* : a reformulation of covering compact better suited for use with `near`    *)
 (*                                                                            *)
-(* ` near_covering_within`                                                    *)
+(* `near_covering_within`                                                     *)
 (* : equivalent definition of `near_covering`                                 *)
 (*                                                                            *)
 (* `compact_near F`                                                           *)
@@ -37,6 +37,10 @@ From mathcomp Require Import uniform_structure pseudometric_structure.
 (* `cover_compact`                                                            *)
 (* : set of compact sets w.r.t. the open cover-based definition of            *)
 (* : compactness                                                              *)
+(*                                                                            *)
+(* `nbhs_cover_compact`                                                       *)
+(* : sets such that every cover by neighborhoods of each point has a finite   *)
+(* : subcover                                                                 *)
 (*                                                                            *)
 (* `open_fam_of A D f`                                                        *)
 (* : the family of `f` indexed by `D` restricted to `A` is a family of open   *)
@@ -311,6 +315,9 @@ Definition cover_compact (A : set T) :=
   (forall i, D i -> open (f i)) -> A `<=` cover D f ->
   finite_subset_cover D f A.
 
+Definition nbhs_cover_compact (A : set T) := forall f : T -> set T,
+  (forall x, A x -> nbhs x (f x)) -> finite_subset_cover A f A.
+
 Definition open_fam_of (A : set T) I (D : set I) (f : I -> set T) :=
   exists2 g : I -> set T, (forall i, D i -> open (g i)) &
     forall i, D i -> f i = A `&` g i.
@@ -337,37 +344,34 @@ Definition closed_fam_of (A : set T) I (D : set I) (f : I -> set T) :=
   exists2 g : I -> set T, (forall i, D i -> closed (g i)) &
     forall i, D i -> f i = A `&` g i.
 
-End Covers.
-
-Section PCovers.
-Context {d} {T : ptopologicalType d}.
-
 Lemma compact_In0 :
   compact = [set A | forall (I : choiceType) (D : set I) (f : I -> set T),
     closed_fam_of A D f -> finI D f -> \bigcap_(i in D) f i !=set0].
 Proof.
 rewrite predeqE => A; split=> [Aco I D f [g gcl feAg] finIf|Aco F FF FA].
-  case: (pselect (exists i, D i)) => [[i Di] | /asboolP]; last first.
+  have [/setF_eq0 h0|point] := pselectT T.
+    by have := finIf fset0 ltac:(done); rewrite h0 => -[].
+  have [[i Di] | /asboolP] := pselect (exists i, D i); last first.
     by rewrite asbool_neg => /forallp_asboolPn D0; exists point => ? /D0.
   have [|p [Ap clfinIfp]] := Aco _ (finI_filter finIf).
-    by exists (f i); [exact: open_finI_from1|rewrite feAg // => ? []].
+    by exists (f i); [exact: open_finI_from1|rewrite feAg].
   exists p => j Dj; rewrite feAg //; split=> //; apply: gcl => // B.
   apply: clfinIfp.
-  by exists (f j); [exact: open_finI_from1|rewrite feAg // => ? []].
+  by exists (f j); [exact: open_finI_from1|rewrite feAg].
 have finIAclF : finI F (fun B => A `&` closure B).
   apply: (@filter_finI _ F) => B FB.
-  by apply: filterI => //; apply: filterS FB; apply: subset_closure.
+  by apply: filterI => //; apply: filterS FB; exact: subset_closure.
 have [|p AclFIp] := Aco _ _ _ _ finIAclF.
   by exists closure=> //; move=> ? ?; exact: closed_closure.
-exists p; split=> [|B C FB p_C]; first by have /AclFIp [] := FA.
+exists p; split=> [|B C FB p_C]; first by have /AclFIp[] := FA.
 by have /AclFIp [_] := FB; move=> /(_ _ p_C).
 Qed.
 
-Lemma compact_cover : compact = @cover_compact d T.
+Lemma compact_cover : compact = cover_compact.
 Proof.
 rewrite compact_In0 cover_compactE predeqE => A.
 split=> [Aco I D f [g gop feAg] fcov|Aco I D f [g gcl feAg]].
-  case: (pselect (exists i, D i)) => [[j Dj] | /asboolP]; last first.
+  have [[j Dj] | /asboolP] := pselect (exists i, D i); last first.
     rewrite asbool_neg => /forallp_asboolPn D0.
     by exists fset0 => // ? /fcov [? /D0].
   apply/exists2P; apply: contrapT.
@@ -378,13 +382,15 @@ split=> [Aco I D f [g gop feAg] fcov|Aco I D f [g gcl feAg]].
     exists (fun i => ~` g i) => i Di; first exact/open_closedC/gop.
     rewrite predeqE => p; split=> [[Ap nfip] | [Ap ngip]]; split=> //.
       by move=> gip; apply: nfip; rewrite feAg.
-    by rewrite feAg // => - [].
+    by rewrite feAg // => -[].
   move=> D' sD.
   have /asboolP : ~ A `<=` cover [set` D'] f by move=> sAIf; exact: (sfncov D').
   rewrite asbool_neg => /existsp_asboolPn [p /asboolP].
   rewrite asbool_neg => /imply_asboolPn [Ap nUfp].
   by exists p => i D'i; split=> // fip; apply: nUfp; exists i.
-case: (pselect (exists i, D i)) => [[j Dj] | /asboolP]; last first.
+have [/setF_eq0 h0|point] := pselectT T.
+  by move=> /(_ fset0 ltac:(done)); rewrite h0 => -[].
+have [[j Dj] | /asboolP] := pselect (exists i, D i); last first.
   by rewrite asbool_neg => /forallp_asboolPn D0 => _; exists point => ? /D0.
 apply: contraPP => /asboolP; rewrite asbool_neg => /forallp_asboolPn If0.
 apply/asboolP; rewrite asbool_neg; apply/existsp_asboolPn.
@@ -396,7 +402,7 @@ have Anfop : open_fam_of A D (fun i => A `\` f i).
   exists (fun i => ~` g i) => i Di; first exact/closed_openC/gcl.
   rewrite predeqE => p; split=> [[Ap nfip] | [Ap ngip]]; split=> //.
     by move=> gip; apply: nfip; rewrite feAg.
-  by rewrite feAg // => - [].
+  by rewrite feAg // => -[].
 have [D' sD sAnfcov] := Aco _ _ _ Anfop Anfcov.
 wlog [k D'k] : D' sD sAnfcov / exists i, i \in D'.
   move=> /(_ (D' `|` [fset j])%fset); apply.
@@ -408,7 +414,32 @@ have /Ifp := D'k; rewrite feAg; first by have /sD := D'k; rewrite inE.
 by move=> [/sAnfcov [i D'i [_ nfip]] _]; have /Ifp := D'i.
 Qed.
 
-End PCovers.
+Lemma nbhs_compact_cover : compact = nbhs_cover_compact.
+Proof.
+rewrite compact_cover predeqE => A.
+split=> [ccoA f fnb|ncoA I D f fop fcov].
+  pose g x := (f x)°.
+  have gop x : A x -> open (g x) by move=> _; exact: open_interior.
+  have gcov : A `<=` cover A g by move=> x /[dup] Ax /fnb gxx; exists x.
+  have [B sBA covB] := ccoA T A g gop gcov.
+  exists B => // x /covB[y By gyx].
+  by exists y => //; exact: interior_subset.
+have [/setF_eq0 h0|i0] := pselectT I.
+  by move: fcov; rewrite h0 /cover bigcup_set0 subset0 => ->; exists fset0.
+have /choice[r hr] : forall x, exists i : I, A x -> D i /\ f i x.
+  move=> x; have [/fcov[i]|] := EM (A x); last by exists i0.
+  by exists i.
+pose g x := f (r x).
+have gnb x : A x -> nbhs x (g x).
+  by move=> /hr[Drx frx]; apply: open_mem_nbhs => //; exact: fop.
+have [B sBA covB] := ncoA g gnb.
+exists (r @` B)%fset.
+- by move=> x /imfsetP[i /sBA /set_mem /hr[/mem_set + _] ->].
+- move=> x /[dup] Ax /covB[y By gyx].
+  by exists (r y) => //=; apply/imfsetP; exists y.
+Qed.
+
+End Covers.
 
 Lemma finite_compact {d} {X : topologicalType d} (A : set X) :
   finite_set A -> compact A.
@@ -418,7 +449,7 @@ case/finite_setP=> n; elim: n A => [A|n ih A /eq_cardSP[x Ax /ih ?]].
 by rewrite -(setD1K Ax); apply: compactU => //; exact: compact_set1.
 Qed.
 
-Lemma clopen_countable {d} {T : ptopologicalType d}:
+Lemma clopen_countable {d} {T : topologicalType d}:
   compact [set: T] -> @second_countable d T -> countable (@clopen d T).
 Proof.
 move=> cmpT [B /fset_subset_countable cntB] [obase Bbase].
@@ -459,7 +490,7 @@ move=> /(clFx _ (xsection (split_ent E) x) FD1)[z [Dz /xsectionP Exz]].
 by near=> t; apply/(entourage_split z entE Exz)/D1D2E; split => //; near: t.
 Unshelve. all: by end_near. Qed.
 
-Lemma compact_second_countable {d} {R : realType} {T : pseudoPMetricType d R} :
+Lemma compact_second_countable {d} {R : realType} {T : pseudoMetricType d R} :
   compact [set: T] -> @second_countable d T.
 Proof.
 have npos n : (0:R) < n.+1%:R^-1 by [].
@@ -485,7 +516,7 @@ pose B := \bigcup_n (f n) @` [set` h'' n]; exists B;[|split].
   by apply: (le_ball (ltW deleps)); apply: interior_subset.
 Qed.
 
-Lemma clopen_surj {d} {R : realType} {T : pseudoPMetricType d R} :
+Lemma clopen_surj {d} {R : realType} {T : pseudoMetricType d R} :
   compact [set: T] -> $|{surjfun [set: nat] >-> @clopen d T}|.
 Proof.
 move=> cmptT.

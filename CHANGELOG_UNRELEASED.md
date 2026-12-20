@@ -42,12 +42,18 @@
 
 - in `topology_structure.v`:
   + factory `isBaseTopological` (index generalized from `choiceType` to `Type`).
+- in file `compact.v`:
+  + definition `nbhs_cover_
+  + lemma `nbhs_compact_cover`
 
 ### Changed
 
 ### Renamed
 
 ### Generalized
+
+- in file `compact.v`:
+  + lemmas `compact_cover`, `clopen_countable`, `compact_second_countable`, `clopen_surj` (removed `Pointed` requirements)
 
 ### Deprecated
 
