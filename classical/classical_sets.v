@@ -45,7 +45,7 @@ From mathcomp Require Import boolp wochoice.
 (* |              `` f @^-1` A `` |==| preimage by $f$ of $A$                 *)
 (* |                    `[set x]` |==| the singleton set $\{x\}$              *)
 (* |                   `[set~ x]` |==| the complement of $\{x\}$              *)
-(* |           `[set E | x in P]` |==| the set of $E$ with $x$ ranging in $P$ *)
+(* |            [set E \| x in P] |==| the set of $E$ with $x$ ranging in $P$ *)
 (* |                    `range f` |==| image by $f$ of the full set           *)
 (* | \big[setU/set0]_(i <- s \| P i) f i |==| finite union                    *)
 (* |       `\bigcup_(k in P) F k` |==| arbitrary union                        *)
