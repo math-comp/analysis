@@ -177,6 +177,7 @@ theories/all_analysis.v
 theories/complex_theory/unstable_complex.v
 theories/complex_theory/complex_analysis.v
 theories/complex_theory/holomorphy.v
+theories/complex_theory/cexp.v
 theories/complex_theory/complex_theory.v
 
 theories/showcase/summability.v

@@ -140,7 +140,7 @@ showcase/summability.v
 complex_theory/unstable_complex.v
 complex_theory/complex_analysis.v
 complex_theory/holomorphy.v
+complex_theory/cexp.v
 complex_theory/complex_theory.v
 
 all_analysis.v
-
