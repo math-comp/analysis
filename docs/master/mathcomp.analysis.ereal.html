@@ -5,7 +5,7 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <title>Module mathcomp.analysis.ereal</title>
-<meta name="description" content="Documentation of Coq module Mathcomp Analysis ad5cd75 2026.12.22-23:22">
+<meta name="description" content="Documentation of Coq module Mathcomp Analysis ad5cd75 2026.12.23-22:58">
 <link  rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css">
 <script src="https://cdn.jsdelivr.net/npm/markdown-it/dist/markdown-it.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/markdown-it-deflist/dist/markdown-it-deflist.min.js"></script>
@@ -2159,6 +2159,19 @@ Qed.</div></details>
 Qed.</div></details>
 <br>
 <span class="vernacular">Definition</span><span class="id"> </span><span id="ereal_loc_seq" class="id"><span name="ereal_loc_seq" class="id anchor tooltip">ereal_loc_seq<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>join_discrete_topology_DiscretePseudoMetric_between_discrete_topology_DiscreteTopology_and_pseudometric_structure_PseudoMetric :
+forall (R : numDomainType) (d : filter_display),
+discretePseudoMetricType R d -&gt; pseudoMetricType d R
+
+join_discrete_topology_DiscretePseudoMetric_between_discrete_topology_DiscreteTopology_and_pseudometric_structure_PseudoMetric is not universe polymorphic
+Arguments
+  join_discrete_topology_DiscretePseudoMetric_between_discrete_topology_DiscreteTopology_and_pseudometric_structure_PseudoMetric
+  R d%_fdisp_scope T
+join_discrete_topology_DiscretePseudoMetric_between_discrete_topology_DiscreteTopology_and_pseudometric_structure_PseudoMetric is transparent
+Expands to: Constant
+            mathcomp.analysis.topology_theory.discrete_topology.DiscretePseudoMetric.Exports.join_discrete_topology_DiscretePseudoMetric_between_discrete_topology_DiscreteTopology_and_pseudometric_structure_PseudoMetric
+Declared in
+library mathcomp.analysis.topology_theory.discrete_topology, line 86, characters 0-200
+join_discrete_topology_DiscretePseudoMetric_between_discrete_topology_DiscreteTopology_and_pseudometric_structure_PseudoMetric :
 forall (R : numDomainType) (d : filter_display),
 discretePseudoMetricType R d -&gt; pseudoMetricType d R
 

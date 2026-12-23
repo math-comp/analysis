@@ -5,7 +5,7 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <title>Module mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule</title>
-<meta name="description" content="Documentation of Coq module Mathcomp Analysis ad5cd75 2026.12.22-23:22">
+<meta name="description" content="Documentation of Coq module Mathcomp Analysis ad5cd75 2026.12.23-22:58">
 <link  rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css">
 <script src="https://cdn.jsdelivr.net/npm/markdown-it/dist/markdown-it.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/markdown-it-deflist/dist/markdown-it-deflist.min.js"></script>
@@ -131,18 +131,19 @@ To be used in `normed_module.v`.
 <span class="vernacular">Section Shift.</span><br>
 <span class="vernacular">Context</span><span class="id"> {</span><span id="Shift.R" class="id"><span name="Shift.R" class="id anchor tooltip">R<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/normedtype_theory/pseudometric_normed_Zmodule.v#L92" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:6254" class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.boot.nmodule.html#Algebra.Zmodule.Exports.zmodType">zmodType</a></span><span class="id">}</span><span class="id"> {</span><span id="Shift.T" class="id"><span name="Shift.T" class="id anchor tooltip">T<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/normedtype_theory/pseudometric_normed_Zmodule.v#L92" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> Type}</span>.<br>
 <br>
-<span class="vernacular">Definition</span><span class="id"> </span><span id="shift" class="id"><span name="shift" class="id anchor tooltip">shift<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>filter_from_basis0 :
-numFieldType -&gt;
-forall [E : GRing.Zmodule.Exports.zmodType],
-set_system E -&gt; E -&gt; set_system E
+<span class="vernacular">Definition</span><span class="id"> </span><span id="shift" class="id"><span name="shift" class="id anchor tooltip">shift<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>lcfun_Sub :
+forall {d : filter_display} {R : numDomainType} {E : NbhsLmodule.type d R}
+  {d' : filter_display} {F : NbhsZmodule.type d'} 
+  {s : GRing.Scale.law R F} [f : E -&gt; F],
+f \in lcfun -&gt; {linear_continuous E -&gt; F | s}
 
-filter_from_basis0 is not universe polymorphic
-Arguments filter_from_basis0 R [E] nbhsbasis_at0 x%_ring_scope _
-filter_from_basis0 is transparent
-Expands to: Constant
-            mathcomp.analysis.normedtype_theory.tvs.filter_from_basis0
+lcfun_Sub is not universe polymorphic
+Arguments lcfun_Sub {d}%_fdisp_scope {R E} {d'}%_fdisp_scope 
+  {F s} [f]%_function_scope fP
+lcfun_Sub is transparent
+Expands to: Constant mathcomp.analysis.normedtype_theory.tvs.lcfun_Sub
 Declared in
-library mathcomp.analysis.normedtype_theory.tvs, line 717, characters 11-29
+library mathcomp.analysis.normedtype_theory.tvs, line 1125, characters 11-20
 </p><hr>Used by
 <ul><li><details><summary>mathcomp.analysis.probability_theory.normal_distribution</summary><ul><li><a href="mathcomp.analysis.probability_theory.normal_distribution.html#ref:6521">NormalPdf0.normal_pdf0_shift 6521</a></li><li><a href="mathcomp.analysis.probability_theory.normal_distribution.html#ref:6535">NormalPdf0.normal_pdf0_shift 6535</a></li><li><a href="mathcomp.analysis.probability_theory.normal_distribution.html#ref:4157">normal_fun_shift 4157</a></li><li><a href="mathcomp.analysis.probability_theory.normal_distribution.html#ref:4171">normal_fun_shift 4171</a></li></ul></details></li><li><details><summary>mathcomp.analysis.derive.derivative_lemmas</summary><ul><li><a href="mathcomp.analysis.derive.derivative_lemmas.html#ref:43193">der_max_subproof 43193</a></li><li><a href="mathcomp.analysis.derive.derivative_lemmas.html#ref:43741">der_max_subproof 43741</a></li><li><a href="mathcomp.analysis.derive.derivative_lemmas.html#ref:43822">der_max_subproof 43822</a></li><li><a href="mathcomp.analysis.derive.derivative_lemmas.html#ref:20437">derive1_at_max 20437</a></li><li><a href="mathcomp.analysis.derive.derivative_lemmas.html#ref:21087">derive1_at_max 21087</a></li><li><a href="mathcomp.analysis.derive.derivative_lemmas.html#ref:14964">is_derive_comp_shift 14964</a></li><li><a href="mathcomp.analysis.derive.derivative_lemmas.html#ref:14783">derivable_comp_shift 14783</a></li><li><a href="mathcomp.analysis.derive.derivative_lemmas.html#ref:14619">derive1_comp_shift 14619</a></li><li><a href="mathcomp.analysis.derive.derivative_lemmas.html#ref:14479">derive_comp_shift 14479</a></li><li><a href="mathcomp.analysis.derive.derivative_lemmas.html#ref:14235">is_derive_shift 14235</a></li><li><a href="mathcomp.analysis.derive.derivative_lemmas.html#ref:14029">derive1_shift 14029</a></li><li><a href="mathcomp.analysis.derive.derivative_lemmas.html#ref:13869">derive_shift 13869</a></li><li><a href="mathcomp.analysis.derive.derivative_lemmas.html#ref:11783">der_inv 11783</a></li><li><a href="mathcomp.analysis.derive.derivative_lemmas.html#ref:9261">der_mult 9261</a></li><li><a href="mathcomp.analysis.derive.derivative_lemmas.html#ref:6850">der1_scaleLR 6850</a></li><li><a href="mathcomp.analysis.derive.derivative_lemmas.html#ref:5730">der_scal 5730</a></li><li><a href="mathcomp.analysis.derive.derivative_lemmas.html#ref:4423">der_opp 4423</a></li><li><a href="mathcomp.analysis.derive.derivative_lemmas.html#ref:2730">der_add 2730</a></li></ul></details></li><li><details><summary>mathcomp.analysis.derive.derive_matrix</summary><ul><li><a href="mathcomp.analysis.derive.derive_matrix.html#ref:13345">drow_mx 13345</a></li><li><a href="mathcomp.analysis.derive.derive_matrix.html#ref:8077">dmx 8077</a></li></ul></details></li><li><details><summary>mathcomp.analysis.derive.differential</summary><ul><li><a href="mathcomp.analysis.derive.differential.html#ref:38187">dinv 38187</a></li><li><a href="mathcomp.analysis.derive.differential.html#ref:35491">dpair 35491</a></li><li><a href="mathcomp.analysis.derive.differential.html#ref:32900">dbilin 32900</a></li><li><a href="mathcomp.analysis.derive.differential.html#ref:19809">diff_unique 19809</a></li><li><a href="mathcomp.analysis.derive.differential.html#ref:20025">diff_unique 20025</a></li><li><a href="mathcomp.analysis.derive.differential.html#ref:20075">diff_unique 20075</a></li><li><a href="mathcomp.analysis.derive.differential.html#ref:16842">dlin 16842</a></li><li><a href="mathcomp.analysis.derive.differential.html#ref:16491">dscalel 16491</a></li><li><a href="mathcomp.analysis.derive.differential.html#ref:15998">dscale 15998</a></li><li><a href="mathcomp.analysis.derive.differential.html#ref:15462">dopp 15462</a></li><li><a href="mathcomp.analysis.derive.differential.html#ref:15074">dadd 15074</a></li><li><a href="mathcomp.analysis.derive.differential.html#ref:14678">dcst 14678</a></li><li><a href="mathcomp.analysis.derive.differential.html#ref:14227">diff_locally_converse_part1 14227</a></li><li><a href="mathcomp.analysis.derive.differential.html#ref:11698">diff_locally 11698</a></li><li><a href="mathcomp.analysis.derive.differential.html#ref:11513">diff_locallyP 11513</a></li><li><a href="mathcomp.analysis.derive.differential.html#ref:8989">littleo_center0 8989</a></li><li><a href="mathcomp.analysis.derive.differential.html#ref:9006">littleo_center0 9006</a></li></ul></details></li><li><details><summary>mathcomp.analysis.derive.derivative</summary><ul><li><a href="mathcomp.analysis.derive.derivative.html#ref:12616">derivable1_diffP 12616</a></li><li><a href="mathcomp.analysis.derive.derivative.html#ref:12638">derivable1_diffP 12638</a></li><li><a href="mathcomp.analysis.derive.derivative.html#ref:11111">DeriveRU.der1 11111</a></li><li><a href="mathcomp.analysis.derive.derivative.html#ref:11251">DeriveRU.der1 11251</a></li><li><a href="mathcomp.analysis.derive.derivative.html#ref:11273">DeriveRU.der1 11273</a></li><li><a href="mathcomp.analysis.derive.derivative.html#ref:6103">derivable_nbhsP 6103</a></li><li><a href="mathcomp.analysis.derive.derivative.html#ref:5232">derivable_nbhs 5232</a></li><li><a href="mathcomp.analysis.derive.derivative.html#ref:4991">derivable 4991</a></li><li><a href="mathcomp.analysis.derive.derivative.html#ref:4772">derive 4772</a></li></ul></details></li><li><details><summary>mathcomp.analysis.realfun</summary><ul><li><a href="mathcomp.analysis.realfun.html#ref:82255">is_derive1_caratheodory 82255</a></li><li><a href="mathcomp.analysis.realfun.html#ref:82604">is_derive1_caratheodory 82604</a></li><li><a href="mathcomp.analysis.realfun.html#ref:82749">is_derive1_caratheodory 82749</a></li><li><a href="mathcomp.analysis.realfun.html#ref:49339">derivable_oo_LRcontinuous_shift 49339</a></li></ul></details></li><li><details><summary>mathcomp.analysis.ftc</summary><ul><li><a href="mathcomp.analysis.ftc.html#ref:89492">ge0_integration_by_substitution_shift_itvNy 89492</a></li><li><a href="mathcomp.analysis.ftc.html#ref:89590">ge0_integration_by_substitution_shift_itvNy 89590</a></li><li><a href="mathcomp.analysis.ftc.html#ref:88820">ge0_integration_by_substitution_shift_itvy 88820</a></li><li><a href="mathcomp.analysis.ftc.html#ref:88917">ge0_integration_by_substitution_shift_itvy 88917</a></li></ul></details></li><li><details><summary>mathcomp.analysis.complex_theory.holomorphy</summary><ul><li><a href="mathcomp.analysis.complex_theory.holomorphy.html#ref:4721">Rdiffi 4721</a></li><li><a href="mathcomp.analysis.complex_theory.holomorphy.html#ref:4284">Cdiff1 4284</a></li><li><a href="mathcomp.analysis.complex_theory.holomorphy.html#ref:3858">Rdiffv 3858</a></li><li><a href="mathcomp.analysis.complex_theory.holomorphy.html#ref:3332">Rdiff1 3332</a></li><li><a href="mathcomp.analysis.complex_theory.holomorphy.html#ref:2767">holomorphicP 2767</a></li></ul></details></li><li><details><summary>mathcomp.analysis.normedtype_theory.tvs</summary><ul><li><a href="mathcomp.analysis.normedtype_theory.tvs.html#ref:67095">continuous_seminorm 67095</a></li></ul></details></li><li><details><summary>mathcomp.analysis.normedtype_theory.normed_module</summary><ul><li><a href="mathcomp.analysis.normedtype_theory.normed_module.html#ref:22588">continuous_withinNshiftx 22588</a></li><li><a href="mathcomp.analysis.normedtype_theory.normed_module.html#ref:22440">continuous_shift 22440</a></li></ul></details></li></ul><hr><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/normedtype_theory/pseudometric_normed_Zmodule.v#L94" target="_blank">Source code</a></span></span></span>&nbsp;(<span id="x:3" class="id"><span name="x:3" class="id anchor tooltip">x<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/normedtype_theory/pseudometric_normed_Zmodule.v#L94" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="y:4" class="id"><span name="y:4" class="id anchor tooltip">y<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/normedtype_theory/pseudometric_normed_Zmodule.v#L94" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:6301" class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#Shift.R">R</a></span>)<span class="id"> :=</span><span class="id"> </span><span id="ref:6307" class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#y:4">y</a></span><span id="ref:6308" class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.algebra.algebraic_hierarchy.rings_modules_and_algebras.html#c7f78cf1f6a5e4f664654f7d671ca752"> +</a></span><span id="ref:6310" class="id"> </span><span id="ref:6311" class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#x:3">x</a></span>.<br>
 <span class="vernacular">Notation</span><span class="id"> </span><span id="center" class="id"><span name="center" class="id anchor tooltip">center<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content -->Used by
@@ -2004,163 +2005,125 @@ Qed.</div></details>
 <span class="vernacular">End realFieldType.</span></div><br>
 <div class="block module">
 <span class="vernacular">Module Export </span><span id="NbhsNorm" class="id"><span name="NbhsNorm" class="id anchor tooltip">NbhsNorm<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/normedtype_theory/pseudometric_normed_Zmodule.v#L1506" target="_blank">Source code</a></span></span></span><span class="id">.</span><br>
-<span class="vernacular">Definition</span><span class="id"> </span><span id="NbhsNorm.nbhs_simpl" class="id"><span name="NbhsNorm.nbhs_simpl" class="id anchor tooltip">nbhs_simpl<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>finI_fromsubbasis0 :
-numFieldType -&gt;
-forall [E : GRing.Zmodule.Exports.zmodType], set_system E -&gt; set (set E)
+<span class="vernacular">Definition</span><span class="id"> </span><span id="NbhsNorm.nbhs_simpl" class="id"><span name="NbhsNorm.nbhs_simpl" class="id anchor tooltip">nbhs_simpl<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>nbhsbasis_convextvs :
+forall {R : realFieldType} {d : filter_display} {E : convexTvsType d R},
+set_system E
 
-finI_fromsubbasis0 is not universe polymorphic
-Arguments finI_fromsubbasis0 R [E] nbhssubbasis0 _
-finI_fromsubbasis0 is transparent
+nbhsbasis_convextvs is not universe polymorphic
+Arguments nbhsbasis_convextvs {R} {d}%_fdisp_scope {E} _
+nbhsbasis_convextvs is transparent
 Expands to: Constant
-            mathcomp.analysis.normedtype_theory.tvs.finI_fromsubbasis0
+            mathcomp.analysis.normedtype_theory.tvs.nbhsbasis_convextvs
 Declared in
-library mathcomp.analysis.normedtype_theory.tvs, line 890, characters 11-29
-LinearContinuous.phant_clone :
-forall [d : filter_display] [K : numDomainType] [E : NbhsLmodule.type d K]
-  [d' : filter_display] [F : NbhsZmodule.type d'] 
-  [s : K -&gt; F -&gt; F] [f : E -&gt; F] [cT : {linear_continuous E -&gt; F | s}]
-  [c : LinearContinuous.axioms_ (E:=E) (F:=F) s f],
-structures.unify (E -&gt; F) (E -&gt; F) f cT nomsg -&gt;
-structures.unify {linear_continuous E -&gt; F | s}
-  {linear_continuous E -&gt; F | s} cT
-  {| LinearContinuous.sort := f; LinearContinuous.class := c |} nomsg -&gt;
-{linear_continuous E -&gt; F | s}
+library mathcomp.analysis.normedtype_theory.tvs, line 1246, characters 11-30
+open_nbhsbasis_convextvs :
+forall {R : realFieldType} {d : filter_display} {E : convexTvsType d R},
+set (E -&gt; Prop)
 
-LinearContinuous.phant_clone is not universe polymorphic
-Arguments LinearContinuous.phant_clone [d]%_fdisp_scope 
-  [K E] [d']%_fdisp_scope [F] [s f]%_function_scope 
-  [cT c] unif_arbitrary unif_arbitrary0
-LinearContinuous.phant_clone is transparent
+open_nbhsbasis_convextvs is not universe polymorphic
+Arguments open_nbhsbasis_convextvs {R} {d}%_fdisp_scope {E} _
+open_nbhsbasis_convextvs is transparent
 Expands to: Constant
-            mathcomp.analysis.normedtype_theory.tvs.LinearContinuous.phant_clone
+            mathcomp.analysis.normedtype_theory.tvs.open_nbhsbasis_convextvs
 Declared in
-library mathcomp.analysis.normedtype_theory.tvs, line 1071, characters 0-203
-LinearContinuous.phant_clone :
-forall [d : filter_display] [K : numDomainType] [E : NbhsLmodule.type d K]
-  [d' : filter_display] [F : NbhsZmodule.type d'] 
-  [s : K -&gt; F -&gt; F] [f : E -&gt; F] [cT : {linear_continuous E -&gt; F | s}]
-  [c : LinearContinuous.axioms_ (E:=E) (F:=F) s f],
-structures.unify (E -&gt; F) (E -&gt; F) f cT nomsg -&gt;
-structures.unify {linear_continuous E -&gt; F | s}
-  {linear_continuous E -&gt; F | s} cT
-  {| LinearContinuous.sort := f; LinearContinuous.class := c |} nomsg -&gt;
-{linear_continuous E -&gt; F | s}
+library mathcomp.analysis.normedtype_theory.tvs, line 1248, characters 11-35
+open_absconvex_opennbhsbasis :
+forall {R : realFieldType} {d : filter_display} {E : convexTvsType d R}
+  [b : E -&gt; Prop],
+open_nbhsbasis_convextvs b -&gt; open b /\ absolutely_convex_set b
 
-LinearContinuous.phant_clone is not universe polymorphic
-Arguments LinearContinuous.phant_clone [d]%_fdisp_scope 
-  [K E] [d']%_fdisp_scope [F] [s f]%_function_scope 
-  [cT c] unif_arbitrary unif_arbitrary0
-LinearContinuous.phant_clone is transparent
+open_absconvex_opennbhsbasis is not universe polymorphic
+Arguments open_absconvex_opennbhsbasis {R} {d}%_fdisp_scope 
+  {E} [b]%_function_scope _
+open_absconvex_opennbhsbasis is transparent
 Expands to: Constant
-            mathcomp.analysis.normedtype_theory.tvs.LinearContinuous.phant_clone
+            mathcomp.analysis.normedtype_theory.tvs.open_absconvex_opennbhsbasis
 Declared in
-library mathcomp.analysis.normedtype_theory.tvs, line 1071, characters 0-203
-LinearContinuous.phant_clone :
-forall [d : filter_display] [K : numDomainType] [E : NbhsLmodule.type d K]
-  [d' : filter_display] [F : NbhsZmodule.type d'] 
-  [s : K -&gt; F -&gt; F] [f : E -&gt; F] [cT : {linear_continuous E -&gt; F | s}]
-  [c : LinearContinuous.axioms_ (E:=E) (F:=F) s f],
-structures.unify (E -&gt; F) (E -&gt; F) f cT nomsg -&gt;
-structures.unify {linear_continuous E -&gt; F | s}
-  {linear_continuous E -&gt; F | s} cT
-  {| LinearContinuous.sort := f; LinearContinuous.class := c |} nomsg -&gt;
-{linear_continuous E -&gt; F | s}
+library mathcomp.analysis.normedtype_theory.tvs, line 1287, characters 11-39
+basis_opennbhsbasis :
+forall {R : realFieldType} {d : filter_display} (E : convexTvsType d R),
+nbhs_basis 0%R open_nbhsbasis_convextvs
 
-LinearContinuous.phant_clone is not universe polymorphic
-Arguments LinearContinuous.phant_clone [d]%_fdisp_scope 
-  [K E] [d']%_fdisp_scope [F] [s f]%_function_scope 
-  [cT c] unif_arbitrary unif_arbitrary0
-LinearContinuous.phant_clone is transparent
+basis_opennbhsbasis is not universe polymorphic
+Arguments basis_opennbhsbasis {R} {d}%_fdisp_scope E
+basis_opennbhsbasis is transparent
 Expands to: Constant
-            mathcomp.analysis.normedtype_theory.tvs.LinearContinuous.phant_clone
+            mathcomp.analysis.normedtype_theory.tvs.basis_opennbhsbasis
 Declared in
-library mathcomp.analysis.normedtype_theory.tvs, line 1071, characters 0-203
-LinearContinuous.phant_clone :
-forall [d : filter_display] [K : numDomainType] [E : NbhsLmodule.type d K]
-  [d' : filter_display] [F : NbhsZmodule.type d'] 
-  [s : K -&gt; F -&gt; F] [f : E -&gt; F] [cT : {linear_continuous E -&gt; F | s}]
-  [c : LinearContinuous.axioms_ (E:=E) (F:=F) s f],
-structures.unify (E -&gt; F) (E -&gt; F) f cT nomsg -&gt;
-structures.unify {linear_continuous E -&gt; F | s}
-  {linear_continuous E -&gt; F | s} cT
-  {| LinearContinuous.sort := f; LinearContinuous.class := c |} nomsg -&gt;
-{linear_continuous E -&gt; F | s}
+library mathcomp.analysis.normedtype_theory.tvs, line 1289, characters 11-30
+closed_nbhsbasis_ctvs :
+forall {R : realFieldType} {d : filter_display} {E : convexTvsType d R},
+set (set E)
 
-LinearContinuous.phant_clone is not universe polymorphic
-Arguments LinearContinuous.phant_clone [d]%_fdisp_scope 
-  [K E] [d']%_fdisp_scope [F] [s f]%_function_scope 
-  [cT c] unif_arbitrary unif_arbitrary0
-LinearContinuous.phant_clone is transparent
+closed_nbhsbasis_ctvs is not universe polymorphic
+Arguments closed_nbhsbasis_ctvs {R} {d}%_fdisp_scope {E} _
+closed_nbhsbasis_ctvs is transparent
 Expands to: Constant
-            mathcomp.analysis.normedtype_theory.tvs.LinearContinuous.phant_clone
+            mathcomp.analysis.normedtype_theory.tvs.closed_nbhsbasis_ctvs
 Declared in
-library mathcomp.analysis.normedtype_theory.tvs, line 1071, characters 0-203
-LinearContinuous.phant_clone :
-forall [d : filter_display] [K : numDomainType] [E : NbhsLmodule.type d K]
-  [d' : filter_display] [F : NbhsZmodule.type d'] 
-  [s : K -&gt; F -&gt; F] [f : E -&gt; F] [cT : {linear_continuous E -&gt; F | s}]
-  [c : LinearContinuous.axioms_ (E:=E) (F:=F) s f],
-structures.unify (E -&gt; F) (E -&gt; F) f cT nomsg -&gt;
-structures.unify {linear_continuous E -&gt; F | s}
-  {linear_continuous E -&gt; F | s} cT
-  {| LinearContinuous.sort := f; LinearContinuous.class := c |} nomsg -&gt;
-{linear_continuous E -&gt; F | s}
+library mathcomp.analysis.normedtype_theory.tvs, line 1317, characters 11-32
+gauge_fun :
+forall [K : realType] [V : lmodType K] [A : set V],
+absolutely_convex_set A -&gt; absorbing_set A -&gt; V -&gt; K
 
-LinearContinuous.phant_clone is not universe polymorphic
-Arguments LinearContinuous.phant_clone [d]%_fdisp_scope 
-  [K E] [d']%_fdisp_scope [F] [s f]%_function_scope 
-  [cT c] unif_arbitrary unif_arbitrary0
-LinearContinuous.phant_clone is transparent
-Expands to: Constant
-            mathcomp.analysis.normedtype_theory.tvs.LinearContinuous.phant_clone
+gauge_fun is not universe polymorphic
+Arguments gauge_fun [K V] [A]%_classical_set_scope absA absorbA _%_ring_scope
+gauge_fun is transparent
+Expands to: Constant mathcomp.analysis.normedtype_theory.tvs.gauge_fun
 Declared in
-library mathcomp.analysis.normedtype_theory.tvs, line 1071, characters 0-203
-LinearContinuous.phant_clone :
-forall [d : filter_display] [K : numDomainType] [E : NbhsLmodule.type d K]
-  [d' : filter_display] [F : NbhsZmodule.type d'] 
-  [s : K -&gt; F -&gt; F] [f : E -&gt; F] [cT : {linear_continuous E -&gt; F | s}]
-  [c : LinearContinuous.axioms_ (E:=E) (F:=F) s f],
-structures.unify (E -&gt; F) (E -&gt; F) f cT nomsg -&gt;
-structures.unify {linear_continuous E -&gt; F | s}
-  {linear_continuous E -&gt; F | s} cT
-  {| LinearContinuous.sort := f; LinearContinuous.class := c |} nomsg -&gt;
-{linear_continuous E -&gt; F | s}
+library mathcomp.analysis.normedtype_theory.tvs, line 1365, characters 11-20
+seminorm_on :
+forall {R : realFieldType} {E : lmodType R}
+  [P : set (SemiNorm.type (K:=R) E)],
+(P !=set0)%classic -&gt; Type
 
-LinearContinuous.phant_clone is not universe polymorphic
-Arguments LinearContinuous.phant_clone [d]%_fdisp_scope 
-  [K E] [d']%_fdisp_scope [F] [s f]%_function_scope 
-  [cT c] unif_arbitrary unif_arbitrary0
-LinearContinuous.phant_clone is transparent
-Expands to: Constant
-            mathcomp.analysis.normedtype_theory.tvs.LinearContinuous.phant_clone
+seminorm_on is not universe polymorphic
+Arguments seminorm_on {R E} [P]%_classical_set_scope Hp
+seminorm_on is transparent
+Expands to: Constant mathcomp.analysis.normedtype_theory.tvs.seminorm_on
 Declared in
-library mathcomp.analysis.normedtype_theory.tvs, line 1071, characters 0-203
+library mathcomp.analysis.normedtype_theory.tvs, line 1478, characters 11-22
+seminorm_subbasis :
+forall {R : realFieldType} {E : lmodType R},
+set (SemiNorm.type (K:=R) E) -&gt; set_system E
+
+seminorm_subbasis is not universe polymorphic
+Arguments seminorm_subbasis {R E} P%_classical_set_scope _
+seminorm_subbasis is transparent
+Expands to: Constant
+            mathcomp.analysis.normedtype_theory.tvs.seminorm_subbasis
+Declared in
+library mathcomp.analysis.normedtype_theory.tvs, line 1491, characters 11-28
+gauge_fun_basis :
+forall {d : filter_display} {R : realType} {E : convexTvsType d R}
+  [b : set E],
+open_nbhsbasis_convextvs b -&gt;
+join_tvs_NbhsLmodule_between_filter_Filtered_and_GRing_Lmodule E -&gt; R
+
+gauge_fun_basis is not universe polymorphic
+Arguments gauge_fun_basis {d}%_fdisp_scope {R E} [b]%_classical_set_scope 
+  h _%_ring_scope
+gauge_fun_basis is transparent
+Expands to: Constant mathcomp.analysis.normedtype_theory.tvs.gauge_fun_basis
+Declared in
+library mathcomp.analysis.normedtype_theory.tvs, line 1682, characters 11-26
+seminorm_of :
+forall {d : filter_display} {R : realType} {E : convexTvsType d R},
+set (SemiNorm.type (K:=R) E)
+
+seminorm_of is not universe polymorphic
+Arguments seminorm_of {d}%_fdisp_scope {R E} _
+seminorm_of is transparent
+Expands to: Constant mathcomp.analysis.normedtype_theory.tvs.seminorm_of
+Declared in
+library mathcomp.analysis.normedtype_theory.tvs, line 1685, characters 11-22
+cst0 not a defined object.
 </p><hr>Used by
 <ul><li><details><summary>mathcomp.analysis.sequences</summary><ul><li><a href="mathcomp.analysis.sequences.html#ref:129366">contraction_cvg 129366</a></li></ul></details></li><li><details><summary>mathcomp.analysis.derive.differential</summary><ul><li><a href="mathcomp.analysis.derive.differential.html#ref:38413">dinv 38413</a></li></ul></details></li><li><details><summary>mathcomp.analysis.derive.derivative</summary><ul><li><a href="mathcomp.analysis.derive.derivative.html#ref:5384">derivable_nbhs 5384</a></li></ul></details></li></ul><hr><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/normedtype_theory/pseudometric_normed_Zmodule.v#L1507" target="_blank">Source code</a></span></span></span><span class="id"> :=</span>&nbsp;(<span id="ref:60264" class="id link"><a href="mathcomp.analysis.topology_theory.uniform_structure.html#NbhsEntourage.nbhs_simpl">nbhs_simpl</a></span><span id="ref:60274" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Datatypes.html#e6756e10c36f149b18b4a8741ed83079">,</a></span><span class="id">@</span><span id="ref:60276" class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#nbhs_nbhs_norm">nbhs_nbhs_norm</a></span><span id="ref:60290" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Datatypes.html#e6756e10c36f149b18b4a8741ed83079">,</a></span><span class="id">@</span><span id="ref:60292" class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#filter_from_norm_nbhs">filter_from_norm_nbhs</a></span>).<br>
 <span class="vernacular">End </span><span id="ref:60320" class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#NbhsNorm">NbhsNorm</a></span><span class="id">.</span></div><br>
 <div class="block module">
 <span class="vernacular">Module Export </span><span id="NearNorm" class="id"><span name="NearNorm" class="id anchor tooltip">NearNorm<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/normedtype_theory/pseudometric_normed_Zmodule.v#L1510" target="_blank">Source code</a></span></span></span><span class="id">.</span><br>
-<span class="vernacular">Definition</span><span class="id"> </span><span id="NearNorm.near_simpl" class="id"><span name="NearNorm.near_simpl" class="id anchor tooltip">near_simpl<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>LinearContinuous.phant_clone :
-forall [d : filter_display] [K : numDomainType] [E : NbhsLmodule.type d K]
-  [d' : filter_display] [F : NbhsZmodule.type d'] 
-  [s : K -&gt; F -&gt; F] [f : E -&gt; F] [cT : {linear_continuous E -&gt; F | s}]
-  [c : LinearContinuous.axioms_ (E:=E) (F:=F) s f],
-structures.unify (E -&gt; F) (E -&gt; F) f cT nomsg -&gt;
-structures.unify {linear_continuous E -&gt; F | s}
-  {linear_continuous E -&gt; F | s} cT
-  {| LinearContinuous.sort := f; LinearContinuous.class := c |} nomsg -&gt;
-{linear_continuous E -&gt; F | s}
-
-LinearContinuous.phant_clone is not universe polymorphic
-Arguments LinearContinuous.phant_clone [d]%_fdisp_scope 
-  [K E] [d']%_fdisp_scope [F] [s f]%_function_scope 
-  [cT c] unif_arbitrary unif_arbitrary0
-LinearContinuous.phant_clone is transparent
-Expands to: Constant
-            mathcomp.analysis.normedtype_theory.tvs.LinearContinuous.phant_clone
-Declared in
-library mathcomp.analysis.normedtype_theory.tvs, line 1071, characters 0-203
-</p><hr>Used by
+<span class="vernacular">Definition</span><span class="id"> </span><span id="NearNorm.near_simpl" class="id"><span name="NearNorm.near_simpl" class="id anchor tooltip">near_simpl<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><hr>Used by
 <ul><li><details><summary>mathcomp.analysis.sequences</summary><ul><li><a href="mathcomp.analysis.sequences.html#ref:43306">cauchy_seriesP 43306</a></li></ul></details></li><li><details><summary>mathcomp.analysis.derive.derivative</summary><ul><li><a href="mathcomp.analysis.derive.derivative.html#ref:6410">derivable_nbhsP 6410</a></li><li><a href="mathcomp.analysis.derive.derivative.html#ref:5672">derivable_nbhs 5672</a></li></ul></details></li><li><details><summary>mathcomp.analysis.realfun</summary><ul><li><a href="mathcomp.analysis.realfun.html#ref:84374">is_derive_inverse 84374</a></li><li><a href="mathcomp.analysis.realfun.html#ref:82537">is_derive1_caratheodory 82537</a></li><li><a href="mathcomp.analysis.realfun.html#ref:83002">is_derive1_caratheodory 83002</a></li><li><a href="mathcomp.analysis.realfun.html#ref:73147">segment_inc_surj_continuous 73147</a></li><li><a href="mathcomp.analysis.realfun.html#ref:17438">nondecreasing_at_left_is_cvgr 17438</a></li><li><a href="mathcomp.analysis.realfun.html#ref:17572">nondecreasing_at_left_is_cvgr 17572</a></li></ul></details></li><li><details><summary>mathcomp.analysis.ftc</summary><ul><li><a href="mathcomp.analysis.ftc.html#ref:80239">increasing_ge0_integration_by_substitutionNy 80239</a></li><li><a href="mathcomp.analysis.ftc.html#ref:75631">increasing_ge0_integration_by_substitutiony 75631</a></li><li><a href="mathcomp.analysis.ftc.html#ref:77417">increasing_ge0_integration_by_substitutiony 77417</a></li></ul></details></li><li><details><summary>mathcomp.analysis.normedtype_theory.normed_module</summary><ul><li><a href="mathcomp.analysis.normedtype_theory.normed_module.html#ref:40180">cvg_abse0P 40180</a></li><li><a href="mathcomp.analysis.normedtype_theory.normed_module.html#ref:40209">cvg_abse0P 40209</a></li></ul></details></li></ul><hr><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/normedtype_theory/pseudometric_normed_Zmodule.v#L1511" target="_blank">Source code</a></span></span></span><span class="id"> :=</span>&nbsp;(<span class="id">@</span><span id="ref:60382" class="id link"><a href="mathcomp.classical.filter.html#NearMap.near_simpl">near_simpl</a></span><span id="ref:60392" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Datatypes.html#e6756e10c36f149b18b4a8741ed83079">,</a></span><span id="ref:60393" class="id"> </span><span class="id">@</span><span id="ref:60395" class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#nbhs_normE">nbhs_normE</a></span><span id="ref:60405" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Datatypes.html#e6756e10c36f149b18b4a8741ed83079">,</a></span><span id="ref:60406" class="id"> </span><span class="id">@</span><span id="ref:60408" class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#filter_from_normE">filter_from_normE</a></span><span id="ref:60425" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Datatypes.html#e6756e10c36f149b18b4a8741ed83079">,</a></span><br>
 &nbsp;&nbsp;<span class="id">@</span><span id="ref:60430" class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#near_nbhs_norm">near_nbhs_norm</a></span>).<br>
 <span class="vernacular">Ltac</span><span class="id"> near_simpl</span><span class="id"> :=</span><span class="id"> rewrite</span><span class="id"> ?</span><span id="ref:60475" class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#NearNorm.near_simpl">near_simpl</a></span>.<br>
@@ -2302,43 +2265,11 @@ Qed.</div></details>
 &nbsp;&nbsp;<span class="id">{</span><span id="domination.V" class="id"><span name="domination.V" class="id anchor tooltip">V<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/normedtype_theory/pseudometric_normed_Zmodule.v#L1592" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:63382" class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#type">PseudoMetricNormedZmodule</a></span>.<span id="ref:63408" class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#type">type</a></span><span class="id"> </span><span id="ref:63413" class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#d:848">d</a></span><span class="id"> </span><span id="ref:63415" class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#K:849">K</a></span><span class="id">}</span><br>
 &nbsp;&nbsp;<span class="id">{</span><span id="domination.d'" class="id"><span name="domination.d'" class="id anchor tooltip">d'<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/normedtype_theory/pseudometric_normed_Zmodule.v#L1593" target="_blank">Source code</a></span></span></span><span class="id">}</span><span class="id"> {</span><span id="domination.W" class="id"><span name="domination.W" class="id anchor tooltip">W<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/normedtype_theory/pseudometric_normed_Zmodule.v#L1593" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:63430" class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#type">PseudoMetricNormedZmodule</a></span>.<span id="ref:63456" class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#type">type</a></span><span class="id"> </span><span id="ref:63461" class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#d':851">d'</a></span><span class="id"> </span><span id="ref:63464" class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#K:849">K</a></span><span class="id">}</span>.<br>
 <br>
-<span class="vernacular">Definition</span><span class="id"> </span><span id="dominated_by" class="id"><span name="dominated_by" class="id anchor tooltip">dominated_by<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>LinearContinuous.phant_clone :
-forall [d : filter_display] [K : numDomainType] [E : NbhsLmodule.type d K]
-  [d' : filter_display] [F : NbhsZmodule.type d'] 
-  [s : K -&gt; F -&gt; F] [f : E -&gt; F] [cT : {linear_continuous E -&gt; F | s}]
-  [c : LinearContinuous.axioms_ (E:=E) (F:=F) s f],
-structures.unify (E -&gt; F) (E -&gt; F) f cT nomsg -&gt;
-structures.unify {linear_continuous E -&gt; F | s}
-  {linear_continuous E -&gt; F | s} cT
-  {| LinearContinuous.sort := f; LinearContinuous.class := c |} nomsg -&gt;
-{linear_continuous E -&gt; F | s}
-
-LinearContinuous.phant_clone is not universe polymorphic
-Arguments LinearContinuous.phant_clone [d]%_fdisp_scope 
-  [K E] [d']%_fdisp_scope [F] [s f]%_function_scope 
-  [cT c] unif_arbitrary unif_arbitrary0
-LinearContinuous.phant_clone is transparent
-Expands to: Constant
-            mathcomp.analysis.normedtype_theory.tvs.LinearContinuous.phant_clone
-Declared in
-library mathcomp.analysis.normedtype_theory.tvs, line 1071, characters 0-203
-</p><hr>Used by
+<span class="vernacular">Definition</span><span class="id"> </span><span id="dominated_by" class="id"><span name="dominated_by" class="id anchor tooltip">dominated_by<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><hr>Used by
 <ul><li><details><summary>mathcomp.analysis.normedtype_theory.normed_module</summary><ul><li><a href="mathcomp.analysis.normedtype_theory.normed_module.html#ref:79597">::type_scope:x_'.-lipschitz_on'_x 79597</a></li></ul></details></li></ul><hr><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/normedtype_theory/pseudometric_normed_Zmodule.v#L1595" target="_blank">Source code</a></span></span></span>&nbsp;(<span id="h:853" class="id"><span name="h:853" class="id anchor tooltip">h<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/normedtype_theory/pseudometric_normed_Zmodule.v#L1595" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:63498" class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#domination.T">T</a></span><span id="ref:63499" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"> -&gt;</a></span><span id="ref:63502" class="id"> </span><span id="ref:63503" class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#domination.V">V</a></span>)&nbsp;(<span id="k:854" class="id"><span name="k:854" class="id anchor tooltip">k<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/normedtype_theory/pseudometric_normed_Zmodule.v#L1595" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:63511" class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#domination.K">K</a></span>)&nbsp;(<span id="f:855" class="id"><span name="f:855" class="id anchor tooltip">f<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/normedtype_theory/pseudometric_normed_Zmodule.v#L1595" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:63519" class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#domination.T">T</a></span><span id="ref:63520" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"> -&gt;</a></span><span id="ref:63523" class="id"> </span><span id="ref:63524" class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#domination.W">W</a></span>)&nbsp;(<span id="F:856" class="id"><span name="F:856" class="id anchor tooltip">F<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/normedtype_theory/pseudometric_normed_Zmodule.v#L1595" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:63532" class="id link"><a href="mathcomp.classical.classical_sets.html#set_system">set_system</a></span><span class="id"> </span><span id="ref:63543" class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#domination.T">T</a></span>)<span class="id"> :=</span><br>
 &nbsp;&nbsp;<span id="ref:63551" class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#F:856">F</a></span><span class="id"> </span><span id="ref:63553" class="id link"><a href="mathcomp.classical.classical_sets.html#075f2dd209aa707f1415a58a026b96d9">[set</a></span><span id="ref:63557" class="id"> </span><span id="x:857" class="id"><span name="x:857" class="id anchor tooltip">x<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/normedtype_theory/pseudometric_normed_Zmodule.v#L1596" target="_blank">Source code</a></span></span></span><span id="ref:63559" class="id link"><a href="mathcomp.classical.classical_sets.html#075f2dd209aa707f1415a58a026b96d9"> |</a></span><span id="ref:63561" class="id"> </span><span id="ref:63562" class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.algebra.numeric_hierarchy.numdomain.html#55297ec87c6b3f98c14c99daeafb55d3">`|</a></span><span id="ref:63564" class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#f:855">f</a></span><span class="id"> </span><span id="ref:63566" class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#x:857">x</a></span><span id="ref:63567" class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.algebra.numeric_hierarchy.numdomain.html#55297ec87c6b3f98c14c99daeafb55d3">|</a></span><span id="ref:63568" class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.order.orderedzmod.html#cb42ec59ad57b25928e1718b4e69e031"> &lt;=</a></span><span id="ref:63571" class="id"> </span><span id="ref:63572" class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#k:854">k</a></span><span id="ref:63573" class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.algebra.algebraic_hierarchy.rings_modules_and_algebras.html#2d0cfb150261028f4ebd2ba355623dcc"> *</a></span><span id="ref:63575" class="id"> </span><span id="ref:63576" class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.algebra.numeric_hierarchy.numdomain.html#55297ec87c6b3f98c14c99daeafb55d3">`|</a></span><span id="ref:63578" class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#h:853">h</a></span><span class="id"> </span><span id="ref:63580" class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#x:857">x</a></span><span id="ref:63581" class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.algebra.numeric_hierarchy.numdomain.html#55297ec87c6b3f98c14c99daeafb55d3">|</a></span><span id="ref:63582" class="id link"><a href="mathcomp.classical.classical_sets.html#075f2dd209aa707f1415a58a026b96d9">]</a></span>.<br>
 <br>
-<span class="vernacular">Definition</span><span class="id"> </span><span id="strictly_dominated_by" class="id"><span name="strictly_dominated_by" class="id anchor tooltip">strictly_dominated_by<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>lcfun :
-forall {d : filter_display} {K : numDomainType} {E : NbhsLmodule.type d K}
-  {d' : filter_display} {F : NbhsZmodule.type d'},
-(K -&gt; F -&gt; F) -&gt; {pred E -&gt; F}
-
-lcfun is not universe polymorphic
-Arguments lcfun {d}%_fdisp_scope {K E} {d'}%_fdisp_scope 
-  {F} {s}%_function_scope _
-lcfun is transparent
-Expands to: Constant mathcomp.analysis.normedtype_theory.tvs.lcfun
-Declared in
-library mathcomp.analysis.normedtype_theory.tvs, line 1095, characters 11-16
-</p><hr><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/normedtype_theory/pseudometric_normed_Zmodule.v#L1598" target="_blank">Source code</a></span></span></span>&nbsp;(<span id="h:858" class="id"><span name="h:858" class="id anchor tooltip">h<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/normedtype_theory/pseudometric_normed_Zmodule.v#L1598" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:63624" class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#domination.T">T</a></span><span id="ref:63625" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"> -&gt;</a></span><span id="ref:63628" class="id"> </span><span id="ref:63629" class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#domination.V">V</a></span>)&nbsp;(<span id="k:859" class="id"><span name="k:859" class="id anchor tooltip">k<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/normedtype_theory/pseudometric_normed_Zmodule.v#L1598" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:63637" class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#domination.K">K</a></span>)&nbsp;(<span id="f:860" class="id"><span name="f:860" class="id anchor tooltip">f<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/normedtype_theory/pseudometric_normed_Zmodule.v#L1598" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:63645" class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#domination.T">T</a></span><span id="ref:63646" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"> -&gt;</a></span><span id="ref:63649" class="id"> </span><span id="ref:63650" class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#domination.W">W</a></span>)<br>
+<span class="vernacular">Definition</span><span class="id"> </span><span id="strictly_dominated_by" class="id"><span name="strictly_dominated_by" class="id anchor tooltip">strictly_dominated_by<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><hr><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/normedtype_theory/pseudometric_normed_Zmodule.v#L1598" target="_blank">Source code</a></span></span></span>&nbsp;(<span id="h:858" class="id"><span name="h:858" class="id anchor tooltip">h<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/normedtype_theory/pseudometric_normed_Zmodule.v#L1598" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:63624" class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#domination.T">T</a></span><span id="ref:63625" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"> -&gt;</a></span><span id="ref:63628" class="id"> </span><span id="ref:63629" class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#domination.V">V</a></span>)&nbsp;(<span id="k:859" class="id"><span name="k:859" class="id anchor tooltip">k<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/normedtype_theory/pseudometric_normed_Zmodule.v#L1598" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:63637" class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#domination.K">K</a></span>)&nbsp;(<span id="f:860" class="id"><span name="f:860" class="id anchor tooltip">f<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/normedtype_theory/pseudometric_normed_Zmodule.v#L1598" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:63645" class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#domination.T">T</a></span><span id="ref:63646" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"> -&gt;</a></span><span id="ref:63649" class="id"> </span><span id="ref:63650" class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#domination.W">W</a></span>)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;(<span id="F:861" class="id"><span name="F:861" class="id anchor tooltip">F<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/normedtype_theory/pseudometric_normed_Zmodule.v#L1599" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:63662" class="id link"><a href="mathcomp.classical.classical_sets.html#set_system">set_system</a></span><span class="id"> </span><span id="ref:63673" class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#domination.T">T</a></span>)<span class="id"> :=</span><br>
 &nbsp;&nbsp;<span id="ref:63681" class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#F:861">F</a></span><span class="id"> </span><span id="ref:63683" class="id link"><a href="mathcomp.classical.classical_sets.html#075f2dd209aa707f1415a58a026b96d9">[set</a></span><span id="ref:63687" class="id"> </span><span id="x:862" class="id"><span name="x:862" class="id anchor tooltip">x<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/normedtype_theory/pseudometric_normed_Zmodule.v#L1600" target="_blank">Source code</a></span></span></span><span id="ref:63689" class="id link"><a href="mathcomp.classical.classical_sets.html#075f2dd209aa707f1415a58a026b96d9"> |</a></span><span id="ref:63691" class="id"> </span><span id="ref:63692" class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.algebra.numeric_hierarchy.numdomain.html#55297ec87c6b3f98c14c99daeafb55d3">`|</a></span><span id="ref:63694" class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#f:860">f</a></span><span class="id"> </span><span id="ref:63696" class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#x:862">x</a></span><span id="ref:63697" class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.algebra.numeric_hierarchy.numdomain.html#55297ec87c6b3f98c14c99daeafb55d3">|</a></span><span id="ref:63698" class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.order.orderedzmod.html#Num.Syntax.::ring_scope:x_'&lt;'_x"> &lt;</a></span><span id="ref:63700" class="id"> </span><span id="ref:63701" class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#k:859">k</a></span><span id="ref:63702" class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.algebra.algebraic_hierarchy.rings_modules_and_algebras.html#2d0cfb150261028f4ebd2ba355623dcc"> *</a></span><span id="ref:63704" class="id"> </span><span id="ref:63705" class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.algebra.numeric_hierarchy.numdomain.html#55297ec87c6b3f98c14c99daeafb55d3">`|</a></span><span id="ref:63707" class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#h:858">h</a></span><span class="id"> </span><span id="ref:63709" class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#x:862">x</a></span><span id="ref:63710" class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.algebra.numeric_hierarchy.numdomain.html#55297ec87c6b3f98c14c99daeafb55d3">|</a></span><span id="ref:63711" class="id link"><a href="mathcomp.classical.classical_sets.html#075f2dd209aa707f1415a58a026b96d9">]</a></span>.<br>
 <br>
@@ -2402,20 +2333,7 @@ Qed.</div></details>
 Qed.</div></details>
 <br>
 <span class="vernacular">End ex_dom_bound.</span></div><br>
-<span class="vernacular">Definition</span><span class="id"> </span><span id="bounded_near" class="id"><span name="bounded_near" class="id anchor tooltip">bounded_near<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>lcfun_key :
-forall {d : filter_display} {K : numDomainType} {E : NbhsLmodule.type d K}
-  {d' : filter_display} {F : NbhsZmodule.type d'} 
-  {s : K -&gt; F -&gt; F},
-pred_key (T:=E -&gt; F) lcfun
-
-lcfun_key is not universe polymorphic
-Arguments lcfun_key {d}%_fdisp_scope {K E} {d'}%_fdisp_scope 
-  {F} {s}%_function_scope
-lcfun_key is opaque
-Expands to: Constant mathcomp.analysis.normedtype_theory.tvs.lcfun_key
-Declared in
-library mathcomp.analysis.normedtype_theory.tvs, line 1098, characters 11-20
-</p><hr>Used by
+<span class="vernacular">Definition</span><span class="id"> </span><span id="bounded_near" class="id"><span name="bounded_near" class="id anchor tooltip">bounded_near<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><hr>Used by
 <ul><li><details><summary>mathcomp.analysis.sequences</summary><ul><li><a href="mathcomp.analysis.sequences.html#ref:136168">bounded_landau 136168</a></li></ul></details></li><li><details><summary>mathcomp.analysis.normedtype_theory.normed_module</summary><ul><li><a href="mathcomp.analysis.normedtype_theory.normed_module.html#ref:85822">cvg_seq_bounded 85822</a></li><li><a href="mathcomp.analysis.normedtype_theory.normed_module.html#ref:84232">bounded_funP 84232</a></li><li><a href="mathcomp.analysis.normedtype_theory.normed_module.html#ref:83970">linear_bounded_continuous 83970</a></li><li><a href="mathcomp.analysis.normedtype_theory.normed_module.html#ref:83571">bounded_linear_continuous 83571</a></li><li><a href="mathcomp.analysis.normedtype_theory.normed_module.html#ref:83250">continuous_linear_bounded 83250</a></li><li><a href="mathcomp.analysis.normedtype_theory.normed_module.html#ref:83323">continuous_linear_bounded 83323</a></li><li><a href="mathcomp.analysis.normedtype_theory.normed_module.html#ref:82330">linear_boundedP 82330</a></li><li><a href="mathcomp.analysis.normedtype_theory.normed_module.html#ref:82602">linear_boundedP 82602</a></li></ul></details></li></ul><hr><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/normedtype_theory/pseudometric_normed_Zmodule.v#L1652" target="_blank">Source code</a></span></span></span><span class="id"> {</span><span id="T:898" class="id"><span name="T:898" class="id anchor tooltip">T<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/normedtype_theory/pseudometric_normed_Zmodule.v#L1652" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="d:899" class="id"><span name="d:899" class="id anchor tooltip">d<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/normedtype_theory/pseudometric_normed_Zmodule.v#L1652" target="_blank">Source code</a></span></span></span><span class="id">}</span><span class="id"> {</span><span id="K:900" class="id"><span name="K:900" class="id anchor tooltip">K<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/normedtype_theory/pseudometric_normed_Zmodule.v#L1652" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:65712" class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.algebra.numeric_hierarchy.numfield.html#Num.NumField.Exports.numFieldType">numFieldType</a></span><span class="id">}</span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;<span class="id">{</span><span id="V:901" class="id"><span name="V:901" class="id anchor tooltip">V<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/normedtype_theory/pseudometric_normed_Zmodule.v#L1653" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:65735" class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#type">PseudoMetricNormedZmodule</a></span>.<span id="ref:65761" class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#type">type</a></span><span class="id"> </span><span id="ref:65766" class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#d:899">d</a></span><span class="id"> </span><span id="ref:65768" class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#K:900">K</a></span><span class="id">}</span><br>
 &nbsp;&nbsp;(<span id="f:902" class="id"><span name="f:902" class="id anchor tooltip">f<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/normedtype_theory/pseudometric_normed_Zmodule.v#L1654" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:65778" class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#T:898">T</a></span><span id="ref:65779" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"> -&gt;</a></span><span id="ref:65782" class="id"> </span><span id="ref:65783" class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#V:901">V</a></span>)&nbsp;(<span id="F:903" class="id"><span name="F:903" class="id anchor tooltip">F<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/normedtype_theory/pseudometric_normed_Zmodule.v#L1654" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:65791" class="id link"><a href="mathcomp.classical.classical_sets.html#set_system">set_system</a></span><span class="id"> </span><span id="ref:65802" class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#T:898">T</a></span>)<span class="id"> :=</span><br>
@@ -2428,20 +2346,7 @@ library mathcomp.analysis.normedtype_theory.tvs, line 1098, characters 11-20
 <span class="vernacular">Notation</span><span class="id"> </span><span id="bounded_fun" class="id"><span name="bounded_fun" class="id anchor tooltip">bounded_fun<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content -->Used by
 <ul><li><details><summary>mathcomp.analysis.lebesgue_integral_theory.simple_functions</summary><ul><li><a href="mathcomp.analysis.lebesgue_integral_theory.simple_functions.html#ref:10342">simple_bounded 10342</a></li></ul></details></li><li><details><summary>mathcomp.analysis.sequences</summary><ul><li><a href="mathcomp.analysis.sequences.html#ref:126540">bolzano_weierstrass 126540</a></li><li><a href="mathcomp.analysis.sequences.html#ref:100242">le_limn_infD 100242</a></li><li><a href="mathcomp.analysis.sequences.html#ref:100259">le_limn_infD 100259</a></li><li><a href="mathcomp.analysis.sequences.html#ref:99254">le_limn_supD 99254</a></li><li><a href="mathcomp.analysis.sequences.html#ref:99271">le_limn_supD 99271</a></li><li><a href="mathcomp.analysis.sequences.html#ref:96811">limn_infE 96811</a></li><li><a href="mathcomp.analysis.sequences.html#ref:96585">limn_supE 96585</a></li><li><a href="mathcomp.analysis.sequences.html#ref:95900">bounded_fun_has_ubound_infs 95900</a></li><li><a href="mathcomp.analysis.sequences.html#ref:95526">bounded_fun_has_lbound_sups 95526</a></li><li><a href="mathcomp.analysis.sequences.html#ref:45790">cvg_series_bounded 45790</a></li></ul></details></li><li><details><summary>mathcomp.analysis.normedtype_theory.normed_module</summary><ul><li><a href="mathcomp.analysis.normedtype_theory.normed_module.html#ref:85648">cvg_seq_bounded 85648</a></li></ul></details></li></ul><hr><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/normedtype_theory/pseudometric_normed_Zmodule.v#L1660" target="_blank">Source code</a></span></span></span><span class="id"> :=</span><span class="id"> </span><span id="ref:66022" class="id link"><a href="mathcomp.classical.classical_sets.html#075f2dd209aa707f1415a58a026b96d9">[set</a></span><span id="ref:66026" class="id"> </span><span id="f:909" class="id"><span name="f:909" class="id anchor tooltip">f<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/normedtype_theory/pseudometric_normed_Zmodule.v#L1660" target="_blank">Source code</a></span></span></span><span id="ref:66028" class="id link"><a href="mathcomp.classical.classical_sets.html#075f2dd209aa707f1415a58a026b96d9"> |</a></span><span id="ref:66030" class="id"> </span><span id="ref:66031" class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#3b53ecfe5d6484e989351fa3676e962b">[bounded</a></span><span id="ref:66039" class="id"> </span><span id="ref:66040" class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#f:909">f</a></span><span class="id"> </span><span id="ref:66042" class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#x:910">x</a></span><span id="ref:66043" class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#3b53ecfe5d6484e989351fa3676e962b"> |</a></span><span id="ref:66045" class="id"> </span><span id="x:910" class="id"><span name="x:910" class="id anchor tooltip">x<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/normedtype_theory/pseudometric_normed_Zmodule.v#L1660" target="_blank">Source code</a></span></span></span><span id="ref:66047" class="gallina-kwd link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#3b53ecfe5d6484e989351fa3676e962b"> in</a></span><span id="ref:66050" class="id"> </span><span id="ref:66051" class="id link"><a href="mathcomp.classical.classical_sets.html#setT">setT</a></span><span id="ref:66055" class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#3b53ecfe5d6484e989351fa3676e962b">]</a></span><span id="ref:66056" class="id link"><a href="mathcomp.classical.classical_sets.html#075f2dd209aa707f1415a58a026b96d9">]</a></span>.<br>
 <br>
-<span class="vernacular">Definition</span><span class="id"> </span><span id="fun1" class="id"><span name="fun1" class="id anchor tooltip">fun1<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>lcfun_keyed :
-forall {d : filter_display} {K : numDomainType} {E : NbhsLmodule.type d K}
-  {d' : filter_display} {F : NbhsZmodule.type d'} 
-  {s : K -&gt; F -&gt; F},
-keyed_pred lcfun_key
-
-lcfun_keyed is not universe polymorphic
-Arguments lcfun_keyed {d}%_fdisp_scope {K E} {d'}%_fdisp_scope 
-  {F} {s}%_function_scope
-lcfun_keyed is transparent
-Expands to: Constant mathcomp.analysis.normedtype_theory.tvs.lcfun_keyed
-Declared in
-library mathcomp.analysis.normedtype_theory.tvs, line 1100, characters 10-21
-</p><hr><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/normedtype_theory/pseudometric_normed_Zmodule.v#L1662" target="_blank">Source code</a></span></span></span><span class="id"> {</span><span id="T:911" class="id"><span name="T:911" class="id anchor tooltip">T<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/normedtype_theory/pseudometric_normed_Zmodule.v#L1662" target="_blank">Source code</a></span></span></span><span class="id">}</span><span class="id"> {</span><span id="K:912" class="id"><span name="K:912" class="id anchor tooltip">K<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/normedtype_theory/pseudometric_normed_Zmodule.v#L1662" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:66085" class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.algebra.numeric_hierarchy.numfield.html#Num.NumField.Exports.numFieldType">numFieldType</a></span><span class="id">}</span><span class="id"> :</span><span class="id"> </span><span id="ref:66101" class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#T:911">T</a></span><span id="ref:66102" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"> -&gt;</a></span><span id="ref:66105" class="id"> </span><span id="ref:66106" class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#K:912">K</a></span><span id="ref:66107" class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.algebra.algebraic_hierarchy.rings_modules_and_algebras.html#32d8c90f413029fb5c0e82f0559cd7ef">^o</a></span><span class="id"> :=</span><span class="id"> </span><span id="ref:66113" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.ssr.ssrfun.html#36dd16448713ee91dfa0961a8ba48e73">fun=&gt;</a></span><span id="ref:66118" class="id"> </span><span class="id">1</span>.<br>
+<span class="vernacular">Definition</span><span class="id"> </span><span id="fun1" class="id"><span name="fun1" class="id anchor tooltip">fun1<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><hr><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/normedtype_theory/pseudometric_normed_Zmodule.v#L1662" target="_blank">Source code</a></span></span></span><span class="id"> {</span><span id="T:911" class="id"><span name="T:911" class="id anchor tooltip">T<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/normedtype_theory/pseudometric_normed_Zmodule.v#L1662" target="_blank">Source code</a></span></span></span><span class="id">}</span><span class="id"> {</span><span id="K:912" class="id"><span name="K:912" class="id anchor tooltip">K<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/normedtype_theory/pseudometric_normed_Zmodule.v#L1662" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:66085" class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.algebra.numeric_hierarchy.numfield.html#Num.NumField.Exports.numFieldType">numFieldType</a></span><span class="id">}</span><span class="id"> :</span><span class="id"> </span><span id="ref:66101" class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#T:911">T</a></span><span id="ref:66102" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"> -&gt;</a></span><span id="ref:66105" class="id"> </span><span id="ref:66106" class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#K:912">K</a></span><span id="ref:66107" class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.algebra.algebraic_hierarchy.rings_modules_and_algebras.html#32d8c90f413029fb5c0e82f0559cd7ef">^o</a></span><span class="id"> :=</span><span class="id"> </span><span id="ref:66113" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.ssr.ssrfun.html#36dd16448713ee91dfa0961a8ba48e73">fun=&gt;</a></span><span id="ref:66118" class="id"> </span><span class="id">1</span>.<br>
 <span class="vernacular">Arguments</span><span class="id"> </span><span id="ref:66132" class="id link"><a href="mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.html#fun1">fun1</a></span><span class="id"> {T</span><span class="id"> K}</span><span class="id"> x</span><span class="id"> /</span>.<br>
 <br>
 <div class="block section">

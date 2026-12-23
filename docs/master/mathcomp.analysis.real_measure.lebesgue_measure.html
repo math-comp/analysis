@@ -5,7 +5,7 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <title>Module mathcomp.analysis.real_measure.lebesgue_measure</title>
-<meta name="description" content="Documentation of Coq module Mathcomp Analysis ad5cd75 2026.12.22-23:22">
+<meta name="description" content="Documentation of Coq module Mathcomp Analysis ad5cd75 2026.12.23-22:58">
 <link  rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css">
 <script src="https://cdn.jsdelivr.net/npm/markdown-it/dist/markdown-it.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/markdown-it-deflist/dist/markdown-it-deflist.min.js"></script>
@@ -94,22 +94,43 @@ completed_lebesgue_measure == the completed Lebesgue measure
 <span class="vernacular">Local</span><span class="vernacular"> Open</span><span class="vernacular"> Scope</span><span class="id"> ereal_scope</span>.<br>
 <span class="vernacular">Implicit</span><span class="id"> Types</span><span class="id"> i</span><span class="id"> j</span><span class="id"> :</span><span class="id"> </span><span id="ref:3357" class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.order.interval.html#interval">interval</a></span><span class="id"> </span><span id="ref:3366" class="id link"><a href="mathcomp.analysis.real_measure.lebesgue_measure.html#LebesgueMeasure.hlength.R">R</a></span>.<br>
 <br>
-<span class="vernacular">Definition</span><span class="id"> </span><span id="LebesgueMeasure.hlength" class="id"><span name="LebesgueMeasure.hlength" class="id anchor tooltip">hlength<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>RingOfSets_isAlgebraOfSets.identity_builder :
+<span class="vernacular">Definition</span><span class="id"> </span><span id="LebesgueMeasure.hlength" class="id"><span name="LebesgueMeasure.hlength" class="id anchor tooltip">hlength<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>hasMeasurableCountableUnion.phant_axioms :
 forall [d : measure_display] [T : Type] [m : hasChoice.axioms_ T]
   [m0 : Equality.mixin_of T] [m1 : isSemiRingOfSets.axioms_ d T]
-  [m2 : SemiRingOfSets_isRingOfSets.axioms_ d T m m0 m1],
-RingOfSets_isAlgebraOfSets.axioms_ d T m m0 m1 m2 -&gt;
-RingOfSets_isAlgebraOfSets.axioms_ d T m m0 m1 m2
+  [d0 : measure_display] [Tlocal : Type],
+unify Type Type Tlocal T nomsg -&gt;
+forall [s : semiRingOfSetsType d0],
+unify Type Type Tlocal s (is_not_canonically_a (semiRingOfSetsType d0)) -&gt;
+forall [c : SemiRingOfSets.axioms_ d0 Tlocal],
+unify (semiRingOfSetsType d0) (semiRingOfSetsType d0) s
+  {| SemiRingOfSets.sort := Tlocal; SemiRingOfSets.class := c |} nomsg -&gt;
+forall [m2 : hasChoice.axioms_ Tlocal],
+unify (hasChoice.axioms_ Tlocal) (hasChoice.axioms_ T) m2 m nomsg -&gt;
+forall [m3 : Equality.mixin_of Tlocal],
+unify (Equality.mixin_of Tlocal) (Equality.mixin_of T) m3 m0 nomsg -&gt;
+forall [m4 : isSemiRingOfSets.axioms_ d0 Tlocal],
+unify (isSemiRingOfSets.axioms_ d0 Tlocal) (isSemiRingOfSets.axioms_ d T) m4
+  m1 nomsg -&gt;
+unify (SemiRingOfSets.axioms_ d0 Tlocal) (SemiRingOfSets.axioms_ d0 Tlocal)
+  {|
+    SemiRingOfSets.choice_hasChoice_mixin := m2;
+    SemiRingOfSets.eqtype_hasDecEq_mixin := m3;
+    SemiRingOfSets.measurable_structure_isSemiRingOfSets_mixin := m4
+  |} c nomsg -&gt;
+Type
 
-RingOfSets_isAlgebraOfSets.identity_builder is not universe polymorphic
-Arguments RingOfSets_isAlgebraOfSets.identity_builder
-  [d]%_measure_display_scope [T]%_type_scope [m m0 m1 m2] 
-  x
-RingOfSets_isAlgebraOfSets.identity_builder is transparent
+hasMeasurableCountableUnion.phant_axioms is not universe polymorphic
+Arguments hasMeasurableCountableUnion.phant_axioms 
+  [d]%_measure_display_scope [T]%_type_scope [m m0 m1]
+  [d0]%_measure_display_scope [Tlocal]%_type_scope 
+  unif_arbitrary [s] unif_arbitrary0 [c] unif_arbitrary1 
+  [m2] unif_arbitrary2 [m3] unif_arbitrary3 [m4] unif_arbitrary4
+  unif_arbitrary5
+hasMeasurableCountableUnion.phant_axioms is transparent
 Expands to: Constant
-            mathcomp.analysis.measure_theory.measurable_structure.RingOfSets_isAlgebraOfSets.identity_builder
+            mathcomp.analysis.measure_theory.measurable_structure.hasMeasurableCountableUnion.phant_axioms
 Declared in
-library mathcomp.analysis.measure_theory.measurable_structure, line 875, characters 0-107
+library mathcomp.analysis.measure_theory.measurable_structure, line 883, characters 0-188
 </p><hr><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/real_measure/lebesgue_measure.v#L59" target="_blank">Source code</a></span></span></span>&nbsp;(<span id="A:2" class="id"><span name="A:2" class="id anchor tooltip">A<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/real_measure/lebesgue_measure.v#L59" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:3394" class="id link"><a href="mathcomp.classical.classical_sets.html#set">set</a></span>&nbsp;(<span id="ref:3399" class="id link"><a href="mathcomp.analysis.real_measure.lebesgue_stieltjes_measure.html#ocitv_type">ocitv_type</a></span><span class="id"> </span><span id="ref:3410" class="id link"><a href="mathcomp.analysis.real_measure.lebesgue_measure.html#LebesgueMeasure.hlength.R">R</a></span>))<span class="id"> :</span><span class="id"> </span><span id="ref:3416" class="id link"><a href="mathcomp.reals.constructive_ereal.html#4c9ddfb63ff52527d9adecfde4a667c3">\bar</a></span><span id="ref:3420" class="id"> </span><span id="ref:3421" class="id link"><a href="mathcomp.analysis.real_measure.lebesgue_measure.html#LebesgueMeasure.hlength.R">R</a></span><span class="id"> :=</span><br>
 &nbsp;&nbsp;<span class="gallina-kwd">let</span><span class="id"> </span><span id="i:3" class="id"><span name="i:3" class="id anchor tooltip">i<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/real_measure/lebesgue_measure.v#L60" target="_blank">Source code</a></span></span></span><span class="id"> :=</span><span class="id"> </span><span id="ref:3437" class="id link"><a href="mathcomp.analysis.normedtype_theory.normed_module.html#Rhull">Rhull</a></span><span class="id"> </span><span id="ref:3443" class="id link"><a href="mathcomp.analysis.real_measure.lebesgue_measure.html#A:2">A</a></span><span class="gallina-kwd"> in</span>&nbsp;(<span id="ref:3449" class="id link"><a href="mathcomp.analysis.real_measure.lebesgue_measure.html#i:3">i</a></span>.<span id="ref:3451" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.ssr.ssrfun.html#::pair_scope:x_'.2'">2</a></span><span class="id"> :</span><span class="id"> </span><span id="ref:3455" class="id link"><a href="mathcomp.reals.constructive_ereal.html#4c9ddfb63ff52527d9adecfde4a667c3">\bar</a></span><span id="ref:3459" class="id"> </span><span id="ref:3460" class="id link"><a href="mathcomp.analysis.real_measure.lebesgue_measure.html#LebesgueMeasure.hlength.R">R</a></span>)<span id="ref:3462" class="id link"><a href="mathcomp.reals.constructive_ereal.html#::ereal_scope:x_'-'_x"> -</a></span><span id="ref:3464" class="id"> </span><span id="ref:3465" class="id link"><a href="mathcomp.analysis.real_measure.lebesgue_measure.html#i:3">i</a></span>.<span id="ref:3467" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.ssr.ssrfun.html#::pair_scope:x_'.1'">1</a></span>.<br>
 <br>
@@ -386,22 +407,43 @@ Qed.</div></details>
 <span class="id">by</span><span class="id"> move=&gt;</span><span class="id"> k;</span><span class="id"> split</span><span class="id"> =&gt;</span><span class="id"> //;</span><span class="id"> rewrite</span><span class="id"> </span><span id="ref:14876" class="id link"><a href="mathcomp.analysis.real_measure.lebesgue_measure.html#LebesgueMeasure.hlength_itv">hlength_itv</a></span><span class="id">/=</span><span class="id"> -</span><span id="ref:14891" class="id link"><a href="mathcomp.reals.constructive_ereal.html#EFinB">EFinB</a></span><span class="id">;</span><span class="id"> case:</span><span class="id"> </span><span id="ref:14904" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.ssr.ssrbool.html#ifP">ifP</a></span><span class="id">;</span><span class="id"> rewrite</span><span class="id"> </span><span id="ref:14917" class="id link"><a href="mathcomp.reals.constructive_ereal.html#ltry">ltry</a></span>.<br>
 Qed.</div></details>
 <br>
-<span class="vernacular">Definition</span><span class="id"> </span><span id="LebesgueMeasure.lebesgue_measure" class="id"><span name="LebesgueMeasure.lebesgue_measure" class="id anchor tooltip">lebesgue_measure<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>RingOfSets_isAlgebraOfSets.identity_builder :
+<span class="vernacular">Definition</span><span class="id"> </span><span id="LebesgueMeasure.lebesgue_measure" class="id"><span name="LebesgueMeasure.lebesgue_measure" class="id anchor tooltip">lebesgue_measure<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>hasMeasurableCountableUnion.phant_axioms :
 forall [d : measure_display] [T : Type] [m : hasChoice.axioms_ T]
   [m0 : Equality.mixin_of T] [m1 : isSemiRingOfSets.axioms_ d T]
-  [m2 : SemiRingOfSets_isRingOfSets.axioms_ d T m m0 m1],
-RingOfSets_isAlgebraOfSets.axioms_ d T m m0 m1 m2 -&gt;
-RingOfSets_isAlgebraOfSets.axioms_ d T m m0 m1 m2
+  [d0 : measure_display] [Tlocal : Type],
+unify Type Type Tlocal T nomsg -&gt;
+forall [s : semiRingOfSetsType d0],
+unify Type Type Tlocal s (is_not_canonically_a (semiRingOfSetsType d0)) -&gt;
+forall [c : SemiRingOfSets.axioms_ d0 Tlocal],
+unify (semiRingOfSetsType d0) (semiRingOfSetsType d0) s
+  {| SemiRingOfSets.sort := Tlocal; SemiRingOfSets.class := c |} nomsg -&gt;
+forall [m2 : hasChoice.axioms_ Tlocal],
+unify (hasChoice.axioms_ Tlocal) (hasChoice.axioms_ T) m2 m nomsg -&gt;
+forall [m3 : Equality.mixin_of Tlocal],
+unify (Equality.mixin_of Tlocal) (Equality.mixin_of T) m3 m0 nomsg -&gt;
+forall [m4 : isSemiRingOfSets.axioms_ d0 Tlocal],
+unify (isSemiRingOfSets.axioms_ d0 Tlocal) (isSemiRingOfSets.axioms_ d T) m4
+  m1 nomsg -&gt;
+unify (SemiRingOfSets.axioms_ d0 Tlocal) (SemiRingOfSets.axioms_ d0 Tlocal)
+  {|
+    SemiRingOfSets.choice_hasChoice_mixin := m2;
+    SemiRingOfSets.eqtype_hasDecEq_mixin := m3;
+    SemiRingOfSets.measurable_structure_isSemiRingOfSets_mixin := m4
+  |} c nomsg -&gt;
+Type
 
-RingOfSets_isAlgebraOfSets.identity_builder is not universe polymorphic
-Arguments RingOfSets_isAlgebraOfSets.identity_builder
-  [d]%_measure_display_scope [T]%_type_scope [m m0 m1 m2] 
-  x
-RingOfSets_isAlgebraOfSets.identity_builder is transparent
+hasMeasurableCountableUnion.phant_axioms is not universe polymorphic
+Arguments hasMeasurableCountableUnion.phant_axioms 
+  [d]%_measure_display_scope [T]%_type_scope [m m0 m1]
+  [d0]%_measure_display_scope [Tlocal]%_type_scope 
+  unif_arbitrary [s] unif_arbitrary0 [c] unif_arbitrary1 
+  [m2] unif_arbitrary2 [m3] unif_arbitrary3 [m4] unif_arbitrary4
+  unif_arbitrary5
+hasMeasurableCountableUnion.phant_axioms is transparent
 Expands to: Constant
-            mathcomp.analysis.measure_theory.measurable_structure.RingOfSets_isAlgebraOfSets.identity_builder
+            mathcomp.analysis.measure_theory.measurable_structure.hasMeasurableCountableUnion.phant_axioms
 Declared in
-library mathcomp.analysis.measure_theory.measurable_structure, line 875, characters 0-107
+library mathcomp.analysis.measure_theory.measurable_structure, line 883, characters 0-188
 </p><hr><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/real_measure/lebesgue_measure.v#L325" target="_blank">Source code</a></span></span></span><span class="id"> :=</span><span class="id"> </span><span id="ref:14960" class="id link"><a href="mathcomp.analysis.measure_theory.measure_extension.html#measure_extension">measure_extension</a></span><span class="id"> </span><span id="ref:14978" class="id link"><a href="mathcomp.analysis.real_measure.lebesgue_measure.html#LebesgueMeasure.hlength">hlength</a></span>.<br>
 <span id="LebesgueMeasure.HB_unnamed_mixin_10" class="id"><span id="LebesgueMeasure.LebesgueMeasure_lebesgue_measure__canonical__measure_function_Content" class="id"><span id="LebesgueMeasure.HB_unnamed_factory_6" class="id"><span id="LebesgueMeasure.LebesgueMeasure_lebesgue_measure__canonical__measure_function_Measure" class="id"><span id="LebesgueMeasure.measure_function_Measure__to__measure_function_isContent" class="id"><span id="LebesgueMeasure.measure_function_Measure__to__measure_function_Content_isMeasure" class="id"><span id="LebesgueMeasure.HB_unnamed_mixin_9" class="id"><span name="LebesgueMeasure.HB_unnamed_mixin_10" class="hierarchy-builder anchor tooltip">HB<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/real_measure/lebesgue_measure.v#L326" target="_blank">Source code</a></span></span></span></span></span></span></span></span></span>.<span id="LebesgueMeasure.HB_unnamed_mixin_10" class="id"><span id="LebesgueMeasure.LebesgueMeasure_lebesgue_measure__canonical__measure_function_Content" class="id"><span id="LebesgueMeasure.HB_unnamed_factory_6" class="id"><span id="LebesgueMeasure.LebesgueMeasure_lebesgue_measure__canonical__measure_function_Measure" class="id"><span id="LebesgueMeasure.measure_function_Measure__to__measure_function_isContent" class="id"><span id="LebesgueMeasure.measure_function_Measure__to__measure_function_Content_isMeasure" class="id"><span id="LebesgueMeasure.HB_unnamed_mixin_9" class="id"><span name="LebesgueMeasure.HB_unnamed_mixin_10" class="id anchor tooltip">instance<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/real_measure/lebesgue_measure.v#L326" target="_blank">Source code</a></span></span></span></span></span></span></span></span></span><span id="LebesgueMeasure.HB_unnamed_mixin_10" class="id"><span id="LebesgueMeasure.LebesgueMeasure_lebesgue_measure__canonical__measure_function_Content" class="id"><span id="LebesgueMeasure.HB_unnamed_factory_6" class="id"><span id="LebesgueMeasure.LebesgueMeasure_lebesgue_measure__canonical__measure_function_Measure" class="id"><span id="LebesgueMeasure.measure_function_Measure__to__measure_function_isContent" class="id"><span id="LebesgueMeasure.measure_function_Measure__to__measure_function_Content_isMeasure" class="id"><span id="LebesgueMeasure.HB_unnamed_mixin_9" class="id"><span name="LebesgueMeasure.HB_unnamed_mixin_10" class="vernacular anchor tooltip"> Definition<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/real_measure/lebesgue_measure.v#L326" target="_blank">Source code</a></span></span></span></span></span></span></span></span></span><span id="LebesgueMeasure.HB_unnamed_mixin_10" class="id"><span id="LebesgueMeasure.LebesgueMeasure_lebesgue_measure__canonical__measure_function_Content" class="id"><span id="LebesgueMeasure.HB_unnamed_factory_6" class="id"><span id="LebesgueMeasure.LebesgueMeasure_lebesgue_measure__canonical__measure_function_Measure" class="id"><span id="LebesgueMeasure.measure_function_Measure__to__measure_function_isContent" class="id"><span id="LebesgueMeasure.measure_function_Measure__to__measure_function_Content_isMeasure" class="id"><span id="LebesgueMeasure.HB_unnamed_mixin_9" class="id"><span name="LebesgueMeasure.HB_unnamed_mixin_10" class="id anchor tooltip"> _<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/real_measure/lebesgue_measure.v#L326" target="_blank">Source code</a></span></span></span></span></span></span></span></span></span><span id="LebesgueMeasure.HB_unnamed_mixin_10" class="id"><span id="LebesgueMeasure.LebesgueMeasure_lebesgue_measure__canonical__measure_function_Content" class="id"><span id="LebesgueMeasure.HB_unnamed_factory_6" class="id"><span id="LebesgueMeasure.LebesgueMeasure_lebesgue_measure__canonical__measure_function_Measure" class="id"><span id="LebesgueMeasure.measure_function_Measure__to__measure_function_isContent" class="id"><span id="LebesgueMeasure.measure_function_Measure__to__measure_function_Content_isMeasure" class="id"><span id="LebesgueMeasure.HB_unnamed_mixin_9" class="id"><span name="LebesgueMeasure.HB_unnamed_mixin_10" class="id anchor tooltip"> :=<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/real_measure/lebesgue_measure.v#L326" target="_blank">Source code</a></span></span></span></span></span></span></span></span></span><span id="LebesgueMeasure.HB_unnamed_mixin_10" class="id"><span id="LebesgueMeasure.LebesgueMeasure_lebesgue_measure__canonical__measure_function_Content" class="id"><span id="LebesgueMeasure.HB_unnamed_factory_6" class="id"><span id="LebesgueMeasure.LebesgueMeasure_lebesgue_measure__canonical__measure_function_Measure" class="id"><span id="LebesgueMeasure.measure_function_Measure__to__measure_function_isContent" class="id"><span id="LebesgueMeasure.measure_function_Measure__to__measure_function_Content_isMeasure" class="id"><span id="LebesgueMeasure.HB_unnamed_mixin_9" class="id"><span name="LebesgueMeasure.HB_unnamed_mixin_10" class="id anchor tooltip"> Measure<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/real_measure/lebesgue_measure.v#L326" target="_blank">Source code</a></span></span></span></span></span></span></span></span></span>.<span id="ref:15023" class="id link"><a href="mathcomp.analysis.measure_theory.measure_function.html#Measure.on">on</a></span><span class="id"> </span><span id="ref:15026" class="id link"><a href="mathcomp.analysis.real_measure.lebesgue_measure.html#LebesgueMeasure.lebesgue_measure">lebesgue_measure</a></span>.<br>
 <br>
@@ -420,22 +462,43 @@ library mathcomp.analysis.measure_theory.measurable_structure, line 875, charact
 <span class="vernacular">Section lebesgue_measure.</span><br>
 <span class="vernacular">Context</span><span class="id"> {</span><span id="lebesgue_measure.R" class="id"><span name="lebesgue_measure.R" class="id anchor tooltip">R<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/real_measure/lebesgue_measure.v#L339" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:15382" class="id link"><a href="mathcomp.reals.reals.html#Real.Exports.realType">realType</a></span><span class="id">}</span>.<br>
 <br>
-<span class="vernacular">Definition</span><span class="id"> </span><span id="lebesgue_measure" class="id"><span name="lebesgue_measure" class="id anchor tooltip">lebesgue_measure<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>RingOfSets_isAlgebraOfSets.identity_builder :
+<span class="vernacular">Definition</span><span class="id"> </span><span id="lebesgue_measure" class="id"><span name="lebesgue_measure" class="id anchor tooltip">lebesgue_measure<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>hasMeasurableCountableUnion.phant_axioms :
 forall [d : measure_display] [T : Type] [m : hasChoice.axioms_ T]
   [m0 : Equality.mixin_of T] [m1 : isSemiRingOfSets.axioms_ d T]
-  [m2 : SemiRingOfSets_isRingOfSets.axioms_ d T m m0 m1],
-RingOfSets_isAlgebraOfSets.axioms_ d T m m0 m1 m2 -&gt;
-RingOfSets_isAlgebraOfSets.axioms_ d T m m0 m1 m2
+  [d0 : measure_display] [Tlocal : Type],
+unify Type Type Tlocal T nomsg -&gt;
+forall [s : semiRingOfSetsType d0],
+unify Type Type Tlocal s (is_not_canonically_a (semiRingOfSetsType d0)) -&gt;
+forall [c : SemiRingOfSets.axioms_ d0 Tlocal],
+unify (semiRingOfSetsType d0) (semiRingOfSetsType d0) s
+  {| SemiRingOfSets.sort := Tlocal; SemiRingOfSets.class := c |} nomsg -&gt;
+forall [m2 : hasChoice.axioms_ Tlocal],
+unify (hasChoice.axioms_ Tlocal) (hasChoice.axioms_ T) m2 m nomsg -&gt;
+forall [m3 : Equality.mixin_of Tlocal],
+unify (Equality.mixin_of Tlocal) (Equality.mixin_of T) m3 m0 nomsg -&gt;
+forall [m4 : isSemiRingOfSets.axioms_ d0 Tlocal],
+unify (isSemiRingOfSets.axioms_ d0 Tlocal) (isSemiRingOfSets.axioms_ d T) m4
+  m1 nomsg -&gt;
+unify (SemiRingOfSets.axioms_ d0 Tlocal) (SemiRingOfSets.axioms_ d0 Tlocal)
+  {|
+    SemiRingOfSets.choice_hasChoice_mixin := m2;
+    SemiRingOfSets.eqtype_hasDecEq_mixin := m3;
+    SemiRingOfSets.measurable_structure_isSemiRingOfSets_mixin := m4
+  |} c nomsg -&gt;
+Type
 
-RingOfSets_isAlgebraOfSets.identity_builder is not universe polymorphic
-Arguments RingOfSets_isAlgebraOfSets.identity_builder
-  [d]%_measure_display_scope [T]%_type_scope [m m0 m1 m2] 
-  x
-RingOfSets_isAlgebraOfSets.identity_builder is transparent
+hasMeasurableCountableUnion.phant_axioms is not universe polymorphic
+Arguments hasMeasurableCountableUnion.phant_axioms 
+  [d]%_measure_display_scope [T]%_type_scope [m m0 m1]
+  [d0]%_measure_display_scope [Tlocal]%_type_scope 
+  unif_arbitrary [s] unif_arbitrary0 [c] unif_arbitrary1 
+  [m2] unif_arbitrary2 [m3] unif_arbitrary3 [m4] unif_arbitrary4
+  unif_arbitrary5
+hasMeasurableCountableUnion.phant_axioms is transparent
 Expands to: Constant
-            mathcomp.analysis.measure_theory.measurable_structure.RingOfSets_isAlgebraOfSets.identity_builder
+            mathcomp.analysis.measure_theory.measurable_structure.hasMeasurableCountableUnion.phant_axioms
 Declared in
-library mathcomp.analysis.measure_theory.measurable_structure, line 875, characters 0-107
+library mathcomp.analysis.measure_theory.measurable_structure, line 883, characters 0-188
 </p><hr>Used by
 <ul><li><details><summary>mathcomp.analysis.probability_theory.uniform_distribution</summary><ul><li><a href="mathcomp.analysis.probability_theory.uniform_distribution.html#ref:2062">mu 2062</a></li></ul></details></li><li><details><summary>mathcomp.analysis.probability_theory.exponential_distribution</summary><ul><li><a href="mathcomp.analysis.probability_theory.exponential_distribution.html#ref:3846">exponential_prob 3846</a></li><li><a href="mathcomp.analysis.probability_theory.exponential_distribution.html#ref:3728">mu 3728</a></li><li><a href="mathcomp.analysis.probability_theory.exponential_distribution.html#ref:1617">mu 1617</a></li></ul></details></li><li><details><summary>mathcomp.analysis.probability_theory.random_variable</summary><ul><li><a href="mathcomp.analysis.probability_theory.random_variable.html#ref:26295">tail_expectation_formula.mu 26295</a></li><li><a href="mathcomp.analysis.probability_theory.random_variable.html#ref:12387">mu 12387</a></li></ul></details></li><li><details><summary>mathcomp.analysis.probability_theory.beta_distribution</summary><ul><li><a href="mathcomp.analysis.probability_theory.beta_distribution.html#ref:24434">mu 24434</a></li><li><a href="mathcomp.analysis.probability_theory.beta_distribution.html#ref:23207">mu 23207</a></li><li><a href="mathcomp.analysis.probability_theory.beta_distribution.html#ref:22012">beta_prob_integrable_onem 22012</a></li><li><a href="mathcomp.analysis.probability_theory.beta_distribution.html#ref:14806">mu 14806</a></li><li><a href="mathcomp.analysis.probability_theory.beta_distribution.html#ref:13123">mu 13123</a></li><li><a href="mathcomp.analysis.probability_theory.beta_distribution.html#ref:8521">beta_fun00 8521</a></li><li><a href="mathcomp.analysis.probability_theory.beta_distribution.html#ref:7272">mu 7272</a></li><li><a href="mathcomp.analysis.probability_theory.beta_distribution.html#ref:6463">mu 6463</a></li><li><a href="mathcomp.analysis.probability_theory.beta_distribution.html#ref:3687">Rintegral_onemXn 3687</a></li></ul></details></li><li><details><summary>mathcomp.analysis.probability_theory.normal_distribution</summary><ul><li><a href="mathcomp.analysis.probability_theory.normal_distribution.html#ref:25713">mu 25713</a></li><li><a href="mathcomp.analysis.probability_theory.normal_distribution.html#ref:23554">mu 23554</a></li><li><a href="mathcomp.analysis.probability_theory.normal_distribution.html#ref:14183">mu 14183</a></li><li><a href="mathcomp.analysis.probability_theory.normal_distribution.html#ref:8297">mu 8297</a></li><li><a href="mathcomp.analysis.probability_theory.normal_distribution.html#ref:8030">normal_prob 8030</a></li></ul></details></li><li><details><summary>mathcomp.analysis.lebesgue_integral_theory.measurable_fun_approximation</summary><ul><li><a href="mathcomp.analysis.lebesgue_integral_theory.measurable_fun_approximation.html#ref:29027">lusin.mu 29027</a></li></ul></details></li><li><details><summary>mathcomp.analysis.lebesgue_integral_theory.lebesgue_integral_nonneg</summary><ul><li><a href="mathcomp.analysis.lebesgue_integral_theory.lebesgue_integral_nonneg.html#ref:61303">mu 61303</a></li><li><a href="mathcomp.analysis.lebesgue_integral_theory.lebesgue_integral_nonneg.html#ref:22600">mu 22600</a></li></ul></details></li><li><details><summary>mathcomp.analysis.lebesgue_integral_theory.lebesgue_Rintegral</summary><ul><li><a href="mathcomp.analysis.lebesgue_integral_theory.lebesgue_Rintegral.html#ref:12823">mu 12823</a></li></ul></details></li><li><details><summary>mathcomp.analysis.lebesgue_integral_theory.lebesgue_integral_differentiation</summary><ul><li><a href="mathcomp.analysis.lebesgue_integral_theory.lebesgue_integral_differentiation.html#ref:54477">mu 54477</a></li><li><a href="mathcomp.analysis.lebesgue_integral_theory.lebesgue_integral_differentiation.html#ref:53924">nicely_shrinking_lty 53924</a></li><li><a href="mathcomp.analysis.lebesgue_integral_theory.lebesgue_integral_differentiation.html#ref:53195">mu 53195</a></li><li><a href="mathcomp.analysis.lebesgue_integral_theory.lebesgue_integral_differentiation.html#ref:49888">mu 49888</a></li><li><a href="mathcomp.analysis.lebesgue_integral_theory.lebesgue_integral_differentiation.html#ref:38021">mu 38021</a></li><li><a href="mathcomp.analysis.lebesgue_integral_theory.lebesgue_integral_differentiation.html#ref:35001">mu 35001</a></li><li><a href="mathcomp.analysis.lebesgue_integral_theory.lebesgue_integral_differentiation.html#ref:27575">mu 27575</a></li><li><a href="mathcomp.analysis.lebesgue_integral_theory.lebesgue_integral_differentiation.html#ref:18537">mu 18537</a></li><li><a href="mathcomp.analysis.lebesgue_integral_theory.lebesgue_integral_differentiation.html#ref:16846">mu 16846</a></li><li><a href="mathcomp.analysis.lebesgue_integral_theory.lebesgue_integral_differentiation.html#ref:13972">locally_integrableD 13972</a></li><li><a href="mathcomp.analysis.lebesgue_integral_theory.lebesgue_integral_differentiation.html#ref:12925">mu 12925</a></li><li><a href="mathcomp.analysis.lebesgue_integral_theory.lebesgue_integral_differentiation.html#ref:9191">lebesgue_differentiation_continuous.mu 9191</a></li><li><a href="mathcomp.analysis.lebesgue_integral_theory.lebesgue_integral_differentiation.html#ref:4413">continuous_density_L1.mu 4413</a></li><li><a href="mathcomp.analysis.lebesgue_integral_theory.lebesgue_integral_differentiation.html#ref:3703">continuous_compact_integrable.mu 3703</a></li></ul></details></li><li><details><summary>mathcomp.analysis.lebesgue_integral_theory.lebesgue_integrable</summary><ul><li><a href="mathcomp.analysis.lebesgue_integral_theory.lebesgue_integrable.html#ref:45633">compact_continuous_Rintegrable 45633</a></li><li><a href="mathcomp.analysis.lebesgue_integral_theory.lebesgue_integrable.html#ref:46098">compact_continuous_Rintegrable 46098</a></li><li><a href="mathcomp.analysis.lebesgue_integral_theory.lebesgue_integrable.html#ref:15632">integrable_indic_itv 15632</a></li></ul></details></li><li><details><summary>mathcomp.analysis.elementary_functions.trigonometry_integral</summary><ul><li><a href="mathcomp.analysis.elementary_functions.trigonometry_integral.html#ref:1357">Atan.mu 1357</a></li></ul></details></li><li><details><summary>mathcomp.analysis.number_theory.pi_irrational</summary><ul><li><a href="mathcomp.analysis.number_theory.pi_irrational.html#ref:5766">pi_irrational.analytic_part.mu 5766</a></li></ul></details></li><li><details><summary>mathcomp.analysis.ftc</summary><ul><li><a href="mathcomp.analysis.ftc.html#ref:91509">ge0_integralT_even.mu 91509</a></li><li><a href="mathcomp.analysis.ftc.html#ref:90039">integration_by_substitution_onem.mu 90039</a></li><li><a href="mathcomp.analysis.ftc.html#ref:88530">mu 88530</a></li><li><a href="mathcomp.analysis.ftc.html#ref:55371">mu 55371</a></li><li><a href="mathcomp.analysis.ftc.html#ref:49874">mu 49874</a></li><li><a href="mathcomp.analysis.ftc.html#ref:48833">mu 48833</a></li><li><a href="mathcomp.analysis.ftc.html#ref:37605">mu 37605</a></li><li><a href="mathcomp.analysis.ftc.html#ref:35364">mu 35364</a></li><li><a href="mathcomp.analysis.ftc.html#ref:23769">mu 23769</a></li><li><a href="mathcomp.analysis.ftc.html#ref:16086">mu 16086</a></li><li><a href="mathcomp.analysis.ftc.html#ref:4192">mu 4192</a></li></ul></details></li><li><details><summary>mathcomp.analysis.gauss_integral</summary><ul><li><a href="mathcomp.analysis.gauss_integral.html#ref:11800">gauss_integral.mu 11800</a></li><li><a href="mathcomp.analysis.gauss_integral.html#ref:2104">gauss_integral_proof.gauss_integral_proof.mu 2104</a></li></ul></details></li></ul><hr><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/real_measure/lebesgue_measure.v#L341" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:15424" class="id link"><a href="mathcomp.classical.classical_sets.html#set">set</a></span><span class="id"> </span><span id="ref:15428" class="id link"><a href="mathcomp.analysis.real_measure.lebesgue_measure.html#lebesgue_measure.R">R</a></span><span id="ref:15429" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"> -&gt;</a></span><span id="ref:15432" class="id"> </span><span id="ref:15433" class="id link"><a href="mathcomp.reals.constructive_ereal.html#4c9ddfb63ff52527d9adecfde4a667c3">\bar</a></span><span id="ref:15437" class="id"> </span><span id="ref:15438" class="id link"><a href="mathcomp.analysis.real_measure.lebesgue_measure.html#lebesgue_measure.R">R</a></span><span class="id"> :=</span><br>
 &nbsp;&nbsp;<span id="ref:15445" class="id link"><a href="mathcomp.analysis.real_measure.lebesgue_stieltjes_measure.html#lebesgue_stieltjes_measure">lebesgue_stieltjes_measure</a></span><span class="id"> </span><span id="ref:15472" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.ssr.ssrfun.html#idfun">idfun</a></span>.<br>
@@ -455,22 +518,43 @@ library mathcomp.analysis.measure_theory.measurable_structure, line 875, charact
 <div class="proofscript">
 <span class="id"> exact:</span><span class="id"> </span><span id="ref:15821" class="id link"><a href="mathcomp.analysis.real_measure.lebesgue_stieltjes_measure.html#lebesgue_stieltjes_measure_unique">lebesgue_stieltjes_measure_unique</a></span>. Qed.</div></details>
 <br>
-<span class="vernacular">Definition</span><span class="id"> </span><span id="completed_lebesgue_measure" class="id"><span name="completed_lebesgue_measure" class="id anchor tooltip">completed_lebesgue_measure<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>RingOfSets_isAlgebraOfSets.identity_builder :
+<span class="vernacular">Definition</span><span class="id"> </span><span id="completed_lebesgue_measure" class="id"><span name="completed_lebesgue_measure" class="id anchor tooltip">completed_lebesgue_measure<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>hasMeasurableCountableUnion.phant_axioms :
 forall [d : measure_display] [T : Type] [m : hasChoice.axioms_ T]
   [m0 : Equality.mixin_of T] [m1 : isSemiRingOfSets.axioms_ d T]
-  [m2 : SemiRingOfSets_isRingOfSets.axioms_ d T m m0 m1],
-RingOfSets_isAlgebraOfSets.axioms_ d T m m0 m1 m2 -&gt;
-RingOfSets_isAlgebraOfSets.axioms_ d T m m0 m1 m2
+  [d0 : measure_display] [Tlocal : Type],
+unify Type Type Tlocal T nomsg -&gt;
+forall [s : semiRingOfSetsType d0],
+unify Type Type Tlocal s (is_not_canonically_a (semiRingOfSetsType d0)) -&gt;
+forall [c : SemiRingOfSets.axioms_ d0 Tlocal],
+unify (semiRingOfSetsType d0) (semiRingOfSetsType d0) s
+  {| SemiRingOfSets.sort := Tlocal; SemiRingOfSets.class := c |} nomsg -&gt;
+forall [m2 : hasChoice.axioms_ Tlocal],
+unify (hasChoice.axioms_ Tlocal) (hasChoice.axioms_ T) m2 m nomsg -&gt;
+forall [m3 : Equality.mixin_of Tlocal],
+unify (Equality.mixin_of Tlocal) (Equality.mixin_of T) m3 m0 nomsg -&gt;
+forall [m4 : isSemiRingOfSets.axioms_ d0 Tlocal],
+unify (isSemiRingOfSets.axioms_ d0 Tlocal) (isSemiRingOfSets.axioms_ d T) m4
+  m1 nomsg -&gt;
+unify (SemiRingOfSets.axioms_ d0 Tlocal) (SemiRingOfSets.axioms_ d0 Tlocal)
+  {|
+    SemiRingOfSets.choice_hasChoice_mixin := m2;
+    SemiRingOfSets.eqtype_hasDecEq_mixin := m3;
+    SemiRingOfSets.measurable_structure_isSemiRingOfSets_mixin := m4
+  |} c nomsg -&gt;
+Type
 
-RingOfSets_isAlgebraOfSets.identity_builder is not universe polymorphic
-Arguments RingOfSets_isAlgebraOfSets.identity_builder
-  [d]%_measure_display_scope [T]%_type_scope [m m0 m1 m2] 
-  x
-RingOfSets_isAlgebraOfSets.identity_builder is transparent
+hasMeasurableCountableUnion.phant_axioms is not universe polymorphic
+Arguments hasMeasurableCountableUnion.phant_axioms 
+  [d]%_measure_display_scope [T]%_type_scope [m m0 m1]
+  [d0]%_measure_display_scope [Tlocal]%_type_scope 
+  unif_arbitrary [s] unif_arbitrary0 [c] unif_arbitrary1 
+  [m2] unif_arbitrary2 [m3] unif_arbitrary3 [m4] unif_arbitrary4
+  unif_arbitrary5
+hasMeasurableCountableUnion.phant_axioms is transparent
 Expands to: Constant
-            mathcomp.analysis.measure_theory.measurable_structure.RingOfSets_isAlgebraOfSets.identity_builder
+            mathcomp.analysis.measure_theory.measurable_structure.hasMeasurableCountableUnion.phant_axioms
 Declared in
-library mathcomp.analysis.measure_theory.measurable_structure, line 875, characters 0-107
+library mathcomp.analysis.measure_theory.measurable_structure, line 883, characters 0-188
 </p><hr><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/real_measure/lebesgue_measure.v#L355" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:15902" class="id link"><a href="mathcomp.classical.classical_sets.html#set">set</a></span><span class="id"> _</span><span id="ref:15907" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"> -&gt;</a></span><span id="ref:15910" class="id"> </span><span id="ref:15911" class="id link"><a href="mathcomp.reals.constructive_ereal.html#4c9ddfb63ff52527d9adecfde4a667c3">\bar</a></span><span id="ref:15915" class="id"> </span><span id="ref:15916" class="id link"><a href="mathcomp.analysis.real_measure.lebesgue_measure.html#lebesgue_measure.R">R</a></span><span class="id"> :=</span><br>
 &nbsp;&nbsp;<span id="ref:15923" class="id link"><a href="mathcomp.analysis.real_measure.lebesgue_stieltjes_measure.html#completed_lebesgue_stieltjes_measure">completed_lebesgue_stieltjes_measure</a></span><span class="id"> </span><span id="ref:15960" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.ssr.ssrfun.html#idfun">idfun</a></span>.<br>
 <br>
@@ -1343,43 +1427,18 @@ Qed.</div></details>
 Qed.</div></details>
 <br>
 <span class="vernacular">End lebesgue_regularity.</span></div><br>
-<span class="vernacular">Definition</span><span class="id"> </span><span id="vitali_cover" class="id"><span name="vitali_cover" class="id anchor tooltip">vitali_cover<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>hasMeasurableCountableUnion.phant_axioms :
-forall [d : measure_display] [T : Type] [m : hasChoice.axioms_ T]
-  [m0 : Equality.mixin_of T] [m1 : isSemiRingOfSets.axioms_ d T]
-  [d0 : measure_display] [Tlocal : Type],
-unify Type Type Tlocal T nomsg -&gt;
-forall [s : semiRingOfSetsType d0],
-unify Type Type Tlocal s (is_not_canonically_a (semiRingOfSetsType d0)) -&gt;
-forall [c : SemiRingOfSets.axioms_ d0 Tlocal],
-unify (semiRingOfSetsType d0) (semiRingOfSetsType d0) s
-  {| SemiRingOfSets.sort := Tlocal; SemiRingOfSets.class := c |} nomsg -&gt;
-forall [m2 : hasChoice.axioms_ Tlocal],
-unify (hasChoice.axioms_ Tlocal) (hasChoice.axioms_ T) m2 m nomsg -&gt;
-forall [m3 : Equality.mixin_of Tlocal],
-unify (Equality.mixin_of Tlocal) (Equality.mixin_of T) m3 m0 nomsg -&gt;
-forall [m4 : isSemiRingOfSets.axioms_ d0 Tlocal],
-unify (isSemiRingOfSets.axioms_ d0 Tlocal) (isSemiRingOfSets.axioms_ d T) m4
-  m1 nomsg -&gt;
-unify (SemiRingOfSets.axioms_ d0 Tlocal) (SemiRingOfSets.axioms_ d0 Tlocal)
-  {|
-    SemiRingOfSets.choice_hasChoice_mixin := m2;
-    SemiRingOfSets.eqtype_hasDecEq_mixin := m3;
-    SemiRingOfSets.measurable_structure_isSemiRingOfSets_mixin := m4
-  |} c nomsg -&gt;
-Type
+<span class="vernacular">Definition</span><span class="id"> </span><span id="vitali_cover" class="id"><span name="vitali_cover" class="id anchor tooltip">vitali_cover<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>g_sigma_algebra_preimage :
+forall [d' : measure_display] [T : choiceType] [T' : measurableType d'],
+(T -&gt; T') -&gt; set_system T
 
-hasMeasurableCountableUnion.phant_axioms is not universe polymorphic
-Arguments hasMeasurableCountableUnion.phant_axioms 
-  [d]%_measure_display_scope [T]%_type_scope [m m0 m1]
-  [d0]%_measure_display_scope [Tlocal]%_type_scope 
-  unif_arbitrary [s] unif_arbitrary0 [c] unif_arbitrary1 
-  [m2] unif_arbitrary2 [m3] unif_arbitrary3 [m4] unif_arbitrary4
-  unif_arbitrary5
-hasMeasurableCountableUnion.phant_axioms is transparent
+g_sigma_algebra_preimage is not universe polymorphic
+Arguments g_sigma_algebra_preimage [d']%_measure_display_scope 
+  [T T'] f%_function_scope _
+g_sigma_algebra_preimage is transparent
 Expands to: Constant
-            mathcomp.analysis.measure_theory.measurable_structure.hasMeasurableCountableUnion.phant_axioms
+            mathcomp.analysis.measure_theory.measurable_structure.g_sigma_algebra_preimage
 Declared in
-library mathcomp.analysis.measure_theory.measurable_structure, line 883, characters 0-188
+library mathcomp.analysis.measure_theory.measurable_structure, line 1351, characters 11-35
 </p><hr><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/real_measure/lebesgue_measure.v#L1111" target="_blank">Source code</a></span></span></span><span class="id"> {</span><span id="R:235" class="id"><span name="R:235" class="id anchor tooltip">R<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/real_measure/lebesgue_measure.v#L1111" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:48164" class="id link"><a href="https://math-comp.github.io/htmldoc_2_6_0/mathcomp.algebra.numeric_hierarchy.numfield.html#Num.NumField.Exports.numFieldType">numFieldType</a></span><span class="id">}</span>&nbsp;(<span id="E:236" class="id"><span name="E:236" class="id anchor tooltip">E<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/real_measure/lebesgue_measure.v#L1111" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:48183" class="id link"><a href="mathcomp.classical.classical_sets.html#set">set</a></span><span class="id"> </span><span id="ref:48187" class="id link"><a href="mathcomp.analysis.real_measure.lebesgue_measure.html#R:235">R</a></span>)<span class="id"> </span><span id="I:237" class="id"><span name="I:237" class="id anchor tooltip">I<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/real_measure/lebesgue_measure.v#L1111" target="_blank">Source code</a></span></span></span><br>
 &nbsp;&nbsp;&nbsp;&nbsp;(<span id="B:238" class="id"><span name="B:238" class="id anchor tooltip">B<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/real_measure/lebesgue_measure.v#L1112" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:48201" class="id link"><a href="mathcomp.analysis.real_measure.lebesgue_measure.html#I:237">I</a></span><span id="ref:48202" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"> -&gt;</a></span><span id="ref:48205" class="id"> </span><span id="ref:48206" class="id link"><a href="mathcomp.classical.classical_sets.html#set">set</a></span><span class="id"> </span><span id="ref:48210" class="id link"><a href="mathcomp.analysis.real_measure.lebesgue_measure.html#R:235">R</a></span>)&nbsp;(<span id="D:239" class="id"><span name="D:239" class="id anchor tooltip">D<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/real_measure/lebesgue_measure.v#L1112" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:48218" class="id link"><a href="mathcomp.classical.classical_sets.html#set">set</a></span><span class="id"> </span><span id="ref:48222" class="id link"><a href="mathcomp.analysis.real_measure.lebesgue_measure.html#I:237">I</a></span>)<span class="id"> :=</span><br>
 &nbsp;&nbsp;(<span class="gallina-kwd">forall</span><span class="id"> </span><span id="i:240" class="id"><span name="i:240" class="id anchor tooltip">i<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/real_measure/lebesgue_measure.v#L1113" target="_blank">Source code</a></span></span></span><span class="id">,</span><span class="id"> </span><span id="ref:48241" class="id link"><a href="mathcomp.analysis.normedtype_theory.vitali_lemma.html#is_ball">is_ball</a></span>&nbsp;(<span id="ref:48250" class="id link"><a href="mathcomp.analysis.real_measure.lebesgue_measure.html#B:238">B</a></span><span class="id"> </span><span id="ref:48252" class="id link"><a href="mathcomp.analysis.real_measure.lebesgue_measure.html#i:240">i</a></span>))<span id="ref:48255" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Logic.html#ba2b0e492d2b4675a0acf3ea92aabadd"> /\</a></span><br>
