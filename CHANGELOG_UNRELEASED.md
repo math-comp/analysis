@@ -45,8 +45,18 @@
 - in file `compact.v`:
   + definition `nbhs_cover_
   + lemma `nbhs_compact_cover`
+- in `subpmf.v`:
+  + lemma `expectation_eq`
 
 ### Changed
+
+- in `subpmf.v`:
+  + lemmas `pmf_lim_limn`, `EFin_pmf_lim_limn`, `EFin_pmf_lim_sup`, `pmf_lim_ub`,
+    `pmf_limM_sup`, `pmf_bind_lim`, `pmf_lim_bind` (hypothesis)
+  + lemmas `leub_pmf_lim_pmf_lim1`, `pmf_lim_pmf_lim_ub1`, `leub_pmf_lim_pmf_lim2`,
+    `pmf_lim_pmf_lim_ub2`, `pmf_lim_pmf_lim`, `pmf_bind_pmf_lim_diag` (hypotheses)
+  + lemmas `nondecreasing_esum_Efn`, `esum_pmf_lim_r`, `esum_pmf_lim_r_r`,
+    `esum_pmf_lim` (hypothesis)
 
 ### Renamed
 
@@ -71,6 +81,9 @@
   + `nonincreasing_fun_itv_partition` -> `nonincreasing_fun_subdivision`
   + `itv_partition_rev` -> `subdivision_rev`
   + `variation_itv_partitionLR` -> `variation_subdivisionLR`
+- in `submpf.v`:
+  + `expectation_pmf` -> `expectation_pmfE`
+  + `le_pmf_pmf_prob` -> `le_pmf_prob`
 
 ### Generalized
 
