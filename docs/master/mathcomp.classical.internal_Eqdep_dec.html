@@ -5,7 +5,7 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <title>Module mathcomp.classical.internal_Eqdep_dec</title>
-<meta name="description" content="Documentation of Coq module Mathcomp Analysis ad5cd75 2026.12.23-22:58">
+<meta name="description" content="Documentation of Coq module Mathcomp Analysis ad5cd75 2026.12.24-23:07">
 <link  rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css">
 <script src="https://cdn.jsdelivr.net/npm/markdown-it/dist/markdown-it.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/markdown-it-deflist/dist/markdown-it-deflist.min.js"></script>
@@ -78,100 +78,87 @@ Qed.</div></details>
 <br>
 <span class="vernacular">Variable</span><span class="id"> </span><span id="Equivalences.U" class="id"><span name="Equivalences.U" class="id anchor tooltip">U<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/classical/internal_Eqdep_dec.v#L34" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="gallina-kwd"> Type</span>.<br>
 <br>
-<span class="vernacular">Definition</span><span class="id"> </span><span id="Eq_rect_eq_on" class="id"><span name="Eq_rect_eq_on" class="id anchor tooltip">Eq_rect_eq_on<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>phant_mem_fun :
-forall [aT rT : Type] [A : set aT] [B : set rT] [f : {fun A &gt;-&gt; B}],
-phantom (aT -&gt; rT) f -&gt; {homo f : x / x \in [eta A] &gt;-&gt; x \in [eta B]}
+<span class="vernacular">Definition</span><span class="id"> </span><span id="Eq_rect_eq_on" class="id"><span name="Eq_rect_eq_on" class="id anchor tooltip">Eq_rect_eq_on<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>InjFun.pack_ :
+forall [aT rT : Type] [A : set aT] [B : set rT] [f : aT -&gt; rT],
+isFun.axioms_ aT rT A B f -&gt;
+forall [m : OInv.axioms_ aT rT f],
+OInv_Can.axioms_ aT rT A f m -&gt; {injfun A &gt;-&gt; B}
 
-phant_mem_fun is not universe polymorphic
-Expanded type for implicit arguments
-phant_mem_fun :
-forall [aT rT : Type] [A : set aT] [B : set rT] [f : {fun A &gt;-&gt; B}],
-phantom (aT -&gt; rT) f -&gt;
-forall [x : aT],
-(fun x0 : aT =&gt; is_true (x0 \in [eta A])) x -&gt; (f x \in [eta B]) = true
-
-Arguments phant_mem_fun [aT rT]%_type_scope [A B]%_classical_set_scope 
-  [f] _ [x] _
-phant_mem_fun is transparent
-Expands to: Constant mathcomp.classical.functions.phant_mem_fun
-Declared in library mathcomp.classical.functions, line 422, characters 11-24
+InjFun.pack_ is not universe polymorphic
+Arguments InjFun.pack_ [aT rT]%_type_scope [A B]%_classical_set_scope
+  [f]%_function_scope m [m] m
+InjFun.pack_ is transparent
+Expands to: Constant mathcomp.classical.functions.InjFun.pack_
+Declared in library mathcomp.classical.functions, line 353, characters 0-113
 </p><hr><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/classical/internal_Eqdep_dec.v#L36" target="_blank">Source code</a></span></span></span>&nbsp;(<span id="p:27" class="id"><span name="p:27" class="id anchor tooltip">p<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/classical/internal_Eqdep_dec.v#L36" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:1004" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#Equivalences.U">U</a></span>)&nbsp;(<span id="Q:28" class="id"><span name="Q:28" class="id anchor tooltip">Q<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/classical/internal_Eqdep_dec.v#L36" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:1012" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#Equivalences.U">U</a></span><span id="ref:1013" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"> -&gt;</a></span><span id="ref:1016" class="gallina-kwd"> </span><span class="gallina-kwd">Type</span>)&nbsp;(<span id="x:29" class="id"><span name="x:29" class="id anchor tooltip">x<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/classical/internal_Eqdep_dec.v#L36" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:1028" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#Q:28">Q</a></span><span class="id"> </span><span id="ref:1030" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#p:27">p</a></span>)<span class="id"> :=</span><br>
 &nbsp;&nbsp;<span class="gallina-kwd">forall</span>&nbsp;(<span id="h:30" class="id"><span name="h:30" class="id anchor tooltip">h<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/classical/internal_Eqdep_dec.v#L37" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:1050" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#p:27">p</a></span><span id="ref:1051" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Logic.html#6cd0f7b28b6092304087c7049437bb1a"> =</a></span><span id="ref:1053" class="id"> </span><span id="ref:1054" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#p:27">p</a></span>)<span class="id">,</span><span class="id"> </span><span id="ref:1058" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#x:29">x</a></span><span id="ref:1059" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Logic.html#6cd0f7b28b6092304087c7049437bb1a"> =</a></span><span id="ref:1061" class="id"> </span><span id="ref:1062" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Logic.html#eq_rect">eq_rect</a></span><span class="id"> </span><span id="ref:1070" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#p:27">p</a></span><span class="id"> </span><span id="ref:1072" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#Q:28">Q</a></span><span class="id"> </span><span id="ref:1074" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#x:29">x</a></span><span class="id"> </span><span id="ref:1076" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#p:27">p</a></span><span class="id"> </span><span id="ref:1078" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#h:30">h</a></span>.<br>
-<span class="vernacular">Definition</span><span class="id"> </span><span id="Eq_rect_eq" class="id"><span name="Eq_rect_eq" class="id anchor tooltip">Eq_rect_eq<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>phant_oinvK :
-forall [aT rT : Type] [A : set aT] [B : set rT] [f : {surj A &gt;-&gt; B}],
-phantom (aT -&gt; rT) f -&gt; {in B, ocancel 'oinv_f f}
+<span class="vernacular">Definition</span><span class="id"> </span><span id="Eq_rect_eq" class="id"><span name="Eq_rect_eq" class="id anchor tooltip">Eq_rect_eq<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>InjFun.pack_ :
+forall [aT rT : Type] [A : set aT] [B : set rT] [f : aT -&gt; rT],
+isFun.axioms_ aT rT A B f -&gt;
+forall [m : OInv.axioms_ aT rT f],
+OInv_Can.axioms_ aT rT A f m -&gt; {injfun A &gt;-&gt; B}
 
-phant_oinvK is not universe polymorphic
-Expanded type for implicit arguments
-phant_oinvK :
-forall [aT rT : Type] [A : set aT] [B : set rT] [f : {surj A &gt;-&gt; B}],
-phantom (aT -&gt; rT) f -&gt; forall [x : rT], x \in B -&gt; oapp f x ('oinv_f x) = x
-
-Arguments phant_oinvK [aT rT]%_type_scope [A B]%_classical_set_scope 
-  [f] _ [x] _
-phant_oinvK is transparent
-Expands to: Constant mathcomp.classical.functions.phant_oinvK
-Declared in library mathcomp.classical.functions, line 430, characters 11-22
+InjFun.pack_ is not universe polymorphic
+Arguments InjFun.pack_ [aT rT]%_type_scope [A B]%_classical_set_scope
+  [f]%_function_scope m [m] m
+InjFun.pack_ is transparent
+Expands to: Constant mathcomp.classical.functions.InjFun.pack_
+Declared in library mathcomp.classical.functions, line 353, characters 0-113
 </p><hr><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/classical/internal_Eqdep_dec.v#L38" target="_blank">Source code</a></span></span></span><span class="id"> :=</span><span class="gallina-kwd"> forall</span><span class="id"> </span><span id="p:31" class="id"><span name="p:31" class="id anchor tooltip">p<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/classical/internal_Eqdep_dec.v#L38" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="Q:32" class="id"><span name="Q:32" class="id anchor tooltip">Q<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/classical/internal_Eqdep_dec.v#L38" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="x:33" class="id"><span name="x:33" class="id anchor tooltip">x<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/classical/internal_Eqdep_dec.v#L38" target="_blank">Source code</a></span></span></span><span class="id">,</span><span class="id"> </span><span id="ref:1120" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#Eq_rect_eq_on">Eq_rect_eq_on</a></span><span class="id"> </span><span id="ref:1134" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#p:31">p</a></span><span class="id"> </span><span id="ref:1136" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#Q:32">Q</a></span><span class="id"> </span><span id="ref:1138" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#x:33">x</a></span>.<br>
 <br>
-<span class="vernacular">Definition</span><span class="id"> </span><span id="Eq_dep_eq_on" class="id"><span name="Eq_dep_eq_on" class="id anchor tooltip">Eq_dep_eq_on<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>phant_oinvS :
-forall [aT rT : Type] [A : set aT] [B : set rT] [f : {surj A &gt;-&gt; B}],
-phantom (aT -&gt; rT) f -&gt;
-{homo 'oinv_f : x / B x &gt;-&gt; [set Some x | x in A]%classic x}
+<span class="vernacular">Definition</span><span class="id"> </span><span id="Eq_dep_eq_on" class="id"><span name="Eq_dep_eq_on" class="id anchor tooltip">Eq_dep_eq_on<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>InjFun.pack_ :
+forall [aT rT : Type] [A : set aT] [B : set rT] [f : aT -&gt; rT],
+isFun.axioms_ aT rT A B f -&gt;
+forall [m : OInv.axioms_ aT rT f],
+OInv_Can.axioms_ aT rT A f m -&gt; {injfun A &gt;-&gt; B}
 
-phant_oinvS is not universe polymorphic
-Expanded type for implicit arguments
-phant_oinvS :
-forall [aT rT : Type] [A : set aT] [B : set rT] [f : {surj A &gt;-&gt; B}],
-phantom (aT -&gt; rT) f -&gt;
-forall [x : rT], [eta B] x -&gt; exists2 x0 : aT, A x0 &amp; Some x0 = 'oinv_f x
-
-Arguments phant_oinvS [aT rT]%_type_scope [A B]%_classical_set_scope 
-  [f] _ [x] _
-phant_oinvS is transparent
-Expands to: Constant mathcomp.classical.functions.phant_oinvS
-Declared in library mathcomp.classical.functions, line 435, characters 11-22
+InjFun.pack_ is not universe polymorphic
+Arguments InjFun.pack_ [aT rT]%_type_scope [A B]%_classical_set_scope
+  [f]%_function_scope m [m] m
+InjFun.pack_ is transparent
+Expands to: Constant mathcomp.classical.functions.InjFun.pack_
+Declared in library mathcomp.classical.functions, line 353, characters 0-113
 </p><hr><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/classical/internal_Eqdep_dec.v#L40" target="_blank">Source code</a></span></span></span>&nbsp;(<span id="P:34" class="id"><span name="P:34" class="id anchor tooltip">P<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/classical/internal_Eqdep_dec.v#L40" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:1171" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#Equivalences.U">U</a></span><span id="ref:1172" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"> -&gt;</a></span><span id="ref:1175" class="gallina-kwd"> </span><span class="gallina-kwd">Type</span>)&nbsp;(<span id="p:35" class="id"><span name="p:35" class="id anchor tooltip">p<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/classical/internal_Eqdep_dec.v#L40" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:1187" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#Equivalences.U">U</a></span>)&nbsp;(<span id="x:36" class="id"><span name="x:36" class="id anchor tooltip">x<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/classical/internal_Eqdep_dec.v#L40" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:1195" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#P:34">P</a></span><span class="id"> </span><span id="ref:1197" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#p:35">p</a></span>)<span class="id"> :=</span><br>
 &nbsp;&nbsp;<span class="gallina-kwd">forall</span>&nbsp;(<span id="y:37" class="id"><span name="y:37" class="id anchor tooltip">y<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/classical/internal_Eqdep_dec.v#L41" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:1217" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#P:34">P</a></span><span class="id"> </span><span id="ref:1219" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#p:35">p</a></span>)<span class="id">,</span><span class="id"> </span><span id="ref:1223" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#eq_dep">eq_dep</a></span><span class="id"> _</span><span class="id"> _</span><span class="id"> </span><span id="ref:1234" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#p:35">p</a></span><span class="id"> </span><span id="ref:1236" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#x:36">x</a></span><span class="id"> </span><span id="ref:1238" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#p:35">p</a></span><span class="id"> </span><span id="ref:1240" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#y:37">y</a></span><span id="ref:1241" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"> -&gt;</a></span><span id="ref:1244" class="id"> </span><span id="ref:1245" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#x:36">x</a></span><span id="ref:1246" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Logic.html#6cd0f7b28b6092304087c7049437bb1a"> =</a></span><span id="ref:1248" class="id"> </span><span id="ref:1249" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#y:37">y</a></span>.<br>
-<span class="vernacular">Definition</span><span class="id"> </span><span id="Eq_dep_eq" class="id"><span name="Eq_dep_eq" class="id anchor tooltip">Eq_dep_eq<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>phant_oinvP :
-forall [aT rT : Type] [A : set aT] [B : set rT] [f : {surj A &gt;-&gt; B}],
-phantom (aT -&gt; rT) f -&gt; forall [y : rT], B y -&gt; oinv_spec f y y ('oinv_f y)
+<span class="vernacular">Definition</span><span class="id"> </span><span id="Eq_dep_eq" class="id"><span name="Eq_dep_eq" class="id anchor tooltip">Eq_dep_eq<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>InjFun.pack_ :
+forall [aT rT : Type] [A : set aT] [B : set rT] [f : aT -&gt; rT],
+isFun.axioms_ aT rT A B f -&gt;
+forall [m : OInv.axioms_ aT rT f],
+OInv_Can.axioms_ aT rT A f m -&gt; {injfun A &gt;-&gt; B}
 
-phant_oinvP is not universe polymorphic
-Arguments phant_oinvP [aT rT]%_type_scope [A B]%_classical_set_scope 
-  [f] _ [y] _
-phant_oinvP is transparent
-Expands to: Constant mathcomp.classical.functions.phant_oinvP
-Declared in library mathcomp.classical.functions, line 451, characters 11-22
+InjFun.pack_ is not universe polymorphic
+Arguments InjFun.pack_ [aT rT]%_type_scope [A B]%_classical_set_scope
+  [f]%_function_scope m [m] m
+InjFun.pack_ is transparent
+Expands to: Constant mathcomp.classical.functions.InjFun.pack_
+Declared in library mathcomp.classical.functions, line 353, characters 0-113
 </p><hr><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/classical/internal_Eqdep_dec.v#L42" target="_blank">Source code</a></span></span></span><span class="id"> :=</span><span class="gallina-kwd"> forall</span><span class="id"> </span><span id="P:38" class="id"><span name="P:38" class="id anchor tooltip">P<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/classical/internal_Eqdep_dec.v#L42" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="p:39" class="id"><span name="p:39" class="id anchor tooltip">p<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/classical/internal_Eqdep_dec.v#L42" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="x:40" class="id"><span name="x:40" class="id anchor tooltip">x<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/classical/internal_Eqdep_dec.v#L42" target="_blank">Source code</a></span></span></span><span class="id">,</span><span class="id"> </span><span id="ref:1290" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#Eq_dep_eq_on">Eq_dep_eq_on</a></span><span class="id"> </span><span id="ref:1303" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#P:38">P</a></span><span class="id"> </span><span id="ref:1305" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#p:39">p</a></span><span class="id"> </span><span id="ref:1307" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#x:40">x</a></span>.<br>
 <br>
-<span class="vernacular">Definition</span><span class="id"> </span><span id="Streicher_K_on_" class="id"><span name="Streicher_K_on_" class="id anchor tooltip">Streicher_K_on_<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>phant_oinvT :
-forall [aT rT : Type] [A : set aT] [B : set rT] [f : {surj A &gt;-&gt; B}],
-phantom (aT -&gt; rT) f -&gt; forall [x : rT], B x -&gt; 'oinv_f x
+<span class="vernacular">Definition</span><span class="id"> </span><span id="Streicher_K_on_" class="id"><span name="Streicher_K_on_" class="id anchor tooltip">Streicher_K_on_<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>InjFun.pack_ :
+forall [aT rT : Type] [A : set aT] [B : set rT] [f : aT -&gt; rT],
+isFun.axioms_ aT rT A B f -&gt;
+forall [m : OInv.axioms_ aT rT f],
+OInv_Can.axioms_ aT rT A f m -&gt; {injfun A &gt;-&gt; B}
 
-phant_oinvT is not universe polymorphic
-Arguments phant_oinvT [aT rT]%_type_scope [A B]%_classical_set_scope 
-  [f] _ [x] _
-phant_oinvT is transparent
-Expands to: Constant mathcomp.classical.functions.phant_oinvT
-Declared in library mathcomp.classical.functions, line 459, characters 11-22
+InjFun.pack_ is not universe polymorphic
+Arguments InjFun.pack_ [aT rT]%_type_scope [A B]%_classical_set_scope
+  [f]%_function_scope m [m] m
+InjFun.pack_ is transparent
+Expands to: Constant mathcomp.classical.functions.InjFun.pack_
+Declared in library mathcomp.classical.functions, line 353, characters 0-113
 </p><hr><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/classical/internal_Eqdep_dec.v#L44" target="_blank">Source code</a></span></span></span>&nbsp;(<span id="x:41" class="id"><span name="x:41" class="id anchor tooltip">x<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/classical/internal_Eqdep_dec.v#L44" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:1343" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#Equivalences.U">U</a></span>)&nbsp;(<span id="P:42" class="id"><span name="P:42" class="id anchor tooltip">P<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/classical/internal_Eqdep_dec.v#L44" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:1351" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#x:41">x</a></span><span id="ref:1352" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Logic.html#6cd0f7b28b6092304087c7049437bb1a"> =</a></span><span id="ref:1354" class="id"> </span><span id="ref:1355" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#x:41">x</a></span><span id="ref:1356" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"> -&gt;</a></span><span id="ref:1359" class="gallina-kwd"> </span><span class="gallina-kwd">Prop</span>)<span class="id"> :=</span><br>
 &nbsp;&nbsp;<span id="ref:1371" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#P:42">P</a></span>&nbsp;(<span id="ref:1374" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Logic.html#eq_refl">eq_refl</a></span><span class="id"> </span><span id="ref:1382" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#x:41">x</a></span>)<span id="ref:1384" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"> -&gt;</a></span><span id="ref:1387" class="gallina-kwd"> </span><span class="gallina-kwd">forall</span><span class="id"> </span><span id="p:43" class="id"><span name="p:43" class="id anchor tooltip">p<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/classical/internal_Eqdep_dec.v#L45" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:1399" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#x:41">x</a></span><span id="ref:1400" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Logic.html#6cd0f7b28b6092304087c7049437bb1a"> =</a></span><span id="ref:1402" class="id"> </span><span id="ref:1403" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#x:41">x</a></span><span class="id">,</span><span class="id"> </span><span id="ref:1406" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#P:42">P</a></span><span class="id"> </span><span id="ref:1408" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#p:43">p</a></span>.<br>
-<span class="vernacular">Definition</span><span class="id"> </span><span id="Streicher_K_" class="id"><span name="Streicher_K_" class="id anchor tooltip">Streicher_K_<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>phant_invK :
-forall [aT rT : Type] [A : set aT] [B : set rT] [f : {splitsurj A &gt;-&gt; B}],
-phantom (aT -&gt; rT) f -&gt; {in B, cancel f^-1 f}
+<span class="vernacular">Definition</span><span class="id"> </span><span id="Streicher_K_" class="id"><span name="Streicher_K_" class="id anchor tooltip">Streicher_K_<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>join_functions_Bij_between_functions_Inject_and_functions_SurjFun :
+forall [aT rT : Type] [A : set aT] [B : set rT],
+{bij A &gt;-&gt; B} -&gt; {surjfun A &gt;-&gt; B}
 
-phant_invK is not universe polymorphic
-Expanded type for implicit arguments
-phant_invK :
-forall [aT rT : Type] [A : set aT] [B : set rT] [f : {splitsurj A &gt;-&gt; B}],
-phantom (aT -&gt; rT) f -&gt; forall [x : rT], x \in B -&gt; f (f^-1 x) = x
-
-Arguments phant_invK [aT rT]%_type_scope [A B]%_classical_set_scope 
-  [f] _ [x] _
-phant_invK is transparent
-Expands to: Constant mathcomp.classical.functions.phant_invK
-Declared in library mathcomp.classical.functions, line 467, characters 11-21
+join_functions_Bij_between_functions_Inject_and_functions_SurjFun is not universe polymorphic
+Arguments join_functions_Bij_between_functions_Inject_and_functions_SurjFun
+  [aT rT]%_type_scope [A B]%_classical_set_scope f
+join_functions_Bij_between_functions_Inject_and_functions_SurjFun is transparent
+Expands to: Constant
+            mathcomp.classical.functions.Bij.Exports.join_functions_Bij_between_functions_Inject_and_functions_SurjFun
+Declared in library mathcomp.classical.functions, line 371, characters 0-114
 </p><hr><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/classical/internal_Eqdep_dec.v#L46" target="_blank">Source code</a></span></span></span><span class="id"> :=</span><span class="gallina-kwd"> forall</span><span class="id"> </span><span id="x:44" class="id"><span name="x:44" class="id anchor tooltip">x<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/classical/internal_Eqdep_dec.v#L46" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="P:45" class="id"><span name="P:45" class="id anchor tooltip">P<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/classical/internal_Eqdep_dec.v#L46" target="_blank">Source code</a></span></span></span><span class="id">,</span><span class="id"> </span><span id="ref:1450" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#Streicher_K_on_">Streicher_K_on_</a></span><span class="id"> </span><span id="ref:1466" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#x:44">x</a></span><span class="id"> </span><span id="ref:1468" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#P:45">P</a></span>.<br>
 <br>
 <span class="vernacular">Lemma</span><span class="id"> </span><span id="eq_rect_eq_on__eq_dep1_eq_on" class="id"><span name="eq_rect_eq_on__eq_dep1_eq_on" class="id anchor tooltip">eq_rect_eq_on__eq_dep1_eq_on<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/classical/internal_Eqdep_dec.v#L48" target="_blank">Source code</a></span></span></span>&nbsp;(<span id="p:46" class="id"><span name="p:46" class="id anchor tooltip">p<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/classical/internal_Eqdep_dec.v#L48" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:1512" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#Equivalences.U">U</a></span>)&nbsp;(<span id="P:47" class="id"><span name="P:47" class="id anchor tooltip">P<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/classical/internal_Eqdep_dec.v#L48" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:1520" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#Equivalences.U">U</a></span><span id="ref:1521" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"> -&gt;</a></span><span id="ref:1524" class="gallina-kwd"> </span><span class="gallina-kwd">Type</span>)&nbsp;(<span id="y:48" class="id"><span name="y:48" class="id anchor tooltip">y<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/classical/internal_Eqdep_dec.v#L48" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:1536" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#P:47">P</a></span><span class="id"> </span><span id="ref:1538" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#p:46">p</a></span>)<span class="id"> :</span><br>
@@ -319,38 +306,30 @@ Qed.</div></details>
 <br>
 <span class="vernacular">Variable</span><span class="id"> </span><span id="Eq_dec.Corollaries.U" class="id"><span name="Eq_dec.Corollaries.U" class="id anchor tooltip">U<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/classical/internal_Eqdep_dec.v#L152" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="gallina-kwd"> Type</span>.<br>
 <br>
-<span class="vernacular">Definition</span><span class="id"> </span><span id="Inj_dep_pair_on" class="id"><span name="Inj_dep_pair_on" class="id anchor tooltip">Inj_dep_pair_on<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>phant_invS :
-forall [aT rT : Type] [A : set aT] [B : set rT] {f : {splitsurjfun A &gt;-&gt; B}},
-phantom (aT -&gt; rT) f -&gt; {homo f^-1 : x / B x &gt;-&gt; A x}
+<span class="vernacular">Definition</span><span class="id"> </span><span id="Inj_dep_pair_on" class="id"><span name="Inj_dep_pair_on" class="id anchor tooltip">Inj_dep_pair_on<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>join_functions_Bij_between_functions_Inject_and_functions_SurjFun :
+forall [aT rT : Type] [A : set aT] [B : set rT],
+{bij A &gt;-&gt; B} -&gt; {surjfun A &gt;-&gt; B}
 
-phant_invS is not universe polymorphic
-Expanded type for implicit arguments
-phant_invS :
-forall [aT rT : Type] [A : set aT] [B : set rT] {f : {splitsurjfun A &gt;-&gt; B}},
-phantom (aT -&gt; rT) f -&gt; forall [x : rT], [eta B] x -&gt; A (f^-1 x)
-
-Arguments phant_invS [aT rT]%_type_scope [A B]%_classical_set_scope 
-  {f} _ [x] _
-phant_invS is transparent
-Expands to: Constant mathcomp.classical.functions.phant_invS
-Declared in library mathcomp.classical.functions, line 475, characters 11-21
+join_functions_Bij_between_functions_Inject_and_functions_SurjFun is not universe polymorphic
+Arguments join_functions_Bij_between_functions_Inject_and_functions_SurjFun
+  [aT rT]%_type_scope [A B]%_classical_set_scope f
+join_functions_Bij_between_functions_Inject_and_functions_SurjFun is transparent
+Expands to: Constant
+            mathcomp.classical.functions.Bij.Exports.join_functions_Bij_between_functions_Inject_and_functions_SurjFun
+Declared in library mathcomp.classical.functions, line 371, characters 0-114
 </p><hr><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/classical/internal_Eqdep_dec.v#L154" target="_blank">Source code</a></span></span></span>&nbsp;(<span id="P:149" class="id"><span name="P:149" class="id anchor tooltip">P<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/classical/internal_Eqdep_dec.v#L154" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:4795" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#Eq_dec.Corollaries.U">U</a></span><span id="ref:4796" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"> -&gt;</a></span><span id="ref:4799" class="gallina-kwd"> </span><span class="gallina-kwd">Type</span>)&nbsp;(<span id="p:150" class="id"><span name="p:150" class="id anchor tooltip">p<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/classical/internal_Eqdep_dec.v#L154" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:4811" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#Eq_dec.Corollaries.U">U</a></span>)&nbsp;(<span id="x:151" class="id"><span name="x:151" class="id anchor tooltip">x<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/classical/internal_Eqdep_dec.v#L154" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:4819" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#P:149">P</a></span><span class="id"> </span><span id="ref:4821" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#p:150">p</a></span>)<span class="id"> :=</span><br>
 &nbsp;&nbsp;<span class="gallina-kwd">forall</span>&nbsp;(<span id="y:152" class="id"><span name="y:152" class="id anchor tooltip">y<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/classical/internal_Eqdep_dec.v#L155" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:4841" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#P:149">P</a></span><span class="id"> </span><span id="ref:4843" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#p:150">p</a></span>)<span class="id">,</span><span class="id"> </span><span id="ref:4847" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Specif.html#existT">existT</a></span><span class="id"> </span><span id="ref:4854" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#P:149">P</a></span><span class="id"> </span><span id="ref:4856" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#p:150">p</a></span><span class="id"> </span><span id="ref:4858" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#x:151">x</a></span><span id="ref:4859" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Logic.html#6cd0f7b28b6092304087c7049437bb1a"> =</a></span><span id="ref:4861" class="id"> </span><span id="ref:4862" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Specif.html#existT">existT</a></span><span class="id"> </span><span id="ref:4869" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#P:149">P</a></span><span class="id"> </span><span id="ref:4871" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#p:150">p</a></span><span class="id"> </span><span id="ref:4873" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#y:152">y</a></span><span id="ref:4874" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"> -&gt;</a></span><span id="ref:4877" class="id"> </span><span id="ref:4878" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#x:151">x</a></span><span id="ref:4879" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Logic.html#6cd0f7b28b6092304087c7049437bb1a"> =</a></span><span id="ref:4881" class="id"> </span><span id="ref:4882" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#y:152">y</a></span>.<br>
-<span class="vernacular">Definition</span><span class="id"> </span><span id="Inj_dep_pair" class="id"><span name="Inj_dep_pair" class="id anchor tooltip">Inj_dep_pair<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>phant_funoK :
-forall [aT rT : Type] [A : set aT] [f : {inj A &gt;-&gt; rT}],
-phantom (aT -&gt; rT) f -&gt; {in A, pcancel f 'oinv_f}
+<span class="vernacular">Definition</span><span class="id"> </span><span id="Inj_dep_pair" class="id"><span name="Inj_dep_pair" class="id anchor tooltip">Inj_dep_pair<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>join_functions_Bij_between_functions_Inject_and_functions_SurjFun :
+forall [aT rT : Type] [A : set aT] [B : set rT],
+{bij A &gt;-&gt; B} -&gt; {surjfun A &gt;-&gt; B}
 
-phant_funoK is not universe polymorphic
-Expanded type for implicit arguments
-phant_funoK :
-forall [aT rT : Type] [A : set aT] [f : {inj A &gt;-&gt; rT}],
-phantom (aT -&gt; rT) f -&gt; forall [x : aT], x \in A -&gt; 'oinv_f (f x) = Some x
-
-Arguments phant_funoK [aT rT]%_type_scope [A]%_classical_set_scope 
-  [f] _ [x] _
-phant_funoK is transparent
-Expands to: Constant mathcomp.classical.functions.phant_funoK
-Declared in library mathcomp.classical.functions, line 480, characters 11-22
+join_functions_Bij_between_functions_Inject_and_functions_SurjFun is not universe polymorphic
+Arguments join_functions_Bij_between_functions_Inject_and_functions_SurjFun
+  [aT rT]%_type_scope [A B]%_classical_set_scope f
+join_functions_Bij_between_functions_Inject_and_functions_SurjFun is transparent
+Expands to: Constant
+            mathcomp.classical.functions.Bij.Exports.join_functions_Bij_between_functions_Inject_and_functions_SurjFun
+Declared in library mathcomp.classical.functions, line 371, characters 0-114
 </p><hr><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/classical/internal_Eqdep_dec.v#L156" target="_blank">Source code</a></span></span></span><span class="id"> :=</span><span class="gallina-kwd"> forall</span><span class="id"> </span><span id="P:153" class="id"><span name="P:153" class="id anchor tooltip">P<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/classical/internal_Eqdep_dec.v#L156" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="p:154" class="id"><span name="p:154" class="id anchor tooltip">p<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/classical/internal_Eqdep_dec.v#L156" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="x:155" class="id"><span name="x:155" class="id anchor tooltip">x<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/classical/internal_Eqdep_dec.v#L156" target="_blank">Source code</a></span></span></span><span class="id">,</span><span class="id"> </span><span id="ref:4926" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#Inj_dep_pair_on">Inj_dep_pair_on</a></span><span class="id"> </span><span id="ref:4942" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#P:153">P</a></span><span class="id"> </span><span id="ref:4944" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#p:154">p</a></span><span class="id"> </span><span id="ref:4946" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#x:155">x</a></span>.<br>
 <br>
 <span class="vernacular">Lemma</span><span class="id"> </span><span id="eq_dep_eq_on__inj_pair2_on" class="id"><span name="eq_dep_eq_on__inj_pair2_on" class="id anchor tooltip">eq_dep_eq_on__inj_pair2_on<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/classical/internal_Eqdep_dec.v#L158" target="_blank">Source code</a></span></span></span>&nbsp;(<span id="P:156" class="id"><span name="P:156" class="id anchor tooltip">P<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/classical/internal_Eqdep_dec.v#L158" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:4988" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#Eq_dec.Corollaries.U">U</a></span><span id="ref:4989" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"> -&gt;</a></span><span id="ref:4992" class="gallina-kwd"> </span><span class="gallina-kwd">Type</span>)&nbsp;(<span id="p:157" class="id"><span name="p:157" class="id anchor tooltip">p<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/classical/internal_Eqdep_dec.v#L158" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:5004" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#Eq_dec.Corollaries.U">U</a></span>)&nbsp;(<span id="x:158" class="id"><span name="x:158" class="id anchor tooltip">x<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/classical/internal_Eqdep_dec.v#L158" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:5012" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#P:156">P</a></span><span class="id"> </span><span id="ref:5014" class="id link"><a href="mathcomp.classical.internal_Eqdep_dec.html#p:157">p</a></span>)<span class="id"> :</span><br>
