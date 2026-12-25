@@ -5,7 +5,7 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <title>Module mathcomp.analysis.measure_theory.measurable_function</title>
-<meta name="description" content="Documentation of Coq module Mathcomp Analysis ad5cd75 2026.12.24-23:07">
+<meta name="description" content="Documentation of Coq module Mathcomp Analysis ad5cd75 2026.12.25-22:58">
 <link  rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css">
 <script src="https://cdn.jsdelivr.net/npm/markdown-it/dist/markdown-it.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/markdown-it-deflist/dist/markdown-it-deflist.min.js"></script>
@@ -76,7 +76,271 @@
 &nbsp;&nbsp;&nbsp;&nbsp;(<span id="D:5" class="id"><span name="D:5" class="id anchor tooltip">D<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/measure_theory/measurable_function.v#L36" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:1770" class="id link"><a href="mathcomp.classical.classical_sets.html#set">set</a></span><span class="id"> </span><span id="ref:1774" class="id link"><a href="mathcomp.analysis.measure_theory.measurable_function.html#T:3">T</a></span>)&nbsp;(<span id="f:6" class="id"><span name="f:6" class="id anchor tooltip">f<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/measure_theory/measurable_function.v#L36" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:1782" class="id link"><a href="mathcomp.analysis.measure_theory.measurable_function.html#T:3">T</a></span><span id="ref:1783" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"> -&gt;</a></span><span id="ref:1786" class="id"> </span><span id="ref:1787" class="id link"><a href="mathcomp.analysis.measure_theory.measurable_function.html#U:4">U</a></span>)<span class="id"> :=</span><br>
 &nbsp;&nbsp;<span id="ref:1795" class="id link"><a href="mathcomp.analysis.measure_theory.measurable_structure.html#measurable">measurable</a></span><span class="id"> </span><span id="ref:1806" class="id link"><a href="mathcomp.analysis.measure_theory.measurable_function.html#D:5">D</a></span><span id="ref:1807" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"> -&gt;</a></span><span id="ref:1810" class="gallina-kwd"> </span><span class="gallina-kwd">forall</span><span class="id"> </span><span id="Y:7" class="id"><span name="Y:7" class="id anchor tooltip">Y<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/measure_theory/measurable_function.v#L37" target="_blank">Source code</a></span></span></span><span class="id">,</span><span class="id"> </span><span id="ref:1821" class="id link"><a href="mathcomp.analysis.measure_theory.measurable_structure.html#measurable">measurable</a></span><span class="id"> </span><span id="ref:1832" class="id link"><a href="mathcomp.analysis.measure_theory.measurable_function.html#Y:7">Y</a></span><span id="ref:1833" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"> -&gt;</a></span><span id="ref:1836" class="id"> </span><span id="ref:1837" class="id link"><a href="mathcomp.analysis.measure_theory.measurable_structure.html#measurable">measurable</a></span>&nbsp;(<span id="ref:1849" class="id link"><a href="mathcomp.analysis.measure_theory.measurable_function.html#D:5">D</a></span><span id="ref:1850" class="id link"><a href="mathcomp.classical.classical_sets.html#c7636f45aa1745dbf533da3d408cece1"> `&amp;`</a></span><span id="ref:1854" class="id"> </span><span id="ref:1855" class="id link"><a href="mathcomp.analysis.measure_theory.measurable_function.html#f:6">f</a></span><span id="ref:1856" class="id link"><a href="mathcomp.classical.classical_sets.html#9017aea2311f0e1b346e16db298ca58c"> @^-1`</a></span><span id="ref:1862" class="id"> </span><span id="ref:1863" class="id link"><a href="mathcomp.analysis.measure_theory.measurable_function.html#Y:7">Y</a></span>).<br>
 <br>
-<span id="isMeasurableFun.phant_Build" class="id"><span id="isMeasurableFun" class="id"><span id="isMeasurableFun.isMeasurableFun.d" class="id"><span id="isMeasurableFun.measurable_funPT" class="id"><span id="isMeasurableFun.Exports" class="id"><span id="isMeasurableFun.phant_axioms" class="id"><span id="isMeasurableFun.axioms" class="id"><span id="isMeasurableFun.Build" class="id"><span id="isMeasurableFun" class="id"><span id="isMeasurableFun.isMeasurableFun.aT" class="id"><span id="isMeasurableFun.identity_builder" class="id"><span id="isMeasurableFun.isMeasurableFun.d'" class="id"><span id="isMeasurableFun.axioms_" class="id"><span id="isMeasurableFun.isMeasurableFun.f" class="id"><span id="isMeasurableFun.isMeasurableFun.rT" class="id"><span name="isMeasurableFun.phant_Build" class="hierarchy-builder anchor tooltip">HB<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><hr><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/measure_theory/measurable_function.v#L39" target="_blank">Source code</a></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span>.<span id="isMeasurableFun.phant_Build" class="id"><span id="isMeasurableFun" class="id"><span id="isMeasurableFun.isMeasurableFun.d" class="id"><span id="isMeasurableFun.measurable_funPT" class="id"><span id="isMeasurableFun.Exports" class="id"><span id="isMeasurableFun.phant_axioms" class="id"><span id="isMeasurableFun.axioms" class="id"><span id="isMeasurableFun.Build" class="id"><span id="isMeasurableFun" class="id"><span id="isMeasurableFun.isMeasurableFun.aT" class="id"><span id="isMeasurableFun.identity_builder" class="id"><span id="isMeasurableFun.isMeasurableFun.d'" class="id"><span id="isMeasurableFun.axioms_" class="id"><span id="isMeasurableFun.isMeasurableFun.f" class="id"><span id="isMeasurableFun.isMeasurableFun.rT" class="id"><span name="isMeasurableFun.phant_Build" class="id anchor tooltip">mixin<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><hr><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/measure_theory/measurable_function.v#L39" target="_blank">Source code</a></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span><span id="isMeasurableFun.phant_Build" class="id"><span id="isMeasurableFun" class="id"><span id="isMeasurableFun.isMeasurableFun.d" class="id"><span id="isMeasurableFun.measurable_funPT" class="id"><span id="isMeasurableFun.Exports" class="id"><span id="isMeasurableFun.phant_axioms" class="id"><span id="isMeasurableFun.axioms" class="id"><span id="isMeasurableFun.Build" class="id"><span id="isMeasurableFun" class="id"><span id="isMeasurableFun.isMeasurableFun.aT" class="id"><span id="isMeasurableFun.identity_builder" class="id"><span id="isMeasurableFun.isMeasurableFun.d'" class="id"><span id="isMeasurableFun.axioms_" class="id"><span id="isMeasurableFun.isMeasurableFun.f" class="id"><span id="isMeasurableFun.isMeasurableFun.rT" class="id"><span name="isMeasurableFun.phant_Build" class="vernacular anchor tooltip"> Record<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><hr><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/measure_theory/measurable_function.v#L39" target="_blank">Source code</a></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span><span id="isMeasurableFun.phant_Build" class="id"><span id="isMeasurableFun" class="id"><span id="isMeasurableFun.isMeasurableFun.d" class="id"><span id="isMeasurableFun.measurable_funPT" class="id"><span id="isMeasurableFun.Exports" class="id"><span id="isMeasurableFun.phant_axioms" class="id"><span id="isMeasurableFun.axioms" class="id"><span id="isMeasurableFun.Build" class="id"><span id="isMeasurableFun" class="id"><span id="isMeasurableFun.isMeasurableFun.aT" class="id"><span id="isMeasurableFun.identity_builder" class="id"><span id="isMeasurableFun.isMeasurableFun.d'" class="id"><span id="isMeasurableFun.axioms_" class="id"><span id="isMeasurableFun.isMeasurableFun.f" class="id"><span id="isMeasurableFun.isMeasurableFun.rT" class="id"><span name="isMeasurableFun.phant_Build" class="id anchor tooltip"> isMeasurableFun<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><hr><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/measure_theory/measurable_function.v#L39" target="_blank">Source code</a></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span><span id="isMeasurableFun.phant_Build" class="id"><span id="isMeasurableFun" class="id"><span id="isMeasurableFun.isMeasurableFun.d" class="id"><span id="isMeasurableFun.measurable_funPT" class="id"><span id="isMeasurableFun.Exports" class="id"><span id="isMeasurableFun.phant_axioms" class="id"><span id="isMeasurableFun.axioms" class="id"><span id="isMeasurableFun.Build" class="id"><span id="isMeasurableFun" class="id"><span id="isMeasurableFun.isMeasurableFun.aT" class="id"><span id="isMeasurableFun.identity_builder" class="id"><span id="isMeasurableFun.isMeasurableFun.d'" class="id"><span id="isMeasurableFun.axioms_" class="id"><span id="isMeasurableFun.isMeasurableFun.f" class="id"><span id="isMeasurableFun.isMeasurableFun.rT" class="id"><span name="isMeasurableFun.phant_Build" class="id anchor tooltip"> d<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><hr><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/measure_theory/measurable_function.v#L39" target="_blank">Source code</a></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span><span id="isMeasurableFun.phant_Build" class="id"><span id="isMeasurableFun" class="id"><span id="isMeasurableFun.isMeasurableFun.d" class="id"><span id="isMeasurableFun.measurable_funPT" class="id"><span id="isMeasurableFun.Exports" class="id"><span id="isMeasurableFun.phant_axioms" class="id"><span id="isMeasurableFun.axioms" class="id"><span id="isMeasurableFun.Build" class="id"><span id="isMeasurableFun" class="id"><span id="isMeasurableFun.isMeasurableFun.aT" class="id"><span id="isMeasurableFun.identity_builder" class="id"><span id="isMeasurableFun.isMeasurableFun.d'" class="id"><span id="isMeasurableFun.axioms_" class="id"><span id="isMeasurableFun.isMeasurableFun.f" class="id"><span id="isMeasurableFun.isMeasurableFun.rT" class="id"><span name="isMeasurableFun.phant_Build" class="id anchor tooltip"> d'<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><hr><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/measure_theory/measurable_function.v#L39" target="_blank">Source code</a></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span>&nbsp;(<span id="isMeasurableFun.phant_Build" class="id"><span id="isMeasurableFun" class="id"><span id="isMeasurableFun.isMeasurableFun.d" class="id"><span id="isMeasurableFun.measurable_funPT" class="id"><span id="isMeasurableFun.Exports" class="id"><span id="isMeasurableFun.phant_axioms" class="id"><span id="isMeasurableFun.axioms" class="id"><span id="isMeasurableFun.Build" class="id"><span id="isMeasurableFun" class="id"><span id="isMeasurableFun.isMeasurableFun.aT" class="id"><span id="isMeasurableFun.identity_builder" class="id"><span id="isMeasurableFun.isMeasurableFun.d'" class="id"><span id="isMeasurableFun.axioms_" class="id"><span id="isMeasurableFun.isMeasurableFun.f" class="id"><span id="isMeasurableFun.isMeasurableFun.rT" class="id"><span name="isMeasurableFun.phant_Build" class="id anchor tooltip">aT<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><hr><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/measure_theory/measurable_function.v#L39" target="_blank">Source code</a></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span><span id="isMeasurableFun.phant_Build" class="id"><span id="isMeasurableFun" class="id"><span id="isMeasurableFun.isMeasurableFun.d" class="id"><span id="isMeasurableFun.measurable_funPT" class="id"><span id="isMeasurableFun.Exports" class="id"><span id="isMeasurableFun.phant_axioms" class="id"><span id="isMeasurableFun.axioms" class="id"><span id="isMeasurableFun.Build" class="id"><span id="isMeasurableFun" class="id"><span id="isMeasurableFun.isMeasurableFun.aT" class="id"><span id="isMeasurableFun.identity_builder" class="id"><span id="isMeasurableFun.isMeasurableFun.d'" class="id"><span id="isMeasurableFun.axioms_" class="id"><span id="isMeasurableFun.isMeasurableFun.f" class="id"><span id="isMeasurableFun.isMeasurableFun.rT" class="id"><span name="isMeasurableFun.phant_Build" class="id anchor tooltip"> :<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><hr><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/measure_theory/measurable_function.v#L39" target="_blank">Source code</a></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span><span id="isMeasurableFun.phant_Build" class="id"><span id="isMeasurableFun" class="id"><span id="isMeasurableFun.isMeasurableFun.d" class="id"><span id="isMeasurableFun.measurable_funPT" class="id"><span id="isMeasurableFun.Exports" class="id"><span id="isMeasurableFun.phant_axioms" class="id"><span id="isMeasurableFun.axioms" class="id"><span id="isMeasurableFun.Build" class="id"><span id="isMeasurableFun" class="id"><span id="isMeasurableFun.isMeasurableFun.aT" class="id"><span id="isMeasurableFun.identity_builder" class="id"><span id="isMeasurableFun.isMeasurableFun.d'" class="id"><span id="isMeasurableFun.axioms_" class="id"><span id="isMeasurableFun.isMeasurableFun.f" class="id"><span id="isMeasurableFun.isMeasurableFun.rT" class="id"><span name="isMeasurableFun.phant_Build" class="id anchor tooltip"> sigmaRingType<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><hr><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/measure_theory/measurable_function.v#L39" target="_blank">Source code</a></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span><span class="id"> </span><span id="ref:1925" class="id link"><a href="mathcomp.analysis.measure_theory.measurable_function.html#d:8">d</a></span>)&nbsp;(<span class="id">rT</span><span class="id"> :</span><span class="id"> </span><span id="ref:1934" class="id link"><a href="mathcomp.analysis.measure_theory.measurable_structure.html#SigmaRing.Exports.sigmaRingType">sigmaRingType</a></span><span class="id"> </span><span id="ref:1948" class="id link"><a href="mathcomp.analysis.measure_theory.measurable_function.html#d':9">d'</a></span>)<br>
+<span id="isMeasurableFun.phant_Build" class="id"><span id="isMeasurableFun" class="id"><span id="isMeasurableFun.isMeasurableFun.d" class="id"><span id="isMeasurableFun.measurable_funPT" class="id"><span id="isMeasurableFun.Exports" class="id"><span id="isMeasurableFun.phant_axioms" class="id"><span id="isMeasurableFun.axioms" class="id"><span id="isMeasurableFun.Build" class="id"><span id="isMeasurableFun" class="id"><span id="isMeasurableFun.isMeasurableFun.aT" class="id"><span id="isMeasurableFun.identity_builder" class="id"><span id="isMeasurableFun.isMeasurableFun.d'" class="id"><span id="isMeasurableFun.axioms_" class="id"><span id="isMeasurableFun.isMeasurableFun.f" class="id"><span id="isMeasurableFun.isMeasurableFun.rT" class="id"><span name="isMeasurableFun.phant_Build" class="hierarchy-builder anchor tooltip">HB<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><hr><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/measure_theory/measurable_function.v#L39" target="_blank">Source code</a></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span>.<span id="isMeasurableFun.phant_Build" class="id"><span id="isMeasurableFun" class="id"><span id="isMeasurableFun.isMeasurableFun.d" class="id"><span id="isMeasurableFun.measurable_funPT" class="id"><span id="isMeasurableFun.Exports" class="id"><span id="isMeasurableFun.phant_axioms" class="id"><span id="isMeasurableFun.axioms" class="id"><span id="isMeasurableFun.Build" class="id"><span id="isMeasurableFun" class="id"><span id="isMeasurableFun.isMeasurableFun.aT" class="id"><span id="isMeasurableFun.identity_builder" class="id"><span id="isMeasurableFun.isMeasurableFun.d'" class="id"><span id="isMeasurableFun.axioms_" class="id"><span id="isMeasurableFun.isMeasurableFun.f" class="id"><span id="isMeasurableFun.isMeasurableFun.rT" class="id"><span name="isMeasurableFun.phant_Build" class="id anchor tooltip">mixin<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>isPath.phant_axioms :
+forall [d : filter_display] [i : bpTopologicalType d] 
+  [d' : filter_display] [T : topologicalType d'],
+T -&gt;
+T -&gt;
+forall [f : i -&gt; T] [m : isContinuous.axioms_ d i d' T f]
+  [d0 : filter_display] [X : nbhsType d0] [d'0 : filter_display]
+  [Y : nbhsType d'0] [flocal : X -&gt; Y],
+unify (X -&gt; Y) (i -&gt; T) flocal f nomsg -&gt;
+forall [s : continuousType X Y],
+unify (X -&gt; Y) (X -&gt; Y) flocal s (is_not_canonically_a (continuousType X Y)) -&gt;
+forall [c : Continuous.axioms_ (X:=X) (Y:=Y) flocal],
+unify (continuousType X Y) (continuousType X Y) s
+  {| Continuous.sort := flocal; Continuous.class := c |} nomsg -&gt;
+forall [m0 : isContinuous.axioms_ d0 X d'0 Y flocal],
+unify (isContinuous.axioms_ d0 X d'0 Y flocal)
+  (isContinuous.axioms_ d i d' T f) m0 m nomsg -&gt;
+unify (Continuous.axioms_ (X:=X) (Y:=Y) flocal)
+  (Continuous.axioms_ (X:=X) (Y:=Y) flocal)
+  {| Continuous.topology_structure_isContinuous_mixin := m0 |} c nomsg -&gt;
+Type
+
+isPath.phant_axioms is not universe polymorphic
+Arguments isPath.phant_axioms [d]%_fdisp_scope [i] 
+  [d']%_fdisp_scope [T] x y [f]%_function_scope [m] 
+  [d0]%_fdisp_scope [X] [d'0]%_fdisp_scope [Y] [flocal]%_function_scope
+  unif_arbitrary [s] unif_arbitrary0 [c] unif_arbitrary1 
+  [m0] unif_arbitrary2 unif_arbitrary3
+isPath.phant_axioms is transparent
+Expands to: Constant
+            mathcomp.analysis.homotopy_theory.continuous_path.isPath.phant_axioms
+Declared in
+library mathcomp.analysis.homotopy_theory.continuous_path, line 45, characters 0-197
+</p><hr><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/measure_theory/measurable_function.v#L39" target="_blank">Source code</a></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span><span id="isMeasurableFun.phant_Build" class="id"><span id="isMeasurableFun" class="id"><span id="isMeasurableFun.isMeasurableFun.d" class="id"><span id="isMeasurableFun.measurable_funPT" class="id"><span id="isMeasurableFun.Exports" class="id"><span id="isMeasurableFun.phant_axioms" class="id"><span id="isMeasurableFun.axioms" class="id"><span id="isMeasurableFun.Build" class="id"><span id="isMeasurableFun" class="id"><span id="isMeasurableFun.isMeasurableFun.aT" class="id"><span id="isMeasurableFun.identity_builder" class="id"><span id="isMeasurableFun.isMeasurableFun.d'" class="id"><span id="isMeasurableFun.axioms_" class="id"><span id="isMeasurableFun.isMeasurableFun.f" class="id"><span id="isMeasurableFun.isMeasurableFun.rT" class="id"><span name="isMeasurableFun.phant_Build" class="vernacular anchor tooltip"> Record<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>isPath.phant_axioms :
+forall [d : filter_display] [i : bpTopologicalType d] 
+  [d' : filter_display] [T : topologicalType d'],
+T -&gt;
+T -&gt;
+forall [f : i -&gt; T] [m : isContinuous.axioms_ d i d' T f]
+  [d0 : filter_display] [X : nbhsType d0] [d'0 : filter_display]
+  [Y : nbhsType d'0] [flocal : X -&gt; Y],
+unify (X -&gt; Y) (i -&gt; T) flocal f nomsg -&gt;
+forall [s : continuousType X Y],
+unify (X -&gt; Y) (X -&gt; Y) flocal s (is_not_canonically_a (continuousType X Y)) -&gt;
+forall [c : Continuous.axioms_ (X:=X) (Y:=Y) flocal],
+unify (continuousType X Y) (continuousType X Y) s
+  {| Continuous.sort := flocal; Continuous.class := c |} nomsg -&gt;
+forall [m0 : isContinuous.axioms_ d0 X d'0 Y flocal],
+unify (isContinuous.axioms_ d0 X d'0 Y flocal)
+  (isContinuous.axioms_ d i d' T f) m0 m nomsg -&gt;
+unify (Continuous.axioms_ (X:=X) (Y:=Y) flocal)
+  (Continuous.axioms_ (X:=X) (Y:=Y) flocal)
+  {| Continuous.topology_structure_isContinuous_mixin := m0 |} c nomsg -&gt;
+Type
+
+isPath.phant_axioms is not universe polymorphic
+Arguments isPath.phant_axioms [d]%_fdisp_scope [i] 
+  [d']%_fdisp_scope [T] x y [f]%_function_scope [m] 
+  [d0]%_fdisp_scope [X] [d'0]%_fdisp_scope [Y] [flocal]%_function_scope
+  unif_arbitrary [s] unif_arbitrary0 [c] unif_arbitrary1 
+  [m0] unif_arbitrary2 unif_arbitrary3
+isPath.phant_axioms is transparent
+Expands to: Constant
+            mathcomp.analysis.homotopy_theory.continuous_path.isPath.phant_axioms
+Declared in
+library mathcomp.analysis.homotopy_theory.continuous_path, line 45, characters 0-197
+</p><hr><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/measure_theory/measurable_function.v#L39" target="_blank">Source code</a></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span><span id="isMeasurableFun.phant_Build" class="id"><span id="isMeasurableFun" class="id"><span id="isMeasurableFun.isMeasurableFun.d" class="id"><span id="isMeasurableFun.measurable_funPT" class="id"><span id="isMeasurableFun.Exports" class="id"><span id="isMeasurableFun.phant_axioms" class="id"><span id="isMeasurableFun.axioms" class="id"><span id="isMeasurableFun.Build" class="id"><span id="isMeasurableFun" class="id"><span id="isMeasurableFun.isMeasurableFun.aT" class="id"><span id="isMeasurableFun.identity_builder" class="id"><span id="isMeasurableFun.isMeasurableFun.d'" class="id"><span id="isMeasurableFun.axioms_" class="id"><span id="isMeasurableFun.isMeasurableFun.f" class="id"><span id="isMeasurableFun.isMeasurableFun.rT" class="id"><span name="isMeasurableFun.phant_Build" class="id anchor tooltip"> isMeasurableFun<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>isPath.phant_axioms :
+forall [d : filter_display] [i : bpTopologicalType d] 
+  [d' : filter_display] [T : topologicalType d'],
+T -&gt;
+T -&gt;
+forall [f : i -&gt; T] [m : isContinuous.axioms_ d i d' T f]
+  [d0 : filter_display] [X : nbhsType d0] [d'0 : filter_display]
+  [Y : nbhsType d'0] [flocal : X -&gt; Y],
+unify (X -&gt; Y) (i -&gt; T) flocal f nomsg -&gt;
+forall [s : continuousType X Y],
+unify (X -&gt; Y) (X -&gt; Y) flocal s (is_not_canonically_a (continuousType X Y)) -&gt;
+forall [c : Continuous.axioms_ (X:=X) (Y:=Y) flocal],
+unify (continuousType X Y) (continuousType X Y) s
+  {| Continuous.sort := flocal; Continuous.class := c |} nomsg -&gt;
+forall [m0 : isContinuous.axioms_ d0 X d'0 Y flocal],
+unify (isContinuous.axioms_ d0 X d'0 Y flocal)
+  (isContinuous.axioms_ d i d' T f) m0 m nomsg -&gt;
+unify (Continuous.axioms_ (X:=X) (Y:=Y) flocal)
+  (Continuous.axioms_ (X:=X) (Y:=Y) flocal)
+  {| Continuous.topology_structure_isContinuous_mixin := m0 |} c nomsg -&gt;
+Type
+
+isPath.phant_axioms is not universe polymorphic
+Arguments isPath.phant_axioms [d]%_fdisp_scope [i] 
+  [d']%_fdisp_scope [T] x y [f]%_function_scope [m] 
+  [d0]%_fdisp_scope [X] [d'0]%_fdisp_scope [Y] [flocal]%_function_scope
+  unif_arbitrary [s] unif_arbitrary0 [c] unif_arbitrary1 
+  [m0] unif_arbitrary2 unif_arbitrary3
+isPath.phant_axioms is transparent
+Expands to: Constant
+            mathcomp.analysis.homotopy_theory.continuous_path.isPath.phant_axioms
+Declared in
+library mathcomp.analysis.homotopy_theory.continuous_path, line 45, characters 0-197
+</p><hr><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/measure_theory/measurable_function.v#L39" target="_blank">Source code</a></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span><span id="isMeasurableFun.phant_Build" class="id"><span id="isMeasurableFun" class="id"><span id="isMeasurableFun.isMeasurableFun.d" class="id"><span id="isMeasurableFun.measurable_funPT" class="id"><span id="isMeasurableFun.Exports" class="id"><span id="isMeasurableFun.phant_axioms" class="id"><span id="isMeasurableFun.axioms" class="id"><span id="isMeasurableFun.Build" class="id"><span id="isMeasurableFun" class="id"><span id="isMeasurableFun.isMeasurableFun.aT" class="id"><span id="isMeasurableFun.identity_builder" class="id"><span id="isMeasurableFun.isMeasurableFun.d'" class="id"><span id="isMeasurableFun.axioms_" class="id"><span id="isMeasurableFun.isMeasurableFun.f" class="id"><span id="isMeasurableFun.isMeasurableFun.rT" class="id"><span name="isMeasurableFun.phant_Build" class="id anchor tooltip"> d<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>isPath.phant_axioms :
+forall [d : filter_display] [i : bpTopologicalType d] 
+  [d' : filter_display] [T : topologicalType d'],
+T -&gt;
+T -&gt;
+forall [f : i -&gt; T] [m : isContinuous.axioms_ d i d' T f]
+  [d0 : filter_display] [X : nbhsType d0] [d'0 : filter_display]
+  [Y : nbhsType d'0] [flocal : X -&gt; Y],
+unify (X -&gt; Y) (i -&gt; T) flocal f nomsg -&gt;
+forall [s : continuousType X Y],
+unify (X -&gt; Y) (X -&gt; Y) flocal s (is_not_canonically_a (continuousType X Y)) -&gt;
+forall [c : Continuous.axioms_ (X:=X) (Y:=Y) flocal],
+unify (continuousType X Y) (continuousType X Y) s
+  {| Continuous.sort := flocal; Continuous.class := c |} nomsg -&gt;
+forall [m0 : isContinuous.axioms_ d0 X d'0 Y flocal],
+unify (isContinuous.axioms_ d0 X d'0 Y flocal)
+  (isContinuous.axioms_ d i d' T f) m0 m nomsg -&gt;
+unify (Continuous.axioms_ (X:=X) (Y:=Y) flocal)
+  (Continuous.axioms_ (X:=X) (Y:=Y) flocal)
+  {| Continuous.topology_structure_isContinuous_mixin := m0 |} c nomsg -&gt;
+Type
+
+isPath.phant_axioms is not universe polymorphic
+Arguments isPath.phant_axioms [d]%_fdisp_scope [i] 
+  [d']%_fdisp_scope [T] x y [f]%_function_scope [m] 
+  [d0]%_fdisp_scope [X] [d'0]%_fdisp_scope [Y] [flocal]%_function_scope
+  unif_arbitrary [s] unif_arbitrary0 [c] unif_arbitrary1 
+  [m0] unif_arbitrary2 unif_arbitrary3
+isPath.phant_axioms is transparent
+Expands to: Constant
+            mathcomp.analysis.homotopy_theory.continuous_path.isPath.phant_axioms
+Declared in
+library mathcomp.analysis.homotopy_theory.continuous_path, line 45, characters 0-197
+</p><hr><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/measure_theory/measurable_function.v#L39" target="_blank">Source code</a></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span><span id="isMeasurableFun.phant_Build" class="id"><span id="isMeasurableFun" class="id"><span id="isMeasurableFun.isMeasurableFun.d" class="id"><span id="isMeasurableFun.measurable_funPT" class="id"><span id="isMeasurableFun.Exports" class="id"><span id="isMeasurableFun.phant_axioms" class="id"><span id="isMeasurableFun.axioms" class="id"><span id="isMeasurableFun.Build" class="id"><span id="isMeasurableFun" class="id"><span id="isMeasurableFun.isMeasurableFun.aT" class="id"><span id="isMeasurableFun.identity_builder" class="id"><span id="isMeasurableFun.isMeasurableFun.d'" class="id"><span id="isMeasurableFun.axioms_" class="id"><span id="isMeasurableFun.isMeasurableFun.f" class="id"><span id="isMeasurableFun.isMeasurableFun.rT" class="id"><span name="isMeasurableFun.phant_Build" class="id anchor tooltip"> d'<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>isPath.phant_axioms :
+forall [d : filter_display] [i : bpTopologicalType d] 
+  [d' : filter_display] [T : topologicalType d'],
+T -&gt;
+T -&gt;
+forall [f : i -&gt; T] [m : isContinuous.axioms_ d i d' T f]
+  [d0 : filter_display] [X : nbhsType d0] [d'0 : filter_display]
+  [Y : nbhsType d'0] [flocal : X -&gt; Y],
+unify (X -&gt; Y) (i -&gt; T) flocal f nomsg -&gt;
+forall [s : continuousType X Y],
+unify (X -&gt; Y) (X -&gt; Y) flocal s (is_not_canonically_a (continuousType X Y)) -&gt;
+forall [c : Continuous.axioms_ (X:=X) (Y:=Y) flocal],
+unify (continuousType X Y) (continuousType X Y) s
+  {| Continuous.sort := flocal; Continuous.class := c |} nomsg -&gt;
+forall [m0 : isContinuous.axioms_ d0 X d'0 Y flocal],
+unify (isContinuous.axioms_ d0 X d'0 Y flocal)
+  (isContinuous.axioms_ d i d' T f) m0 m nomsg -&gt;
+unify (Continuous.axioms_ (X:=X) (Y:=Y) flocal)
+  (Continuous.axioms_ (X:=X) (Y:=Y) flocal)
+  {| Continuous.topology_structure_isContinuous_mixin := m0 |} c nomsg -&gt;
+Type
+
+isPath.phant_axioms is not universe polymorphic
+Arguments isPath.phant_axioms [d]%_fdisp_scope [i] 
+  [d']%_fdisp_scope [T] x y [f]%_function_scope [m] 
+  [d0]%_fdisp_scope [X] [d'0]%_fdisp_scope [Y] [flocal]%_function_scope
+  unif_arbitrary [s] unif_arbitrary0 [c] unif_arbitrary1 
+  [m0] unif_arbitrary2 unif_arbitrary3
+isPath.phant_axioms is transparent
+Expands to: Constant
+            mathcomp.analysis.homotopy_theory.continuous_path.isPath.phant_axioms
+Declared in
+library mathcomp.analysis.homotopy_theory.continuous_path, line 45, characters 0-197
+</p><hr><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/measure_theory/measurable_function.v#L39" target="_blank">Source code</a></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span>&nbsp;(<span id="isMeasurableFun.phant_Build" class="id"><span id="isMeasurableFun" class="id"><span id="isMeasurableFun.isMeasurableFun.d" class="id"><span id="isMeasurableFun.measurable_funPT" class="id"><span id="isMeasurableFun.Exports" class="id"><span id="isMeasurableFun.phant_axioms" class="id"><span id="isMeasurableFun.axioms" class="id"><span id="isMeasurableFun.Build" class="id"><span id="isMeasurableFun" class="id"><span id="isMeasurableFun.isMeasurableFun.aT" class="id"><span id="isMeasurableFun.identity_builder" class="id"><span id="isMeasurableFun.isMeasurableFun.d'" class="id"><span id="isMeasurableFun.axioms_" class="id"><span id="isMeasurableFun.isMeasurableFun.f" class="id"><span id="isMeasurableFun.isMeasurableFun.rT" class="id"><span name="isMeasurableFun.phant_Build" class="id anchor tooltip">aT<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>isPath.phant_axioms :
+forall [d : filter_display] [i : bpTopologicalType d] 
+  [d' : filter_display] [T : topologicalType d'],
+T -&gt;
+T -&gt;
+forall [f : i -&gt; T] [m : isContinuous.axioms_ d i d' T f]
+  [d0 : filter_display] [X : nbhsType d0] [d'0 : filter_display]
+  [Y : nbhsType d'0] [flocal : X -&gt; Y],
+unify (X -&gt; Y) (i -&gt; T) flocal f nomsg -&gt;
+forall [s : continuousType X Y],
+unify (X -&gt; Y) (X -&gt; Y) flocal s (is_not_canonically_a (continuousType X Y)) -&gt;
+forall [c : Continuous.axioms_ (X:=X) (Y:=Y) flocal],
+unify (continuousType X Y) (continuousType X Y) s
+  {| Continuous.sort := flocal; Continuous.class := c |} nomsg -&gt;
+forall [m0 : isContinuous.axioms_ d0 X d'0 Y flocal],
+unify (isContinuous.axioms_ d0 X d'0 Y flocal)
+  (isContinuous.axioms_ d i d' T f) m0 m nomsg -&gt;
+unify (Continuous.axioms_ (X:=X) (Y:=Y) flocal)
+  (Continuous.axioms_ (X:=X) (Y:=Y) flocal)
+  {| Continuous.topology_structure_isContinuous_mixin := m0 |} c nomsg -&gt;
+Type
+
+isPath.phant_axioms is not universe polymorphic
+Arguments isPath.phant_axioms [d]%_fdisp_scope [i] 
+  [d']%_fdisp_scope [T] x y [f]%_function_scope [m] 
+  [d0]%_fdisp_scope [X] [d'0]%_fdisp_scope [Y] [flocal]%_function_scope
+  unif_arbitrary [s] unif_arbitrary0 [c] unif_arbitrary1 
+  [m0] unif_arbitrary2 unif_arbitrary3
+isPath.phant_axioms is transparent
+Expands to: Constant
+            mathcomp.analysis.homotopy_theory.continuous_path.isPath.phant_axioms
+Declared in
+library mathcomp.analysis.homotopy_theory.continuous_path, line 45, characters 0-197
+</p><hr><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/measure_theory/measurable_function.v#L39" target="_blank">Source code</a></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span><span id="isMeasurableFun.phant_Build" class="id"><span id="isMeasurableFun" class="id"><span id="isMeasurableFun.isMeasurableFun.d" class="id"><span id="isMeasurableFun.measurable_funPT" class="id"><span id="isMeasurableFun.Exports" class="id"><span id="isMeasurableFun.phant_axioms" class="id"><span id="isMeasurableFun.axioms" class="id"><span id="isMeasurableFun.Build" class="id"><span id="isMeasurableFun" class="id"><span id="isMeasurableFun.isMeasurableFun.aT" class="id"><span id="isMeasurableFun.identity_builder" class="id"><span id="isMeasurableFun.isMeasurableFun.d'" class="id"><span id="isMeasurableFun.axioms_" class="id"><span id="isMeasurableFun.isMeasurableFun.f" class="id"><span id="isMeasurableFun.isMeasurableFun.rT" class="id"><span name="isMeasurableFun.phant_Build" class="id anchor tooltip"> :<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>isPath.phant_axioms :
+forall [d : filter_display] [i : bpTopologicalType d] 
+  [d' : filter_display] [T : topologicalType d'],
+T -&gt;
+T -&gt;
+forall [f : i -&gt; T] [m : isContinuous.axioms_ d i d' T f]
+  [d0 : filter_display] [X : nbhsType d0] [d'0 : filter_display]
+  [Y : nbhsType d'0] [flocal : X -&gt; Y],
+unify (X -&gt; Y) (i -&gt; T) flocal f nomsg -&gt;
+forall [s : continuousType X Y],
+unify (X -&gt; Y) (X -&gt; Y) flocal s (is_not_canonically_a (continuousType X Y)) -&gt;
+forall [c : Continuous.axioms_ (X:=X) (Y:=Y) flocal],
+unify (continuousType X Y) (continuousType X Y) s
+  {| Continuous.sort := flocal; Continuous.class := c |} nomsg -&gt;
+forall [m0 : isContinuous.axioms_ d0 X d'0 Y flocal],
+unify (isContinuous.axioms_ d0 X d'0 Y flocal)
+  (isContinuous.axioms_ d i d' T f) m0 m nomsg -&gt;
+unify (Continuous.axioms_ (X:=X) (Y:=Y) flocal)
+  (Continuous.axioms_ (X:=X) (Y:=Y) flocal)
+  {| Continuous.topology_structure_isContinuous_mixin := m0 |} c nomsg -&gt;
+Type
+
+isPath.phant_axioms is not universe polymorphic
+Arguments isPath.phant_axioms [d]%_fdisp_scope [i] 
+  [d']%_fdisp_scope [T] x y [f]%_function_scope [m] 
+  [d0]%_fdisp_scope [X] [d'0]%_fdisp_scope [Y] [flocal]%_function_scope
+  unif_arbitrary [s] unif_arbitrary0 [c] unif_arbitrary1 
+  [m0] unif_arbitrary2 unif_arbitrary3
+isPath.phant_axioms is transparent
+Expands to: Constant
+            mathcomp.analysis.homotopy_theory.continuous_path.isPath.phant_axioms
+Declared in
+library mathcomp.analysis.homotopy_theory.continuous_path, line 45, characters 0-197
+</p><hr><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/measure_theory/measurable_function.v#L39" target="_blank">Source code</a></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span><span id="isMeasurableFun.phant_Build" class="id"><span id="isMeasurableFun" class="id"><span id="isMeasurableFun.isMeasurableFun.d" class="id"><span id="isMeasurableFun.measurable_funPT" class="id"><span id="isMeasurableFun.Exports" class="id"><span id="isMeasurableFun.phant_axioms" class="id"><span id="isMeasurableFun.axioms" class="id"><span id="isMeasurableFun.Build" class="id"><span id="isMeasurableFun" class="id"><span id="isMeasurableFun.isMeasurableFun.aT" class="id"><span id="isMeasurableFun.identity_builder" class="id"><span id="isMeasurableFun.isMeasurableFun.d'" class="id"><span id="isMeasurableFun.axioms_" class="id"><span id="isMeasurableFun.isMeasurableFun.f" class="id"><span id="isMeasurableFun.isMeasurableFun.rT" class="id"><span name="isMeasurableFun.phant_Build" class="id anchor tooltip"> sigmaRingType<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>isPath.phant_axioms :
+forall [d : filter_display] [i : bpTopologicalType d] 
+  [d' : filter_display] [T : topologicalType d'],
+T -&gt;
+T -&gt;
+forall [f : i -&gt; T] [m : isContinuous.axioms_ d i d' T f]
+  [d0 : filter_display] [X : nbhsType d0] [d'0 : filter_display]
+  [Y : nbhsType d'0] [flocal : X -&gt; Y],
+unify (X -&gt; Y) (i -&gt; T) flocal f nomsg -&gt;
+forall [s : continuousType X Y],
+unify (X -&gt; Y) (X -&gt; Y) flocal s (is_not_canonically_a (continuousType X Y)) -&gt;
+forall [c : Continuous.axioms_ (X:=X) (Y:=Y) flocal],
+unify (continuousType X Y) (continuousType X Y) s
+  {| Continuous.sort := flocal; Continuous.class := c |} nomsg -&gt;
+forall [m0 : isContinuous.axioms_ d0 X d'0 Y flocal],
+unify (isContinuous.axioms_ d0 X d'0 Y flocal)
+  (isContinuous.axioms_ d i d' T f) m0 m nomsg -&gt;
+unify (Continuous.axioms_ (X:=X) (Y:=Y) flocal)
+  (Continuous.axioms_ (X:=X) (Y:=Y) flocal)
+  {| Continuous.topology_structure_isContinuous_mixin := m0 |} c nomsg -&gt;
+Type
+
+isPath.phant_axioms is not universe polymorphic
+Arguments isPath.phant_axioms [d]%_fdisp_scope [i] 
+  [d']%_fdisp_scope [T] x y [f]%_function_scope [m] 
+  [d0]%_fdisp_scope [X] [d'0]%_fdisp_scope [Y] [flocal]%_function_scope
+  unif_arbitrary [s] unif_arbitrary0 [c] unif_arbitrary1 
+  [m0] unif_arbitrary2 unif_arbitrary3
+isPath.phant_axioms is transparent
+Expands to: Constant
+            mathcomp.analysis.homotopy_theory.continuous_path.isPath.phant_axioms
+Declared in
+library mathcomp.analysis.homotopy_theory.continuous_path, line 45, characters 0-197
+</p><hr><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/measure_theory/measurable_function.v#L39" target="_blank">Source code</a></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span><span class="id"> </span><span id="ref:1925" class="id link"><a href="mathcomp.analysis.measure_theory.measurable_function.html#d:8">d</a></span>)&nbsp;(<span class="id">rT</span><span class="id"> :</span><span class="id"> </span><span id="ref:1934" class="id link"><a href="mathcomp.analysis.measure_theory.measurable_structure.html#SigmaRing.Exports.sigmaRingType">sigmaRingType</a></span><span class="id"> </span><span id="ref:1948" class="id link"><a href="mathcomp.analysis.measure_theory.measurable_function.html#d':9">d'</a></span>)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;(<span class="id">f</span><span class="id"> :</span><span class="id"> </span><span id="ref:1961" class="id link"><a href="mathcomp.analysis.measure_theory.measurable_function.html#aT:10">aT</a></span><span id="ref:1963" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"> -&gt;</a></span><span id="ref:1966" class="id"> </span><span id="ref:1967" class="id link"><a href="mathcomp.analysis.measure_theory.measurable_function.html#rT:11">rT</a></span>)<span class="id"> :=</span><span class="id"> {</span><br>
 &nbsp;&nbsp;<span class="id">measurable_funPT</span><span class="id"> :</span><span class="id"> </span><span id="ref:1997" class="id link"><a href="mathcomp.analysis.measure_theory.measurable_function.html#measurable_fun">measurable_fun</a></span><span class="id"> </span><span id="ref:2012" class="id link"><a href="mathcomp.classical.classical_sets.html#36b9f1631384d2c3b944cb9d5855cd98">[set:</a></span><span id="ref:2017" class="id"> </span><span id="ref:2018" class="id link"><a href="mathcomp.analysis.measure_theory.measurable_function.html#aT:10">aT</a></span><span id="ref:2020" class="id link"><a href="mathcomp.classical.classical_sets.html#36b9f1631384d2c3b944cb9d5855cd98">]</a></span><span class="id"> </span><span id="ref:2022" class="id link"><a href="mathcomp.analysis.measure_theory.measurable_function.html#f:12">f</a></span><br>
 <span class="id">}</span>.<br>
@@ -113,14 +377,59 @@ Qed.</div></details>
 <div class="block section">
 <span class="vernacular">Section mfun_pred.</span><br>
 <span class="vernacular">Context</span><span class="id"> {</span><span id="mfun_pred.d" class="id"><span name="mfun_pred.d" class="id anchor tooltip">d<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/measure_theory/measurable_function.v#L67" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="mfun_pred.d'" class="id"><span name="mfun_pred.d'" class="id anchor tooltip">d'<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/measure_theory/measurable_function.v#L67" target="_blank">Source code</a></span></span></span><span class="id">}</span><span class="id"> {</span><span id="mfun_pred.aT" class="id"><span name="mfun_pred.aT" class="id anchor tooltip">aT<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/measure_theory/measurable_function.v#L67" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:3005" class="id link"><a href="mathcomp.analysis.measure_theory.measurable_structure.html#SigmaRing.Exports.sigmaRingType">sigmaRingType</a></span><span class="id"> </span><span id="ref:3019" class="id link"><a href="mathcomp.analysis.measure_theory.measurable_function.html#d:37">d</a></span><span class="id">}</span><span class="id"> {</span><span id="mfun_pred.rT" class="id"><span name="mfun_pred.rT" class="id anchor tooltip">rT<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/measure_theory/measurable_function.v#L67" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:3028" class="id link"><a href="mathcomp.analysis.measure_theory.measurable_structure.html#SigmaRing.Exports.sigmaRingType">sigmaRingType</a></span><span class="id"> </span><span id="ref:3042" class="id link"><a href="mathcomp.analysis.measure_theory.measurable_function.html#d':38">d'</a></span><span class="id">}</span>.<br>
-<span class="vernacular">Definition</span><span class="id"> </span><span id="mfun" class="id"><span name="mfun" class="id anchor tooltip">mfun<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><hr>Used by
+<span class="vernacular">Definition</span><span class="id"> </span><span id="mfun" class="id"><span name="mfun" class="id anchor tooltip">mfun<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>reparameterize :
+forall {d1 : filter_display} {T : topologicalType d1} 
+  {d2 : filter_display} [i : bpTopologicalType d2] 
+  {d3 : filter_display} [j : bpTopologicalType d3] 
+  [x y : T],
+{path i from x to y in T} -&gt; {path j from zero to one in i} -&gt; j -&gt; T
+
+reparameterize is not universe polymorphic
+Arguments reparameterize {d1}%_fdisp_scope {T} {d2}%_fdisp_scope 
+  [i] {d3}%_fdisp_scope [j x y] f phi x
+reparameterize is transparent
+Expands to: Constant
+            mathcomp.analysis.homotopy_theory.continuous_path.reparameterize
+Declared in
+library mathcomp.analysis.homotopy_theory.continuous_path, line 119, characters 11-25
+</p><hr>Used by
 <ul><li><details><summary>mathcomp.analysis.lebesgue_integral_theory.simple_functions</summary><ul><li><a href="mathcomp.analysis.lebesgue_integral_theory.simple_functions.html#ref:5555">sub_sfun_mfun 5555</a></li><li><a href="mathcomp.analysis.lebesgue_integral_theory.simple_functions.html#ref:5391">sfun 5391</a></li></ul></details></li><li><details><summary>mathcomp.analysis.real_measure.measurable_realfun</summary><ul><li><a href="mathcomp.analysis.real_measure.measurable_realfun.html#ref:38092">measurable_function_mfun__canonical__Algebra_OppClosed 38092</a></li><li><a href="mathcomp.analysis.real_measure.measurable_realfun.html#ref:37888">mfun_subring_closed 37888</a></li></ul></details></li><li><details><summary>mathcomp.analysis.hoelder</summary><ul><li><a href="mathcomp.analysis.hoelder.html#ref:40920">Lfun_submod_closed 40920</a></li><li><a href="mathcomp.analysis.hoelder.html#ref:37056">sub_Lfun_mfun 37056</a></li><li><a href="mathcomp.analysis.hoelder.html#ref:36893">Lfun 36893</a></li><li><a href="mathcomp.analysis.hoelder.html#ref:36502">measurable_function_mfun__canonical__GRing_SubmodClosed 36502</a></li><li><a href="mathcomp.analysis.hoelder.html#ref:36359">mfun_scaler_closed 36359</a></li><li><a href="mathcomp.analysis.hoelder.html#ref:36248">mfunP 36248</a></li></ul></details></li></ul><hr><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/measure_theory/measurable_function.v#L68" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:3065" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.ssr.ssrbool.html#64f8873130736b599801d4930af00e74">{pred</a></span><span id="ref:3070" class="id"> </span><span id="ref:3071" class="id link"><a href="mathcomp.analysis.measure_theory.measurable_function.html#mfun_pred.aT">aT</a></span><span id="ref:3073" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"> -&gt;</a></span><span id="ref:3076" class="id"> </span><span id="ref:3077" class="id link"><a href="mathcomp.analysis.measure_theory.measurable_function.html#mfun_pred.rT">rT</a></span><span id="ref:3079" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.ssr.ssrbool.html#64f8873130736b599801d4930af00e74">}</a></span><span class="id"> :=</span><span class="id"> </span><span id="ref:3084" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.ssr.ssrbool.html#mem">mem</a></span><span class="id"> </span><span id="ref:3088" class="id link"><a href="mathcomp.classical.classical_sets.html#075f2dd209aa707f1415a58a026b96d9">[set</a></span><span id="ref:3092" class="id"> </span><span id="f:41" class="id"><span name="f:41" class="id anchor tooltip">f<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/measure_theory/measurable_function.v#L68" target="_blank">Source code</a></span></span></span><span id="ref:3094" class="id link"><a href="mathcomp.classical.classical_sets.html#075f2dd209aa707f1415a58a026b96d9"> |</a></span><span id="ref:3096" class="id"> </span><span id="ref:3097" class="id link"><a href="mathcomp.analysis.measure_theory.measurable_function.html#measurable_fun">measurable_fun</a></span><span class="id"> </span><span id="ref:3112" class="id link"><a href="mathcomp.classical.classical_sets.html#setT">setT</a></span><span class="id"> </span><span id="ref:3117" class="id link"><a href="mathcomp.analysis.measure_theory.measurable_function.html#f:41">f</a></span><span id="ref:3118" class="id link"><a href="mathcomp.classical.classical_sets.html#075f2dd209aa707f1415a58a026b96d9">]</a></span>.<br>
-<span class="vernacular">Definition</span><span class="id"> </span><span id="mfun_key" class="id"><span name="mfun_key" class="id anchor tooltip">mfun_key<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><hr><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/measure_theory/measurable_function.v#L69" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:3143" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.ssr.ssrbool.html#pred_key">pred_key</a></span><span class="id"> </span><span id="ref:3152" class="id link"><a href="mathcomp.analysis.measure_theory.measurable_function.html#mfun">mfun</a></span><br>
+<span class="vernacular">Definition</span><span class="id"> </span><span id="mfun_key" class="id"><span name="mfun_key" class="id anchor tooltip">mfun_key<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>mk_path :
+forall {d : filter_display} {i : bpTopologicalType d} 
+  {d' : filter_display} {T : topologicalType d'} {x y : T} 
+  [f : i -&gt; T],
+continuous f -&gt; f zero = x -&gt; f one = y -&gt; i -&gt; T
+
+mk_path is not universe polymorphic
+Arguments mk_path {d}%_fdisp_scope {i} {d'}%_fdisp_scope 
+  {T x y} [f]%_function_scope ctsf%_function_scope 
+  f0 f1 _
+mk_path is transparent
+Expands to: Constant
+            mathcomp.analysis.homotopy_theory.continuous_path.mk_path
+Declared in
+library mathcomp.analysis.homotopy_theory.continuous_path, line 142, characters 11-18
+</p><hr><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/measure_theory/measurable_function.v#L69" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:3143" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.ssr.ssrbool.html#pred_key">pred_key</a></span><span class="id"> </span><span id="ref:3152" class="id link"><a href="mathcomp.analysis.measure_theory.measurable_function.html#mfun">mfun</a></span><br>
 <details>
 <summary class="toggleproof">Proof.</summary>
 <div class="proofscript">
 <span class="id"> exact</span>. Qed.</div></details>
-<span class="vernacular">Canonical</span><span class="id"> </span><span id="mfun_keyed" class="id"><span name="mfun_keyed" class="id anchor tooltip">mfun_keyed<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><hr><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/measure_theory/measurable_function.v#L70" target="_blank">Source code</a></span></span></span><span class="id"> :=</span><span class="id"> </span><span id="ref:3201" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.ssr.ssrbool.html#KeyedPred">KeyedPred</a></span><span class="id"> </span><span id="ref:3211" class="id link"><a href="mathcomp.analysis.measure_theory.measurable_function.html#mfun_key">mfun_key</a></span>.<br>
+<span class="vernacular">Canonical</span><span class="id"> </span><span id="mfun_keyed" class="id"><span name="mfun_keyed" class="id anchor tooltip">mfun_keyed<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>chain_path :
+forall {d : filter_display} {i j : bpTopologicalType d} 
+  {d' : filter_display} {T : topologicalType d'},
+(i -&gt; T) -&gt;
+(j -&gt; T) -&gt;
+wedge (X:=fun b : bool =&gt; if b then i else j) (bpwedge_shared_pt i j) -&gt; T
+
+chain_path is not universe polymorphic
+Arguments chain_path {d}%_fdisp_scope {i j} {d'}%_fdisp_scope 
+  {T} (f g)%_function_scope _
+chain_path is transparent
+Expands to: Constant
+            mathcomp.analysis.homotopy_theory.continuous_path.chain_path
+Declared in
+library mathcomp.analysis.homotopy_theory.continuous_path, line 148, characters 11-21
+</p><hr><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/measure_theory/measurable_function.v#L70" target="_blank">Source code</a></span></span></span><span class="id"> :=</span><span class="id"> </span><span id="ref:3201" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.ssr.ssrbool.html#KeyedPred">KeyedPred</a></span><span class="id"> </span><span id="ref:3211" class="id link"><a href="mathcomp.analysis.measure_theory.measurable_function.html#mfun_key">mfun_key</a></span>.<br>
 <span class="vernacular">End mfun_pred.</span></div><br>
 <div class="block section">
 <span class="vernacular">Section measurable_fun.</span><br>

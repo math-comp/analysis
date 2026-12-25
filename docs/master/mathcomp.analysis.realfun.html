@@ -5,7 +5,7 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <title>Module mathcomp.analysis.realfun</title>
-<meta name="description" content="Documentation of Coq module Mathcomp Analysis ad5cd75 2026.12.24-23:07">
+<meta name="description" content="Documentation of Coq module Mathcomp Analysis ad5cd75 2026.12.25-22:58">
 <link  rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css">
 <script src="https://cdn.jsdelivr.net/npm/markdown-it/dist/markdown-it.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/markdown-it-deflist/dist/markdown-it-deflist.min.js"></script>
@@ -854,7 +854,46 @@ Qed.</div></details>
 <span class="vernacular">Local</span><span class="vernacular"> Open</span><span class="vernacular"> Scope</span><span class="id"> ereal_scope</span>.<br>
 <span class="vernacular">Implicit</span><span class="id"> Types</span>&nbsp;(<span class="id">f</span><span class="id"> g</span><span class="id"> :</span><span class="id"> </span><span id="ref:34631" class="id link"><a href="mathcomp.analysis.realfun.html#lime_sup_inf.R">R</a></span><span id="ref:34632" class="id link"><a href="https://rocq-prover.org/corelib/Corelib.Init.Notations.html#::type_scope:x_'-&gt;'_x"> -&gt;</a></span><span id="ref:34635" class="id"> </span><span id="ref:34636" class="id link"><a href="mathcomp.reals.constructive_ereal.html#4c9ddfb63ff52527d9adecfde4a667c3">\bar</a></span><span id="ref:34640" class="id"> </span><span id="ref:34641" class="id link"><a href="mathcomp.analysis.realfun.html#lime_sup_inf.R">R</a></span>)&nbsp;(<span class="id">a</span><span class="id"> r</span><span class="id"> s</span><span class="id"> l</span><span class="id"> :</span><span class="id"> </span><span id="ref:34655" class="id link"><a href="mathcomp.analysis.realfun.html#lime_sup_inf.R">R</a></span>).<br>
 <br>
-<span class="vernacular">Definition</span><span class="id"> </span><span id="lime_sup" class="id"><span name="lime_sup" class="id anchor tooltip">lime_sup<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><hr>Used by
+<span class="vernacular">Definition</span><span class="id"> </span><span id="lime_sup" class="id"><span name="lime_sup" class="id anchor tooltip">lime_sup<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><p>strictly_dominated_by :
+forall {T : Type} {d : filter_display} {K : numDomainType}
+  {V : PseudoMetricNormedZmodule.type d K} {d' : filter_display}
+  {W : PseudoMetricNormedZmodule.type d' K},
+(T -&gt; V) -&gt; K -&gt; (T -&gt; W) -&gt; set_system T -&gt; Prop
+
+strictly_dominated_by is not universe polymorphic
+Arguments strictly_dominated_by {T}%_type_scope {d}%_fdisp_scope 
+  {K V} {d'}%_fdisp_scope {W} h%_function_scope k%_ring_scope
+  f%_function_scope F
+strictly_dominated_by is transparent
+Expands to: Constant
+            mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.strictly_dominated_by
+Declared in
+library mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule, line 1598, characters 11-32
+bounded_near :
+forall {T : Type} {d : filter_display} {K : numFieldType}
+  {V : PseudoMetricNormedZmodule.type d K},
+(T -&gt; V) -&gt; set_system T -&gt; Prop
+
+bounded_near is not universe polymorphic
+Arguments bounded_near {T}%_type_scope {d}%_fdisp_scope 
+  {K V} f%_function_scope F
+bounded_near is transparent
+Expands to: Constant
+            mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.bounded_near
+Declared in
+library mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule, line 1652, characters 11-23
+fun1 : forall {T : Type} {K : numFieldType}, T -&gt; K^o
+
+fun1 is not universe polymorphic
+Arguments fun1 {T}%_type_scope {K} x /
+  (where some original arguments have been renamed)
+The reduction tactics unfold fun1 when applied to 3 arguments
+fun1 is transparent
+Expands to: Constant
+            mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule.fun1
+Declared in
+library mathcomp.analysis.normedtype_theory.pseudometric_normed_Zmodule, line 1662, characters 11-15
+</p><hr>Used by
 <ul><li><details><summary>mathcomp.analysis.lebesgue_integral_theory.lebesgue_integral_differentiation</summary><ul><li><a href="mathcomp.analysis.lebesgue_integral_theory.lebesgue_integral_differentiation.html#ref:32656">lim_sup_davg 32656</a></li></ul></details></li></ul><hr><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/realfun.v#L738" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="f:246" class="id"><span name="f:246" class="id anchor tooltip">f<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/realfun.v#L738" target="_blank">Source code</a></span></span></span><span class="id"> </span><span id="a:247" class="id"><span name="a:247" class="id anchor tooltip">a<span class="tooltip-area"><a href="https://github.com/math-comp/analysis/tree/ad5cd75386afc6f3e514c8570b53ee728c303f12/theories/realfun.v#L738" target="_blank">Source code</a></span></span></span><span class="id"> :</span><span class="id"> </span><span id="ref:34686" class="id link"><a href="mathcomp.reals.constructive_ereal.html#4c9ddfb63ff52527d9adecfde4a667c3">\bar</a></span><span id="ref:34690" class="id"> </span><span id="ref:34691" class="id link"><a href="mathcomp.analysis.realfun.html#lime_sup_inf.R">R</a></span><span class="id"> :=</span><span class="id"> </span><span id="ref:34696" class="id link"><a href="mathcomp.analysis.normedtype_theory.ereal_normedtype.html#limf_esup">limf_esup</a></span><span class="id"> </span><span id="ref:34706" class="id link"><a href="mathcomp.analysis.realfun.html#f:246">f</a></span><span class="id"> </span><span id="ref:34708" class="id link"><a href="mathcomp.analysis.realfun.html#a:247">a</a></span><span id="ref:34709" class="id link"><a href="mathcomp.analysis.topology_theory.topology_structure.html#f8c5a58f3e97f5207acd97345df460ee">^'</a></span>.<br>
 <br>
 <span class="vernacular">Definition</span><span class="id"> </span><span id="lime_inf" class="id"><span name="lime_inf" class="id anchor tooltip">lime_inf<span class="tooltip-area"><!-- html-validate-disable-block element-permitted-content --><hr>Used by
